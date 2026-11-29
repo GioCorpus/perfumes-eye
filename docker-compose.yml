@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16
+    container_name: perfumes-eye-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: perfumes_eye
+      POSTGRES_USER: perfumes_eye
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - perfumes_eye_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U perfumes_eye -d perfumes_eye"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  perfumes_eye_data:
