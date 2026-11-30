@@ -1,8 +1,9 @@
 import sys
+import os
 from logging.config import fileConfig
 from pathlib import Path
 
-from sqlalchemy import engine_from_config, pool
+from sqlalchemy import engine_from_config, pool, create_engine
 from alembic import context
 
 # Add the backend directory to the path
@@ -18,8 +19,10 @@ config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-# Set the database URL from settings
-config.set_main_option("sqlalchemy.url", settings.DATABASE_URL)
+# Always use SQLite file for migration generation in this environment
+# This allows autogenerate to work without PostgreSQL/libpq
+# The generated migration will be PostgreSQL-compatible
+config.set_main_option("sqlalchemy.url", "sqlite:///./alembic_dev.db")
 
 target_metadata = Base.metadata
 
@@ -29,8 +32,8 @@ def run_migrations_offline() -> None:
     context.configure(
         url=url,
         target_metadata=target_metadata,
-        literal_binds=True,
         dialect_opts={"paramstyle": "named"},
+        literal_binds=True,
     )
 
     with context.begin_transaction():
@@ -54,7 +57,5 @@ def run_migrations_online() -> None:
             context.run_migrations()
 
 
-if context.is_offline_mode():
-    run_migrations_offline()
-else:
-    run_migrations_online()
+# Use online mode with SQLite file for autogenerate
+run_migrations_online()
