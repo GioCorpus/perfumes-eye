@@ -19,6 +19,20 @@ class ProductImageRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
+class ProductImageCreate(BaseModel):
+    url: str = Field(..., max_length=500)
+    alt_text: Optional[str] = Field(None, max_length=200)
+    display_order: int = 0
+    is_primary: bool = False
+
+
+class ProductImageUpdate(BaseModel):
+    url: Optional[str] = Field(None, max_length=500)
+    alt_text: Optional[str] = Field(None, max_length=200)
+    display_order: Optional[int] = None
+    is_primary: Optional[bool] = None
+
+
 # --- Product Variant ---
 class ProductVariantRead(BaseModel):
     id: int
@@ -38,6 +52,40 @@ class ProductVariantRead(BaseModel):
     updated_at: datetime
 
     model_config = ConfigDict(from_attributes=True, use_enum_values=True)
+
+
+class ProductVariantCreate(BaseModel):
+    sku: str = Field(..., min_length=1, max_length=60)
+    name: str = Field(..., min_length=1, max_length=100)
+    size_ml: Optional[int] = Field(None, ge=1, le=10000)
+    is_tester: bool = False
+    price_mxn: int = Field(..., ge=0)
+    compare_at_price_mxn: Optional[int] = Field(None, ge=0)
+    inventory_source: InventorySource = InventorySource.OWN_STOCK
+    stock_on_hand: int = Field(default=0, ge=0)
+    lead_time_days: Optional[int] = Field(None, ge=0)
+    supplier_id: Optional[int] = None
+    unit_cost_mxn: Optional[int] = Field(None, ge=0)
+    batch_code: Optional[str] = Field(None, max_length=100)
+    is_active: bool = True
+    is_default: bool = False
+
+
+class ProductVariantUpdate(BaseModel):
+    sku: Optional[str] = Field(None, min_length=1, max_length=60)
+    name: Optional[str] = Field(None, min_length=1, max_length=100)
+    size_ml: Optional[int] = Field(None, ge=1, le=10000)
+    is_tester: Optional[bool] = None
+    price_mxn: Optional[int] = Field(None, ge=0)
+    compare_at_price_mxn: Optional[int] = Field(None, ge=0)
+    inventory_source: Optional[InventorySource] = None
+    stock_on_hand: Optional[int] = Field(None, ge=0)
+    lead_time_days: Optional[int] = Field(None, ge=0)
+    supplier_id: Optional[int] = None
+    unit_cost_mxn: Optional[int] = Field(None, ge=0)
+    batch_code: Optional[str] = Field(None, max_length=100)
+    is_active: Optional[bool] = None
+    is_default: Optional[bool] = None
 
 
 # --- Product (list/summary) ---
@@ -113,3 +161,44 @@ class ProductSortParams(BaseModel):
     sort: Literal["featured", "price_asc", "price_desc", "newest", "name_asc", "name_desc"] = (
         "featured"
     )
+
+
+# --- Admin Product Create/Update ---
+class ProductCreate(BaseModel):
+    name: str = Field(..., min_length=1, max_length=200)
+    slug: str = Field(..., min_length=1, max_length=220)
+    description: Optional[str] = None
+    short_description: Optional[str] = None
+    brand_id: int
+    category_id: Optional[int] = None
+    gender: str = Field(..., pattern="^(MEN|WOMEN|UNISEX)$")
+    olfactory_family: Optional[str] = Field(None, max_length=50)
+    concentration: Optional[str] = Field(None, max_length=30)
+    top_notes: Optional[str] = None
+    heart_notes: Optional[str] = None
+    base_notes: Optional[str] = None
+    meta_title: Optional[str] = Field(None, max_length=200)
+    meta_description: Optional[str] = Field(None, max_length=300)
+    is_active: bool = True
+    is_featured: bool = False
+    is_new_arrival: bool = False
+
+
+class ProductUpdate(BaseModel):
+    name: Optional[str] = Field(None, min_length=1, max_length=200)
+    slug: Optional[str] = Field(None, min_length=1, max_length=220)
+    description: Optional[str] = None
+    short_description: Optional[str] = None
+    brand_id: Optional[int] = None
+    category_id: Optional[int] = None
+    gender: Optional[str] = Field(None, pattern="^(MEN|WOMEN|UNISEX)$")
+    olfactory_family: Optional[str] = Field(None, max_length=50)
+    concentration: Optional[str] = Field(None, max_length=30)
+    top_notes: Optional[str] = None
+    heart_notes: Optional[str] = None
+    base_notes: Optional[str] = None
+    meta_title: Optional[str] = Field(None, max_length=200)
+    meta_description: Optional[str] = Field(None, max_length=300)
+    is_active: Optional[bool] = None
+    is_featured: Optional[bool] = None
+    is_new_arrival: Optional[bool] = None

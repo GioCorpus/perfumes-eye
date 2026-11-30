@@ -32,6 +32,16 @@ class Settings(BaseSettings):
 
     API_V1_PREFIX: str = "/api/v1"
 
+    # Auth / Security
+    SECRET_KEY: str = "dev-secret-change-in-production"
+    JWT_ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24  # 24 hours
+
+    # Admin bootstrap (optional, for initial admin creation)
+    ADMIN_EMAIL: str = "admin@perfumeseye.mx"
+    ADMIN_PASSWORD: str = "CHANGE_ME_LOCAL"
+    ADMIN_FULL_NAME: str = "Admin User"
+
     @property
     def CORS_ORIGINS(self) -> list[str]:
         return [self.FRONTEND_URL]

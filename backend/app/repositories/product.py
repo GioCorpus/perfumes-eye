@@ -1,9 +1,10 @@
+from datetime import datetime
 from typing import Optional
 
 from sqlalchemy import and_, asc, desc, func, or_, select
 from sqlalchemy.orm import Session, selectinload
 
-from app.models import Brand, Category, Product, ProductVariant
+from app.models import Brand, Category, Product, ProductImage, ProductVariant
 from app.models.product import InventorySource
 
 
@@ -97,6 +98,139 @@ class ProductRepository:
             self.db.flush()
             return True
         return False
+
+    # --- Admin methods ---
+    def create_product_with_details(
+        self,
+        product_data: dict,
+        variants_data: list[dict] | None = None,
+        images_data: list[dict] | None = None,
+    ) -> Product:
+        """Create product with variants and images."""
+        from app.models import Product
+
+        product = Product(**product_data)
+        self.db.add(product)
+        self.db.flush()
+
+        if variants_data:
+            for i, variant_data in enumerate(variants_data):
+                variant = ProductVariant(
+                    product_id=product.id,
+                    **variant_data,
+                )
+                if variant.is_default:
+                    # Ensure only one default per product
+                    for existing in product.variants:
+                        if existing.is_default:
+                            existing.is_default = False
+                elif i == 0 and not any(v.is_default for v in product.variants):
+                    variant.is_default = True
+
+                self.db.add(variant)
+                self.db.flush()
+
+                # Create inventory record for variant
+                from app.models import Inventory
+
+                inventory = Inventory(
+                    variant_id=variant.id,
+                    stock_on_hand=variant.stock_on_hand,
+                    available_quantity=variant.stock_on_hand,
+                    created_at=datetime.utcnow().isoformat() + "Z",
+                    updated_at=datetime.utcnow().isoformat() + "Z",
+                )
+                self.db.add(inventory)
+
+        if images_data:
+            for i, image_data in enumerate(images_data):
+                image = ProductImage(
+                    product_id=product.id,
+                    **image_data,
+                )
+                if image.is_primary and i == 0:
+                    # Ensure only one primary per product
+                    for existing in product.images:
+                        if existing.is_primary:
+                            existing.is_primary = False
+                self.db.add(image)
+
+        self.db.flush()
+        self.db.refresh(product)
+        return product
+
+    def update_product_with_details(
+        self,
+        product_id: int,
+        product_data: dict,
+        variants_data: list[dict] | None = None,
+        images_data: list[dict] | None = None,
+    ) -> Optional[Product]:
+        """Update product with optional variants and images."""
+        product = self.get_by_id(product_id)
+        if not product:
+            return None
+
+        # Update product fields
+        for key, value in product_data.items():
+            if hasattr(product, key) and value is not None:
+                setattr(product, key, value)
+
+        product.updated_at = datetime.utcnow().isoformat() + "Z"
+
+        # Handle variants if provided
+        if variants_data is not None:
+            # For simplicity, we'll replace all variants
+            # In production, you'd want more granular updates
+            for variant in product.variants:
+                self.db.delete(variant)
+            self.db.flush()
+
+            for i, variant_data in enumerate(variants_data):
+                variant = ProductVariant(
+                    product_id=product.id,
+                    **variant_data,
+                )
+                if variant.is_default:
+                    for existing in product.variants:
+                        if existing.is_default:
+                            existing.is_default = False
+                elif i == 0 and not any(v.is_default for v in product.variants):
+                    variant.is_default = True
+                self.db.add(variant)
+                self.db.flush()
+
+                from app.models import Inventory
+
+                inventory = Inventory(
+                    variant_id=variant.id,
+                    stock_on_hand=variant.stock_on_hand,
+                    available_quantity=variant.stock_on_hand,
+                    created_at=datetime.utcnow().isoformat() + "Z",
+                    updated_at=datetime.utcnow().isoformat() + "Z",
+                )
+                self.db.add(inventory)
+
+        # Handle images if provided
+        if images_data is not None:
+            for image in product.images:
+                self.db.delete(image)
+            self.db.flush()
+
+            for i, image_data in enumerate(images_data):
+                image = ProductImage(
+                    product_id=product.id,
+                    **image_data,
+                )
+                if image.is_primary and i == 0:
+                    for existing in product.images:
+                        if existing.is_primary:
+                            existing.is_primary = False
+                self.db.add(image)
+
+        self.db.flush()
+        self.db.refresh(product)
+        return product
 
     def get_all(
         self,

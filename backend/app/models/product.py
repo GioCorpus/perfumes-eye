@@ -13,6 +13,8 @@ if TYPE_CHECKING:
     from app.models.brand import Brand
     from app.models.category import Category
     from app.models.inventory import Inventory
+    from app.models.inventory_movement import InventoryMovement
+    from app.models.supplier import Supplier
 
 
 class InventorySource(str, enum.Enum):
@@ -108,6 +110,16 @@ class ProductVariant(Base):
     stock_on_hand: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     lead_time_days: Mapped[int] = mapped_column(Integer, nullable=True)
 
+    # Supplier relationship (for SUPPLIER_STOCK variants)
+    supplier_id: Mapped[int] = mapped_column(ForeignKey("suppliers.id"), nullable=True, index=True)
+    supplier: Mapped[Supplier] = relationship(
+        "Supplier", back_populates="variants", lazy="selectin"
+    )
+
+    # Cost tracking for inventory valuation
+    unit_cost_mxn: Mapped[int] = mapped_column(Integer, nullable=True)  # Cost in MXN cents
+    batch_code: Mapped[str] = mapped_column(String(100), nullable=True, index=True)
+
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     is_default: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
 
@@ -122,9 +134,17 @@ class ProductVariant(Base):
         cascade="all, delete-orphan",
     )
 
+    inventory_movements: Mapped[list[InventoryMovement]] = relationship(
+        "InventoryMovement",
+        back_populates="variant",
+        lazy="selectin",
+        order_by="InventoryMovement.created_at.desc()",
+    )
+
     __table_args__ = (
         Index("ix_variants_product_active", "product_id", "is_active"),
         Index("ix_variants_inventory_source", "inventory_source"),
+        Index("ix_variants_supplier", "supplier_id"),
         UniqueConstraint("product_id", "name", name="uq_variant_product_name"),
     )
 

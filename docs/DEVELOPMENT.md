@@ -346,3 +346,55 @@ clean:
 	rm -rf backend/.venv backend/__pycache__ backend/.pytest_cache
 	find . -type d -name "__pycache__" -exec rm -rf {} +
 ```
+
+---
+
+## AI Skills Reference (M6–M10)
+
+Perfumes EYE includes a modular skill system for AI coding agents (Codex CLI, Cline, Cursor, etc.) that encodes architectural boundaries, conventions, and verification gates.
+
+### Skills Index
+See **[`skills/README.md`](../skills/README.md)** for the complete index and usage guide.
+
+### Quick Reference
+
+| Skill | File | Purpose |
+|-------|------|---------|
+| **Architect** | `skills/perfumes-eye-architect/SKILL.md` | Monolith boundaries, MXN currency, mixed-inventory rules |
+| **Backend FastAPI** | `skills/perfumes-eye-backend-fastapi/SKILL.md` | Module recipe, concurrency safety, test standards |
+| **Frontend Luxury** | `skills/perfumes-eye-frontend-luxury/SKILL.md` | Design system, architecture separation, TypeScript/Vitest |
+| **Milestone Gatekeeper** | `skills/perfumes-eye-milestone-gatekeeper/SKILL.md` | Verification protocol, evidence-based documentation |
+
+### Activating Skills
+
+**Cline (VS Code):**
+```
+> @perfumes-eye-architect Review this PR for compliance
+> @perfumes-eye-backend-fastapi Walk me through adding Order module
+> @perfumes-eye-frontend-luxury Create ProductCard with design tokens
+> @perfumes-eye-milestone-gatekeeper Verify M6 gates before closing
+```
+
+**Codex CLI:**
+```bash
+codex --skill perfumes-eye-architect "Add shipping service"
+codex "Following skills/perfumes-eye-backend-fastapi/SKILL.md, create Order module"
+```
+
+**Generic (system prompt):**
+```markdown
+## System Context
+You are working on Perfumes EYE. Follow these skills:
+- [perfumes-eye-architect](skills/perfumes-eye-architect/SKILL.md)
+- [perfumes-eye-backend-fastapi](skills/perfumes-eye-backend-fastapi/SKILL.md)
+- [perfumes-eye-frontend-luxury](skills/perfumes-eye-frontend-luxury/SKILL.md)
+- [perfumes-eye-milestone-gatekeeper](skills/perfumes-eye-milestone-gatekeeper/SKILL.md)
+```
+
+### Milestone Protocol (M6–M10)
+Before starting any milestone work:
+1. Read `skills/perfumes-eye-milestone-gatekeeper/SKILL.md`
+2. Run discovery: `git status`, `git log --oneline -5`
+3. During implementation, reference domain skill(s)
+4. Before closing: **run all verification gates** (lint, tests, migrations, typecheck, build, docker config)
+5. Document with **real command output** in `docs/M<X>_ACCEPTANCE.md` and `docs/M<X>_FINAL_REPORT.md`

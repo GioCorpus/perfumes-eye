@@ -22,6 +22,7 @@ class CategoryRepository:
         page: int = 1,
         page_size: int = 20,
         parent_id: Optional[int] = None,
+        include_children: bool = False,
         gender: Optional[str] = None,
         is_active: Optional[bool] = None,
     ) -> tuple[list[Category], int]:
@@ -31,10 +32,11 @@ class CategoryRepository:
         if parent_id is not None:
             stmt = stmt.where(Category.parent_id == parent_id)
             count_stmt = count_stmt.where(Category.parent_id == parent_id)
-        elif parent_id is None:
+        elif not include_children:
             # Only top-level categories by default
             stmt = stmt.where(Category.parent_id.is_(None))
             count_stmt = count_stmt.where(Category.parent_id.is_(None))
+        # If include_children=True, no parent filter is applied (returns all)
 
         if gender:
             stmt = stmt.where(Category.gender == gender)

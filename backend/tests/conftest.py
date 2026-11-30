@@ -17,7 +17,17 @@ os.environ["ALEMBIC_FORCE_OFFLINE"] = "1"
 
 from app.db.session import Base, get_db
 from app.main import app
-from app.models import Brand, Category, Product, ProductVariant
+from app.models import (
+    Brand,
+    Category,
+    InventoryMovement,
+    InventoryMovementType,
+    Product,
+    ProductVariant,
+    Supplier,
+    User,
+    UserRole,
+)
 
 # Create SQLite test engine
 test_engine = create_engine(
@@ -166,6 +176,142 @@ def setup_database():
         ]
         for v in variants_data:
             db.merge(v)
+
+        # Create inventory records for variants
+        from app.models import Inventory
+
+        inventory_data = [
+            Inventory(
+                variant_id=1,
+                stock_on_hand=45,
+                reserved_quantity=0,
+                available_quantity=45,
+                reorder_point=10,
+                reorder_quantity=50,
+                is_tracked=True,
+                allow_backorder=False,
+                created_at="2024-01-01T00:00:00Z",
+                updated_at="2024-01-01T00:00:00Z",
+            ),
+            Inventory(
+                variant_id=2,
+                stock_on_hand=25,
+                reserved_quantity=0,
+                available_quantity=25,
+                reorder_point=10,
+                reorder_quantity=50,
+                is_tracked=True,
+                allow_backorder=False,
+                created_at="2024-01-01T00:00:00Z",
+                updated_at="2024-01-01T00:00:00Z",
+            ),
+        ]
+        for inv in inventory_data:
+            db.merge(inv)
+
+        # Also create some SUPPLIER_STOCK and MADE_TO_ORDER variants for testing
+        supplier_variant = ProductVariant(
+            id=3,
+            product_id=1,
+            sku="LATT-SUPPLIER-100ML",
+            name="100 ml (Supplier)",
+            size_ml=100,
+            price_mxn=199900,
+            inventory_source="SUPPLIER_STOCK",
+            stock_on_hand=0,
+            lead_time_days=7,
+            is_active=True,
+            is_default=False,
+            created_at="2024-01-01T00:00:00Z",
+            updated_at="2024-01-01T00:00:00Z",
+        )
+        db.merge(supplier_variant)
+
+        mto_variant = ProductVariant(
+            id=4,
+            product_id=2,
+            sku="DIOR-MTO-50ML",
+            name="50 ml (Made to Order)",
+            size_ml=50,
+            price_mxn=349900,
+            inventory_source="MADE_TO_ORDER",
+            stock_on_hand=0,
+            lead_time_days=14,
+            is_active=True,
+            is_default=False,
+            created_at="2024-01-01T00:00:00Z",
+            updated_at="2024-01-01T00:00:00Z",
+        )
+        db.merge(mto_variant)
+
+        # Create test admin user
+        from passlib.hash import argon2
+
+        admin_user = User(
+            id=1,
+            email="admin@perfumeseye.mx",
+            hashed_password=argon2.hash("testpassword123"),
+            full_name="Admin User",
+            role=UserRole.ADMIN,
+            is_active=True,
+            is_superuser=True,
+            created_at="2024-01-01T00:00:00Z",
+            updated_at="2024-01-01T00:00:00Z",
+        )
+        db.merge(admin_user)
+
+        # Create test staff user
+        staff_user = User(
+            id=2,
+            email="staff@perfumeseye.mx",
+            hashed_password=argon2.hash("testpassword123"),
+            full_name="Staff User",
+            role=UserRole.STAFF,
+            is_active=True,
+            is_superuser=False,
+            created_at="2024-01-01T00:00:00Z",
+            updated_at="2024-01-01T00:00:00Z",
+        )
+        db.merge(staff_user)
+
+        # Create supplier
+        supplier = Supplier(
+            id=1,
+            name="Fragrance Wholesale MX",
+            slug="fragrance-wholesale-mx",
+            contact_name="Juan Perez",
+            contact_email="juan@fragrancewholesale.mx",
+            contact_phone="+52 55 1234 5678",
+            address="Av. Insurgentes Sur 123, CDMX",
+            tax_id="FRW123456789",
+            payment_terms="NET30",
+            currency="MXN",
+            is_active=True,
+            is_preferred=True,
+            notes="Main supplier for Arabian fragrances",
+            created_at="2024-01-01T00:00:00Z",
+            updated_at="2024-01-01T00:00:00Z",
+        )
+        db.merge(supplier)
+
+        # Create inventory movement
+        movement = InventoryMovement(
+            id=1,
+            variant_id=1,
+            movement_type=InventoryMovementType.INBOUND,
+            quantity_delta=50,
+            stock_before=0,
+            stock_after=50,
+            unit_cost_mxn=80000,
+            batch_code="BATCH-2024-001",
+            supplier_id=1,
+            actor_user_id=1,
+            reference_number="PO-2024-001",
+            notes="Initial stock receipt",
+            is_reconciled=True,
+            created_at="2024-01-01T00:00:00Z",
+        )
+        db.merge(movement)
 
         db.commit()
     finally:

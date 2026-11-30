@@ -12,6 +12,9 @@ sys.path.append(str(Path(__file__).resolve().parents[1]))
 from app.core.config import settings
 from app.db.session import Base
 
+# Import all models to register them with Base.metadata
+import app.models  # noqa
+
 # this is the Alembic Config object
 config = context.config
 
@@ -22,7 +25,7 @@ if config.config_file_name is not None:
 # Always use SQLite file for migration generation in this environment
 # This allows autogenerate to work without PostgreSQL/libpq
 # The generated migration will be PostgreSQL-compatible
-config.set_main_option("sqlalchemy.url", "sqlite:///./alembic_dev.db")
+config.set_main_option("sqlalchemy.url", "sqlite:///./perfumes_eye.db")
 
 target_metadata = Base.metadata
 

@@ -17,6 +17,10 @@ class BrandRepository:
         stmt = select(Brand).where(Brand.slug == slug)
         return self.db.execute(stmt).scalar_one_or_none()
 
+    def get_by_name(self, name: str) -> Optional[Brand]:
+        stmt = select(Brand).where(Brand.name == name)
+        return self.db.execute(stmt).scalar_one_or_none()
+
     def get_all(
         self,
         page: int = 1,

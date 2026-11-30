@@ -1,0 +1,135 @@
+from typing import Optional
+
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+from sqlalchemy.orm import Session
+
+from app.core.security import require_admin_or_staff
+from app.db.session import get_db
+from app.schemas import (
+    InventoryMovementCreate,
+    InventoryMovementFilterParams,
+    InventoryMovementList,
+    InventoryMovementRead,
+)
+from app.services import InventoryMovementService
+
+router = APIRouter(prefix="/inventory", tags=["Admin - Inventory"])
+
+
+def get_movement_service(db: Session = Depends(get_db)) -> InventoryMovementService:
+    return InventoryMovementService(db)
+
+
+@router.post(
+    "/movements", response_model=InventoryMovementRead, status_code=status.HTTP_201_CREATED
+)
+def create_movement(
+    movement_data: InventoryMovementCreate,
+    service: InventoryMovementService = Depends(get_movement_service),
+    current_user=Depends(require_admin_or_staff),
+):
+    """Record a new inventory movement (admin/staff only)."""
+    try:
+        return service.create_movement(movement_data, current_user.id)
+    except ValueError as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+
+
+@router.get("/movements", response_model=InventoryMovementList)
+def list_movements(
+    page: int = Query(1, ge=1),
+    page_size: int = Query(20, ge=1, le=100),
+    variant_id: Optional[int] = Query(None),
+    movement_type: Optional[str] = Query(None),
+    supplier_id: Optional[int] = Query(None),
+    actor_user_id: Optional[int] = Query(None),
+    batch_code: Optional[str] = Query(None),
+    date_from: Optional[str] = Query(None, description="ISO date string"),
+    date_to: Optional[str] = Query(None, description="ISO date string"),
+    service: InventoryMovementService = Depends(get_movement_service),
+    current_user=Depends(require_admin_or_staff),
+):
+    """List inventory movements with pagination and filters (admin/staff only)."""
+    filters = InventoryMovementFilterParams(
+        variant_id=variant_id,
+        movement_type=movement_type,
+        supplier_id=supplier_id,
+        actor_user_id=actor_user_id,
+        batch_code=batch_code,
+        date_from=date_from,
+        date_to=date_to,
+    )
+    return service.list_movements(page, page_size, filters)
+
+
+@router.get("/movements/{movement_id}", response_model=InventoryMovementRead)
+def get_movement(
+    movement_id: int,
+    service: InventoryMovementService = Depends(get_movement_service),
+    current_user=Depends(require_admin_or_staff),
+):
+    """Get inventory movement by ID (admin/staff only)."""
+    movement = service.get_movement(movement_id)
+    if not movement:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Movement not found")
+    return movement
+
+
+@router.get("/summary")
+def get_inventory_summary(
+    variant_id: Optional[int] = Query(None),
+    inventory_source: Optional[str] = Query(None),
+    service: InventoryMovementService = Depends(get_movement_service),
+    current_user=Depends(require_admin_or_staff),
+):
+    """Get inventory summary by variant (admin/staff only)."""
+    from sqlalchemy import select
+
+    from app.models import Inventory, InventorySource, ProductVariant
+
+    stmt = (
+        select(
+            ProductVariant.id.label("variant_id"),
+            ProductVariant.sku,
+            ProductVariant.name.label("variant_name"),
+            ProductVariant.inventory_source,
+            ProductVariant.stock_on_hand,
+            ProductVariant.unit_cost_mxn,
+            ProductVariant.batch_code,
+            Inventory.available_quantity,
+            Inventory.reorder_point,
+            Inventory.is_tracked,
+        )
+        .join(Inventory, Inventory.variant_id == ProductVariant.id, isouter=True)
+        .where(ProductVariant.is_active)
+    )
+
+    if variant_id is not None:
+        stmt = stmt.where(ProductVariant.id == variant_id)
+
+    if inventory_source is not None:
+        stmt = stmt.where(ProductVariant.inventory_source == InventorySource(inventory_source))
+
+    results = service.db.execute(stmt).all()
+
+    items = []
+    for row in results:
+        items.append(
+            {
+                "variant_id": row.variant_id,
+                "sku": row.sku,
+                "variant_name": row.variant_name,
+                "inventory_source": row.inventory_source,
+                "stock_on_hand": row.stock_on_hand,
+                "available_quantity": row.available_quantity or 0,
+                "unit_cost_mxn": row.unit_cost_mxn,
+                "batch_code": row.batch_code,
+                "reorder_point": row.reorder_point or 0,
+                "is_tracked": row.is_tracked,
+            }
+        )
+
+    return {
+        "items": items,
+        "total": len(items),
+    }
