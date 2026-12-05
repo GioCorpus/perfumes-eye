@@ -1,5 +1,4 @@
 from datetime import datetime
-from typing import Optional
 
 from sqlalchemy import and_, desc, func, select
 from sqlalchemy.orm import Session, selectinload
@@ -11,7 +10,7 @@ class InventoryMovementRepository:
     def __init__(self, db: Session):
         self.db = db
 
-    def get_by_id(self, movement_id: int) -> Optional[InventoryMovement]:
+    def get_by_id(self, movement_id: int) -> InventoryMovement | None:
         stmt = (
             select(InventoryMovement)
             .options(
@@ -27,13 +26,13 @@ class InventoryMovementRepository:
         self,
         page: int = 1,
         page_size: int = 20,
-        variant_id: Optional[int] = None,
-        movement_type: Optional[str] = None,
-        supplier_id: Optional[int] = None,
-        actor_user_id: Optional[int] = None,
-        batch_code: Optional[str] = None,
-        date_from: Optional[str] = None,
-        date_to: Optional[str] = None,
+        variant_id: int | None = None,
+        movement_type: str | None = None,
+        supplier_id: int | None = None,
+        actor_user_id: int | None = None,
+        batch_code: str | None = None,
+        date_from: str | None = None,
+        date_to: str | None = None,
     ) -> tuple[list[InventoryMovement], int]:
         stmt = select(InventoryMovement).options(
             selectinload(InventoryMovement.variant).selectinload(ProductVariant.product),

@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Literal, Optional
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -34,11 +34,11 @@ class InventoryMovementBase(BaseModel):
     quantity_delta: int = Field(..., description="Positive for inbound, negative for outbound")
     stock_before: int
     stock_after: int
-    unit_cost_mxn: Optional[int] = Field(None, ge=0, description="Unit cost in MXN cents")
-    batch_code: Optional[str] = Field(None, max_length=100)
-    supplier_id: Optional[int] = None
-    reference_number: Optional[str] = Field(None, max_length=100)
-    notes: Optional[str] = None
+    unit_cost_mxn: int | None = Field(None, ge=0, description="Unit cost in MXN cents")
+    batch_code: str | None = Field(None, max_length=100)
+    supplier_id: int | None = None
+    reference_number: str | None = Field(None, max_length=100)
+    notes: str | None = None
 
 
 class InventoryMovementCreate(InventoryMovementBase):
@@ -47,7 +47,7 @@ class InventoryMovementCreate(InventoryMovementBase):
 
 class InventoryMovementRead(InventoryMovementBase):
     id: int
-    actor_user_id: Optional[int] = None
+    actor_user_id: int | None = None
     is_reconciled: bool
     created_at: datetime
 
@@ -63,10 +63,10 @@ class InventoryMovementList(BaseModel):
 
 
 class InventoryMovementFilterParams(BaseModel):
-    variant_id: Optional[int] = None
-    movement_type: Optional[str] = None
-    supplier_id: Optional[int] = None
-    actor_user_id: Optional[int] = None
-    batch_code: Optional[str] = None
-    date_from: Optional[str] = None  # ISO date string
-    date_to: Optional[str] = None  # ISO date string
+    variant_id: int | None = None
+    movement_type: str | None = None
+    supplier_id: int | None = None
+    actor_user_id: int | None = None
+    batch_code: str | None = None
+    date_from: str | None = None  # ISO date string
+    date_to: str | None = None  # ISO date string

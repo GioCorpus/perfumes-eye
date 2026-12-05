@@ -1,5 +1,4 @@
 from datetime import datetime
-from typing import Optional
 
 from sqlalchemy.orm import Session, selectinload
 
@@ -36,8 +35,8 @@ class CartService:
 
     def _get_or_create_cart(
         self,
-        session_token: Optional[str] = None,
-        user_id: Optional[int] = None,
+        session_token: str | None = None,
+        user_id: int | None = None,
     ) -> Cart:
         if session_token:
             cart = self.cart_repo.get_by_session_token(session_token)
@@ -126,9 +125,9 @@ class CartService:
 
     def get_cart(
         self,
-        session_token: Optional[str] = None,
-        user_id: Optional[int] = None,
-    ) -> Optional[CartRead]:
+        session_token: str | None = None,
+        user_id: int | None = None,
+    ) -> CartRead | None:
         # Use _get_or_create_cart to ensure we always have a cart
         cart = self._get_or_create_cart(session_token, user_id)
         # Ensure items are loaded
@@ -138,8 +137,8 @@ class CartService:
     def add_item(
         self,
         item_data: CartItemCreate,
-        session_token: Optional[str] = None,
-        user_id: Optional[int] = None,
+        session_token: str | None = None,
+        user_id: int | None = None,
     ) -> CartRead:
         cart = self._get_or_create_cart(session_token, user_id)
 
@@ -207,8 +206,8 @@ class CartService:
         self,
         item_id: int,
         quantity: int,
-        session_token: Optional[str] = None,
-        user_id: Optional[int] = None,
+        session_token: str | None = None,
+        user_id: int | None = None,
     ) -> CartRead:
         cart = self._get_or_create_cart(session_token, user_id)
         item = self.cart_repo.get_item_by_id(item_id)
@@ -237,8 +236,8 @@ class CartService:
     def remove_item(
         self,
         item_id: int,
-        session_token: Optional[str] = None,
-        user_id: Optional[int] = None,
+        session_token: str | None = None,
+        user_id: int | None = None,
     ) -> CartRead:
         cart = self._get_or_create_cart(session_token, user_id)
         item = self.cart_repo.get_item_by_id(item_id)
@@ -254,8 +253,8 @@ class CartService:
 
     def validate_cart(
         self,
-        session_token: Optional[str] = None,
-        user_id: Optional[int] = None,
+        session_token: str | None = None,
+        user_id: int | None = None,
     ) -> CartValidationSummary:
         cart = self._get_or_create_cart(session_token, user_id)
         if not cart.items:
@@ -392,8 +391,8 @@ class CartService:
 
     def clear_cart(
         self,
-        session_token: Optional[str] = None,
-        user_id: Optional[int] = None,
+        session_token: str | None = None,
+        user_id: int | None = None,
     ) -> CartRead:
         cart = self._get_or_create_cart(session_token, user_id)
         self.cart_repo.clear_cart(cart.id)

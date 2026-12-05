@@ -1,0 +1,3 @@
+M6: Orders, Payments, Shipping Quotes, Webhooks - Foundation
+
+Add Order, OrderItem, Payment, PaymentWebhookEvent models with proper relationships. Add checkout schemas (ShippingQuote, CheckoutRequest/Response, OrderRead, PaymentRead). Create Alembic migration b030ef99de53_m6_add_orders_payments_webhooks. Add CartStatus.CONVERTED for cart-to-order flow. Preserve all M1-M5 functionality (50 tests pass). Code quality: ruff clean, tsc/prettier clean, frontend build passes.

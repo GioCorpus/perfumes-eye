@@ -1,4 +1,3 @@
-from typing import Optional
 
 from sqlalchemy.orm import Session
 
@@ -24,7 +23,7 @@ class CatalogService:
         self.products = ProductRepository(db)
 
     # --- Brands ---
-    def get_brand(self, slug: str) -> Optional[BrandRead]:
+    def get_brand(self, slug: str) -> BrandRead | None:
         brand = self.brands.get_by_slug(slug)
         if brand:
             return BrandRead.model_validate(brand)
@@ -34,8 +33,8 @@ class CatalogService:
         self,
         page: int = 1,
         page_size: int = 20,
-        origin_type: Optional[str] = None,
-        is_active: Optional[bool] = None,
+        origin_type: str | None = None,
+        is_active: bool | None = None,
     ) -> BrandList:
         items, total = self.brands.get_all(page, page_size, origin_type, is_active)
         return BrandList(
@@ -47,7 +46,7 @@ class CatalogService:
         )
 
     # --- Categories ---
-    def get_category(self, slug: str) -> Optional[CategoryRead]:
+    def get_category(self, slug: str) -> CategoryRead | None:
         cat = self.categories.get_by_slug(slug)
         if cat:
             return CategoryRead.model_validate(cat)
@@ -57,9 +56,9 @@ class CatalogService:
         self,
         page: int = 1,
         page_size: int = 20,
-        parent_id: Optional[int] = None,
-        gender: Optional[str] = None,
-        is_active: Optional[bool] = None,
+        parent_id: int | None = None,
+        gender: str | None = None,
+        is_active: bool | None = None,
     ) -> CategoryList:
         items, total = self.categories.get_all(page, page_size, parent_id, gender, is_active)
         return CategoryList(
@@ -70,7 +69,7 @@ class CatalogService:
             total_pages=(total + page_size - 1) // page_size,
         )
 
-    def get_category_tree(self, parent_id: Optional[int] = None) -> list[CategoryTree]:
+    def get_category_tree(self, parent_id: int | None = None) -> list[CategoryTree]:
         cats = self.categories.get_tree(parent_id)
         return [self._build_category_tree(c) for c in cats]
 
@@ -82,13 +81,13 @@ class CatalogService:
         )
 
     # --- Products ---
-    def get_product(self, slug: str) -> Optional[ProductDetail]:
+    def get_product(self, slug: str) -> ProductDetail | None:
         product = self.products.get_by_slug(slug)
         if not product:
             return None
         return self._product_to_detail(product)
 
-    def get_product_by_id(self, product_id: int) -> Optional[ProductDetail]:
+    def get_product_by_id(self, product_id: int) -> ProductDetail | None:
         product = self.products.get_by_id(product_id)
         if not product:
             return None
@@ -98,7 +97,7 @@ class CatalogService:
         self,
         page: int = 1,
         page_size: int = 20,
-        filters: Optional[ProductFilterParams] = None,
+        filters: ProductFilterParams | None = None,
         sort: str = "featured",
     ) -> ProductList:
         filter_dict = filters.model_dump(exclude_none=True) if filters else None

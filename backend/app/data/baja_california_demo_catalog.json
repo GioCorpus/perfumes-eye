@@ -1,0 +1,323 @@
+{
+  "metadata": {
+    "name": "Baja California Demo Catalog",
+    "region": "Baja California, Mexico",
+    "currency": "MXN",
+    "timezone": "America/Mexico_City",
+    "seeded_at": "2026-12-01T05:06:06.877288Z",
+    "total_products": 11,
+    "total_brands": 11,
+    "spec_version": "1.0"
+  },
+  "brands": [
+    {
+      "name": "Lattafa",
+      "slug": "lattafa",
+      "origin_type": "ARABIAN"
+    },
+    {
+      "name": "Afnan",
+      "slug": "afnan",
+      "origin_type": "ARABIAN"
+    },
+    {
+      "name": "Armaf",
+      "slug": "armaf",
+      "origin_type": "ARABIAN"
+    },
+    {
+      "name": "Rasasi",
+      "slug": "rasasi",
+      "origin_type": "ARABIAN"
+    },
+    {
+      "name": "Al Haramain",
+      "slug": "al-haramain",
+      "origin_type": "ARABIAN"
+    },
+    {
+      "name": "Maison Alhambra",
+      "slug": "maison-alhambra",
+      "origin_type": "ARABIAN"
+    },
+    {
+      "name": "Dior",
+      "slug": "dior",
+      "origin_type": "DESIGNER"
+    },
+    {
+      "name": "Versace",
+      "slug": "versace",
+      "origin_type": "DESIGNER"
+    },
+    {
+      "name": "Chanel",
+      "slug": "chanel",
+      "origin_type": "DESIGNER"
+    },
+    {
+      "name": "Giorgio Armani",
+      "slug": "giorgio-armani",
+      "origin_type": "DESIGNER"
+    },
+    {
+      "name": "Yves Saint Laurent",
+      "slug": "ysl",
+      "origin_type": "DESIGNER"
+    }
+  ],
+  "categories": [
+    {
+      "name": "Perfumería Árabe",
+      "slug": "perfumeria-arabe"
+    },
+    {
+      "name": "Perfumería de Diseñador",
+      "slug": "perfumeria-diseno"
+    }
+  ],
+  "products": [
+    {
+      "name": "Khamrah",
+      "slug": "lattafa-khamrah",
+      "brand": "Lattafa",
+      "category": "Perfumería Árabe",
+      "gender": "UNISEX",
+      "olfactory_family": "Spicy Gourmand",
+      "concentration": "Eau de Parfum",
+      "variants": [
+        {
+          "sku": "LATT-LATTAFAK-100ML",
+          "name": "100 ml",
+          "size_ml": 100,
+          "price_mxn": 890.0,
+          "inventory_source": "OWN_STOCK",
+          "stock_on_hand": 5,
+          "lead_time_days": 0,
+          "unit_cost_mxn": 540.0,
+          "batch_code": "LT-KHM-2026-01"
+        }
+      ]
+    },
+    {
+      "name": "Supremacy Not Only Intense",
+      "slug": "afnan-supremacy-not-only-intense",
+      "brand": "Afnan",
+      "category": "Perfumería Árabe",
+      "gender": "UNISEX",
+      "olfactory_family": "Floral Woody Musk",
+      "concentration": "Eau de Parfum",
+      "variants": [
+        {
+          "sku": "AFNA-AFNANSUP-100ML",
+          "name": "100 ml",
+          "size_ml": 100,
+          "price_mxn": 1350.0,
+          "inventory_source": "OWN_STOCK",
+          "stock_on_hand": 5,
+          "lead_time_days": 0,
+          "unit_cost_mxn": 860.0,
+          "batch_code": "AF-SNOI-2026-04"
+        }
+      ]
+    },
+    {
+      "name": "Club de Nuit Intense Man",
+      "slug": "armaf-club-nuit-intense-man",
+      "brand": "Armaf",
+      "category": "Perfumería Árabe",
+      "gender": "MEN",
+      "olfactory_family": "Fruity Chypre",
+      "concentration": "Eau de Toilette",
+      "variants": [
+        {
+          "sku": "ARMA-ARMAFCLU-105ML",
+          "name": "105 ml",
+          "size_ml": 105,
+          "price_mxn": 920.0,
+          "inventory_source": "OWN_STOCK",
+          "stock_on_hand": 5,
+          "lead_time_days": 0,
+          "unit_cost_mxn": 560.0,
+          "batch_code": "AR-CDNIM-2026-02"
+        }
+      ]
+    },
+    {
+      "name": "Hawas for Him",
+      "slug": "rasasi-hawas-for-him",
+      "brand": "Rasasi",
+      "category": "Perfumería Árabe",
+      "gender": "MEN",
+      "olfactory_family": "Aquatic Woody",
+      "concentration": "Eau de Parfum",
+      "variants": [
+        {
+          "sku": "RASA-RASASIHA-100ML",
+          "name": "100 ml",
+          "size_ml": 100,
+          "price_mxn": 1180.0,
+          "inventory_source": "SUPPLIER_STOCK",
+          "stock_on_hand": 5,
+          "lead_time_days": 3,
+          "unit_cost_mxn": 740.0,
+          "batch_code": "RS-HWS-2026-03"
+        }
+      ]
+    },
+    {
+      "name": "Amber Oud Gold Edition",
+      "slug": "al-haramain-amber-oud-gold-edition",
+      "brand": "Al Haramain",
+      "category": "Perfumería Árabe",
+      "gender": "UNISEX",
+      "olfactory_family": "Oriental Woody",
+      "concentration": "Eau de Parfum",
+      "variants": [
+        {
+          "sku": "AL-H-ALHARAMA-120ML",
+          "name": "120 ml",
+          "size_ml": 120,
+          "price_mxn": 1420.0,
+          "inventory_source": "SUPPLIER_STOCK",
+          "stock_on_hand": 5,
+          "lead_time_days": 4,
+          "unit_cost_mxn": 910.0,
+          "batch_code": "AH-AOG-2026-01"
+        }
+      ]
+    },
+    {
+      "name": "Kismet Angel",
+      "slug": "maison-alhambra-kismet-angel",
+      "brand": "Maison Alhambra",
+      "category": "Perfumería Árabe",
+      "gender": "WOMEN",
+      "olfactory_family": "Floral Fruity Gourmand",
+      "concentration": "Eau de Parfum",
+      "variants": [
+        {
+          "sku": "MAIS-MAISONAL-100ML",
+          "name": "100 ml",
+          "size_ml": 100,
+          "price_mxn": 680.0,
+          "inventory_source": "OWN_STOCK",
+          "stock_on_hand": 5,
+          "lead_time_days": 0,
+          "unit_cost_mxn": 390.0,
+          "batch_code": "MA-KSA-2026-05"
+        }
+      ]
+    },
+    {
+      "name": "Sauvage",
+      "slug": "dior-sauvage",
+      "brand": "Dior",
+      "category": "Perfumería de Diseñador",
+      "gender": "MEN",
+      "olfactory_family": "Aromatic Fougère",
+      "concentration": "Eau de Parfum",
+      "variants": [
+        {
+          "sku": "DIOR-DIORSAUV-100ML",
+          "name": "100 ml",
+          "size_ml": 100,
+          "price_mxn": 2650.0,
+          "inventory_source": "OWN_STOCK",
+          "stock_on_hand": 5,
+          "lead_time_days": 0,
+          "unit_cost_mxn": 1820.0,
+          "batch_code": "DR-SVG-EDP-8841"
+        }
+      ]
+    },
+    {
+      "name": "Eros Flame",
+      "slug": "versace-eros-flame",
+      "brand": "Versace",
+      "category": "Perfumería de Diseñador",
+      "gender": "MEN",
+      "olfactory_family": "Oriental Fougère",
+      "concentration": "Eau de Parfum",
+      "variants": [
+        {
+          "sku": "VERS-VERSACEE-100ML",
+          "name": "100 ml",
+          "size_ml": 100,
+          "price_mxn": 1790.0,
+          "inventory_source": "OWN_STOCK",
+          "stock_on_hand": 5,
+          "lead_time_days": 0,
+          "unit_cost_mxn": 1180.0,
+          "batch_code": "VS-EFL-2026-09"
+        }
+      ]
+    },
+    {
+      "name": "Bleu de Chanel",
+      "slug": "chanel-bleu-de-chanel",
+      "brand": "Chanel",
+      "category": "Perfumería de Diseñador",
+      "gender": "MEN",
+      "olfactory_family": "Woody Aromatic",
+      "concentration": "Eau de Parfum",
+      "variants": [
+        {
+          "sku": "CHAN-CHANELBL-100ML",
+          "name": "100 ml",
+          "size_ml": 100,
+          "price_mxn": 3150.0,
+          "inventory_source": "SUPPLIER_STOCK",
+          "stock_on_hand": 5,
+          "lead_time_days": 3,
+          "unit_cost_mxn": 2240.0,
+          "batch_code": "CH-BDC-EDP-7712"
+        }
+      ]
+    },
+    {
+      "name": "Acqua di Giò Parfum",
+      "slug": "giorgio-armani-acqua-di-gio-parfum",
+      "brand": "Giorgio Armani",
+      "category": "Perfumería de Diseñador",
+      "gender": "MEN",
+      "olfactory_family": "Aquatic Aromatic",
+      "concentration": "Eau de Parfum",
+      "variants": [
+        {
+          "sku": "GIOR-GIORGIOA-100ML",
+          "name": "100 ml",
+          "size_ml": 100,
+          "price_mxn": 2480.0,
+          "inventory_source": "OWN_STOCK",
+          "stock_on_hand": 5,
+          "lead_time_days": 0,
+          "unit_cost_mxn": 1690.0,
+          "batch_code": "GA-ADGP-2026-07"
+        }
+      ]
+    },
+    {
+      "name": "Y Eau de Parfum",
+      "slug": "ysl-y-eau-de-parfum",
+      "brand": "Yves Saint Laurent",
+      "category": "Perfumería de Diseñador",
+      "gender": "MEN",
+      "olfactory_family": "Aromatic Fougère",
+      "concentration": "Eau de Parfum",
+      "variants": [
+        {
+          "sku": "YSL-YSLYEAUD-100ML",
+          "name": "100 ml",
+          "size_ml": 100,
+          "price_mxn": 2390.0,
+          "inventory_source": "SUPPLIER_STOCK",
+          "stock_on_hand": 5,
+          "lead_time_days": 3,
+          "unit_cost_mxn": 1620.0,
+          "batch_code": "YSL-YEDP-2026-06"
+        }
+      ]
+    }
+  ]
+}

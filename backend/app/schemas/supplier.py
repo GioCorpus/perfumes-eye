@@ -1,5 +1,4 @@
 from datetime import datetime
-from typing import Optional
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
@@ -7,16 +6,16 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field
 class SupplierBase(BaseModel):
     name: str = Field(..., min_length=1, max_length=200)
     slug: str = Field(..., min_length=1, max_length=220)
-    contact_name: Optional[str] = Field(None, max_length=200)
-    contact_email: Optional[EmailStr] = None
-    contact_phone: Optional[str] = Field(None, max_length=50)
-    address: Optional[str] = None
-    tax_id: Optional[str] = Field(None, max_length=50)
-    payment_terms: Optional[str] = Field(None, max_length=100)
+    contact_name: str | None = Field(None, max_length=200)
+    contact_email: EmailStr | None = None
+    contact_phone: str | None = Field(None, max_length=50)
+    address: str | None = None
+    tax_id: str | None = Field(None, max_length=50)
+    payment_terms: str | None = Field(None, max_length=100)
     currency: str = Field(default="MXN", max_length=3)
     is_active: bool = True
     is_preferred: bool = False
-    notes: Optional[str] = None
+    notes: str | None = None
 
 
 class SupplierCreate(SupplierBase):
@@ -24,18 +23,18 @@ class SupplierCreate(SupplierBase):
 
 
 class SupplierUpdate(BaseModel):
-    name: Optional[str] = Field(None, min_length=1, max_length=200)
-    slug: Optional[str] = Field(None, min_length=1, max_length=220)
-    contact_name: Optional[str] = Field(None, max_length=200)
-    contact_email: Optional[EmailStr] = None
-    contact_phone: Optional[str] = Field(None, max_length=50)
-    address: Optional[str] = None
-    tax_id: Optional[str] = Field(None, max_length=50)
-    payment_terms: Optional[str] = Field(None, max_length=100)
-    currency: Optional[str] = Field(None, max_length=3)
-    is_active: Optional[bool] = None
-    is_preferred: Optional[bool] = None
-    notes: Optional[str] = None
+    name: str | None = Field(None, min_length=1, max_length=200)
+    slug: str | None = Field(None, min_length=1, max_length=220)
+    contact_name: str | None = Field(None, max_length=200)
+    contact_email: EmailStr | None = None
+    contact_phone: str | None = Field(None, max_length=50)
+    address: str | None = None
+    tax_id: str | None = Field(None, max_length=50)
+    payment_terms: str | None = Field(None, max_length=100)
+    currency: str | None = Field(None, max_length=3)
+    is_active: bool | None = None
+    is_preferred: bool | None = None
+    notes: str | None = None
 
 
 class SupplierRead(SupplierBase):

@@ -11,6 +11,7 @@ from app.db.session import Base
 
 if TYPE_CHECKING:
     from app.models.product import ProductVariant
+    from app.models.shipment import OrderStatusHistory, Shipment
     from app.models.user import User
 
 
@@ -86,6 +87,20 @@ class Order(Base):
         lazy="selectin",
         cascade="all, delete-orphan",
         order_by="OrderItem.created_at",
+    )
+    shipments: Mapped[list[Shipment]] = relationship(
+        "Shipment",
+        back_populates="order",
+        lazy="selectin",
+        cascade="all, delete-orphan",
+        order_by="Shipment.created_at.desc()",
+    )
+    status_history: Mapped[list[OrderStatusHistory]] = relationship(
+        "OrderStatusHistory",
+        back_populates="order",
+        lazy="selectin",
+        cascade="all, delete-orphan",
+        order_by="OrderStatusHistory.created_at.desc()",
     )
     __table_args__ = (
         Index("ix_orders_user_status", "user_id", "status"),

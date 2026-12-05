@@ -1,5 +1,4 @@
 from datetime import datetime
-from typing import Optional
 
 from pydantic import BaseModel, ConfigDict
 
@@ -7,10 +6,10 @@ from pydantic import BaseModel, ConfigDict
 class CategoryBase(BaseModel):
     name: str
     slug: str
-    description: Optional[str] = None
-    parent_id: Optional[int] = None
-    gender: Optional[str] = None  # MEN, WOMEN, UNISEX
-    image_url: Optional[str] = None
+    description: str | None = None
+    parent_id: int | None = None
+    gender: str | None = None  # MEN, WOMEN, UNISEX
+    image_url: str | None = None
     display_order: int = 0
 
 
@@ -19,14 +18,14 @@ class CategoryCreate(CategoryBase):
 
 
 class CategoryUpdate(BaseModel):
-    name: Optional[str] = None
-    slug: Optional[str] = None
-    description: Optional[str] = None
-    parent_id: Optional[int] = None
-    gender: Optional[str] = None
-    image_url: Optional[str] = None
-    display_order: Optional[int] = None
-    is_active: Optional[bool] = None
+    name: str | None = None
+    slug: str | None = None
+    description: str | None = None
+    parent_id: int | None = None
+    gender: str | None = None
+    image_url: str | None = None
+    display_order: int | None = None
+    is_active: bool | None = None
 
 
 class CategoryRead(CategoryBase):

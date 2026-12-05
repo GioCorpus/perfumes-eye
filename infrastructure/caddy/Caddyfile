@@ -1,0 +1,91 @@
+# Perfumes EYE - Caddy Reverse Proxy Configuration
+# Automatic HTTPS via Let's Encrypt, security headers, and API routing
+
+{
+    # Email for Let's Encrypt registration (set via env or replace)
+    # email admin@perfumeseye.mx
+
+    # Use production ACME (Let's Encrypt) - staging for testing
+    # acme_ca https://acme-staging-v02.api.letsencrypt.org/directory
+}
+
+# Main domain - automatically provisions TLS
+{$APP_DOMAIN} {
+    # Security headers
+    header {
+        # Prevent MIME sniffing
+        X-Content-Type-Options "nosniff"
+        # Prevent clickjacking
+        X-Frame-Options "DENY"
+        # Referrer policy
+        Referrer-Policy "strict-origin-when-cross-origin"
+        # Permissions policy
+        Permissions-Policy "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"
+        # HSTS (1 year, include subdomains, preload)
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+        # Remove server header
+        -Server
+    }
+
+    # Rate limiting
+    rate_limit {
+        zone api 10m
+        key {remote}
+        burst 50
+    }
+
+    # API routes - proxy to frontend (which proxies to backend)
+    handle_path /api/* {
+        rate_limit {
+            zone api
+        }
+        reverse_proxy frontend:80 {
+            header_up Host {host}
+            header_up X-Real-IP {remote}
+            header_up X-Forwarded-For {remote}
+            header_up X-Forwarded-Proto {scheme}
+            header_up X-Request-ID {header.X-Request-ID}
+        }
+    }
+
+    # Health endpoints - direct to backend
+    handle /health* {
+        reverse_proxy backend:8000 {
+            header_up Host {host}
+            header_up X-Real-IP {remote}
+            header_up X-Forwarded-For {remote}
+            header_up X-Forwarded-Proto {scheme}
+        }
+    }
+
+    handle /api/v1/status {
+        reverse_proxy backend:8000 {
+            header_up Host {host}
+            header_up X-Real-IP {remote}
+            header_up X-Forwarded-For {remote}
+            header_up X-Forwarded-Proto {scheme}
+        }
+    }
+
+    # All other routes - serve SPA from frontend
+    handle {
+        reverse_proxy frontend:80 {
+            header_up Host {host}
+            header_up X-Real-IP {remote}
+            header_up X-Forwarded-For {remote}
+            header_up X-Forwarded-Proto {scheme}
+            header_up X-Request-ID {header.X-Request-ID}
+        }
+    }
+
+    # Logging
+    log {
+        output stdout
+        format json
+    }
+}
+
+# www redirect
+www.{$APP_DOMAIN} {
+    redir https://{$APP_DOMAIN}{uri} permanent
+}

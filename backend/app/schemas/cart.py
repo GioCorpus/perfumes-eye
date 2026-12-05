@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Literal, Optional
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -20,15 +20,15 @@ class CartItemRead(BaseModel):
     # Variant details (denormalized for response)
     sku: str
     variant_name: str
-    size_ml: Optional[int] = None
+    size_ml: int | None = None
     is_tester: bool
     product_name: str
     product_slug: str
     brand_name: str
     brand_slug: str
-    primary_image_url: Optional[str] = None
+    primary_image_url: str | None = None
     inventory_source: InventorySource
-    lead_time_days: Optional[int] = None
+    lead_time_days: int | None = None
     is_active: bool  # variant is_active
     product_is_active: bool  # product is_active
     current_price_mxn: int  # current price from variant
@@ -50,7 +50,7 @@ class CartItemUpdate(BaseModel):
 class CartRead(BaseModel):
     id: int
     session_token: str
-    user_id: Optional[int] = None
+    user_id: int | None = None
     status: CartStatus
     expires_at: datetime
     created_at: datetime
@@ -73,8 +73,8 @@ class CartValidationWarning(BaseModel):
     variant_id: int
     sku: str
     message: str
-    current_value: Optional[int] = None
-    requested_value: Optional[int] = None
+    current_value: int | None = None
+    requested_value: int | None = None
 
 
 class CartValidationSummary(BaseModel):

@@ -1,4 +1,5 @@
 from datetime import timedelta
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
@@ -19,8 +20,8 @@ router = APIRouter(prefix="/auth", tags=["Authentication"])
 @router.post("/login", response_model=Token)
 def login(
     credentials: LoginRequest,
-    db: Session = Depends(get_db),
-):
+    db: Annotated[Session, Depends(get_db)],
+) -> Token:
     """Authenticate user and return JWT access token."""
     user = db.query(User).filter(User.email == credentials.email).first()
 
@@ -51,6 +52,6 @@ def login(
 
 
 @router.get("/me", response_model=AuthMe)
-def get_me(current_user: User = Depends(get_current_user)):
+def get_me(current_user: Annotated[User, Depends(get_current_user)]) -> AuthMe:
     """Get current authenticated user profile."""
     return AuthMe(user=UserRead.model_validate(current_user))

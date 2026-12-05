@@ -1,5 +1,4 @@
 from datetime import datetime
-from typing import Optional
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -56,7 +55,7 @@ class AdminCatalogService:
         self.db.commit()
         return BrandRead.model_validate(created)
 
-    def update_brand(self, brand_id: int, brand_data: BrandUpdate) -> Optional[BrandRead]:
+    def update_brand(self, brand_id: int, brand_data: BrandUpdate) -> BrandRead | None:
         brand = self.brands.get_by_id(brand_id)
         if not brand:
             return None
@@ -89,8 +88,8 @@ class AdminCatalogService:
         self,
         page: int = 1,
         page_size: int = 20,
-        is_active: Optional[bool] = None,
-        search: Optional[str] = None,
+        is_active: bool | None = None,
+        search: str | None = None,
     ):
         """List all brands with pagination and filters (admin)."""
         from app.schemas import BrandList, BrandRead
@@ -104,7 +103,7 @@ class AdminCatalogService:
             total_pages=(total + page_size - 1) // page_size,
         )
 
-    def get_brand(self, brand_id: int) -> Optional[BrandRead]:
+    def get_brand(self, brand_id: int) -> BrandRead | None:
         """Get brand by ID (admin)."""
         brand = self.brands.get_by_id(brand_id)
         if brand:
@@ -131,7 +130,7 @@ class AdminCatalogService:
 
     def update_category(
         self, category_id: int, category_data: CategoryUpdate
-    ) -> Optional[CategoryRead]:
+    ) -> CategoryRead | None:
         category = self.categories.get_by_id(category_id)
         if not category:
             return None
@@ -159,9 +158,9 @@ class AdminCatalogService:
         self,
         page: int = 1,
         page_size: int = 20,
-        parent_id: Optional[int] = None,
-        gender: Optional[str] = None,
-        is_active: Optional[bool] = None,
+        parent_id: int | None = None,
+        gender: str | None = None,
+        is_active: bool | None = None,
     ):
         """List all categories with pagination and filters (admin)."""
         from app.schemas import CategoryList, CategoryRead
@@ -178,7 +177,7 @@ class AdminCatalogService:
             total_pages=(total + page_size - 1) // page_size,
         )
 
-    def get_category(self, category_id: int) -> Optional[CategoryRead]:
+    def get_category(self, category_id: int) -> CategoryRead | None:
         """Get category by ID (admin)."""
         category = self.categories.get_by_id(category_id)
         if category:
@@ -229,7 +228,7 @@ class AdminCatalogService:
         product_data: ProductUpdate,
         variants: list[ProductVariantCreate] | None = None,
         images: list[dict] | None = None,
-    ) -> Optional[ProductDetail]:
+    ) -> ProductDetail | None:
         update_dict = product_data.model_dump(exclude_none=True)
         update_dict["updated_at"] = datetime.utcnow().isoformat() + "Z"
 
@@ -277,7 +276,7 @@ class AdminCatalogService:
     # --- Variant Admin Methods ---
     def create_variant(
         self, product_id: int, variant_data: ProductVariantCreate
-    ) -> Optional[ProductVariantRead]:
+    ) -> ProductVariantRead | None:
         product = self.products.get_by_id(product_id)
         if not product:
             return None
@@ -314,7 +313,7 @@ class AdminCatalogService:
 
     def update_variant(
         self, variant_id: int, variant_data: ProductVariantUpdate
-    ) -> Optional[ProductVariantRead]:
+    ) -> ProductVariantRead | None:
         stmt = select(ProductVariant).where(ProductVariant.id == variant_id)
         variant = self.db.execute(stmt).scalar_one_or_none()
         if not variant:

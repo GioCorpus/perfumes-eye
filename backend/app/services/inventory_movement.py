@@ -1,5 +1,4 @@
 from datetime import datetime
-from typing import Optional
 
 from sqlalchemy.orm import Session
 
@@ -80,7 +79,7 @@ class InventoryMovementService:
         result = self.movements.get_by_id(created.id)
         return InventoryMovementRead.model_validate(result)
 
-    def get_movement(self, movement_id: int) -> Optional[InventoryMovementRead]:
+    def get_movement(self, movement_id: int) -> InventoryMovementRead | None:
         movement = self.movements.get_by_id(movement_id)
         if movement:
             return InventoryMovementRead.model_validate(movement)
@@ -90,7 +89,7 @@ class InventoryMovementService:
         self,
         page: int = 1,
         page_size: int = 20,
-        filters: Optional[InventoryMovementFilterParams] = None,
+        filters: InventoryMovementFilterParams | None = None,
     ) -> InventoryMovementList:
         filter_dict = filters.model_dump(exclude_none=True) if filters else {}
         items, total = self.movements.get_all(page, page_size, **filter_dict)

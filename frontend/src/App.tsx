@@ -1,8 +1,16 @@
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { HomePage } from './routes/HomePage'
 import { HealthPage } from './routes/HealthPage'
 import { DesignSystemPage } from './routes/DesignSystem/DesignSystemPage'
+import { AdminDashboard } from './components/admin'
+import { LoginPage } from './routes/LoginPage'
+
+// Protección simple de ruta admin (verifica token en memoria)
+function AdminRoute({ children }: { children: React.ReactNode }) {
+  const token = sessionStorage.getItem('admin_token')
+  return token ? <>{children}</> : <Navigate to="/login" replace />
+}
 
 export function App() {
   return (
@@ -12,6 +20,14 @@ export function App() {
         <Route path="health" element={<HealthPage />} />
         <Route path="design-system" element={<DesignSystemPage />} />
       </Route>
+      <Route path="/admin/*" element={
+        <AdminRoute>
+          <Layout />
+        </AdminRoute>
+      }>
+        <Route path="dashboard" element={<AdminDashboard />} />
+      </Route>
+      <Route path="/login" element={<LoginPage />} />
     </Routes>
   )
 }

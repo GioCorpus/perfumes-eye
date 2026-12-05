@@ -1,4 +1,3 @@
-from typing import Optional
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -10,10 +9,10 @@ class CategoryRepository:
     def __init__(self, db: Session):
         self.db = db
 
-    def get_by_id(self, category_id: int) -> Optional[Category]:
+    def get_by_id(self, category_id: int) -> Category | None:
         return self.db.get(Category, category_id)
 
-    def get_by_slug(self, slug: str) -> Optional[Category]:
+    def get_by_slug(self, slug: str) -> Category | None:
         stmt = select(Category).where(Category.slug == slug)
         return self.db.execute(stmt).scalar_one_or_none()
 
@@ -21,10 +20,10 @@ class CategoryRepository:
         self,
         page: int = 1,
         page_size: int = 20,
-        parent_id: Optional[int] = None,
+        parent_id: int | None = None,
         include_children: bool = False,
-        gender: Optional[str] = None,
-        is_active: Optional[bool] = None,
+        gender: str | None = None,
+        is_active: bool | None = None,
     ) -> tuple[list[Category], int]:
         stmt = select(Category)
         count_stmt = select(func.count(Category.id))
@@ -51,7 +50,7 @@ class CategoryRepository:
         items = self.db.execute(stmt).scalars().all()
         return items, total
 
-    def get_tree(self, parent_id: Optional[int] = None) -> list[Category]:
+    def get_tree(self, parent_id: int | None = None) -> list[Category]:
         """Get full category tree starting from parent_id (or roots if None)."""
         if parent_id is None:
             stmt = select(Category).where(Category.parent_id.is_(None)).where(Category.is_active)

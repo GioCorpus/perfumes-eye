@@ -1,4 +1,5 @@
-from typing import Optional
+
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
@@ -15,32 +16,32 @@ from app.services import CatalogService
 router = APIRouter(prefix="/products", tags=["Products"])
 
 
-def get_catalog_service(db: Session = Depends(get_db)) -> CatalogService:
+def get_catalog_service(db: Annotated[Session, Depends(get_db)]) -> CatalogService:
     return CatalogService(db)
 
 
 @router.get("", response_model=ProductList)
 def list_products(
-    page: int = Query(1, ge=1, description="Page number"),
-    page_size: int = Query(20, ge=1, le=100, description="Items per page"),
-    q: Optional[str] = Query(None, description="Search query"),
-    origin_type: Optional[str] = Query(None, description="ARABIAN or DESIGNER"),
-    brand: Optional[str] = Query(None, description="Brand slug"),
-    category: Optional[str] = Query(None, description="Category slug"),
-    gender: Optional[str] = Query(None, description="MEN, WOMEN, UNISEX"),
-    olfactory_family: Optional[str] = Query(None, description="Olfactory family"),
-    inventory_source: Optional[str] = Query(
-        None, description="OWN_STOCK, SUPPLIER_STOCK, MADE_TO_ORDER"
-    ),
-    min_price: Optional[int] = Query(None, description="Min price in MXN cents"),
-    max_price: Optional[int] = Query(None, description="Max price in MXN cents"),
-    is_featured: Optional[bool] = Query(None, description="Featured products only"),
-    is_new_arrival: Optional[bool] = Query(None, description="New arrivals only"),
-    sort: str = Query(
-        "featured", description="Sort: featured, price_asc, price_desc, newest, name_asc, name_desc"
-    ),
-    service: CatalogService = Depends(get_catalog_service),
-):
+    page: Annotated[int, Query(ge=1, description="Page number")] = 1,
+    page_size: Annotated[int, Query(ge=1, le=100, description="Items per page")] = 20,
+    q: Annotated[str | None, Query(description="Search query")] = None,
+    origin_type: Annotated[str | None, Query(description="ARABIAN or DESIGNER")] = None,
+    brand: Annotated[str | None, Query(description="Brand slug")] = None,
+    category: Annotated[str | None, Query(description="Category slug")] = None,
+    gender: Annotated[str | None, Query(description="MEN, WOMEN, UNISEX")] = None,
+    olfactory_family: Annotated[str | None, Query(description="Olfactory family")] = None,
+    inventory_source: Annotated[
+        str | None, Query(description="OWN_STOCK, SUPPLIER_STOCK, MADE_TO_ORDER")
+    ] = None,
+    min_price: Annotated[int | None, Query(description="Min price in MXN cents")] = None,
+    max_price: Annotated[int | None, Query(description="Max price in MXN cents")] = None,
+    is_featured: Annotated[bool | None, Query(description="Featured products only")] = None,
+    is_new_arrival: Annotated[bool | None, Query(description="New arrivals only")] = None,
+    sort: Annotated[
+        str, Query(description="Sort: featured, price_asc, price_desc, newest, name_asc, name_desc")
+    ] = "featured",
+    service: Annotated[CatalogService, Depends(get_catalog_service)] = None,
+) -> ProductList:
     filters = ProductFilterParams(
         q=q,
         origin_type=origin_type,
@@ -59,26 +60,26 @@ def list_products(
 
 @router.get("/featured", response_model=list[ProductRead])
 def get_featured_products(
-    limit: int = Query(8, ge=1, le=20),
-    service: CatalogService = Depends(get_catalog_service),
-):
+    limit: Annotated[int, Query(ge=1, le=20)] = 8,
+    service: Annotated[CatalogService, Depends(get_catalog_service)] = None,
+) -> list[ProductRead]:
     return service.get_featured(limit)
 
 
 @router.get("/new-arrivals", response_model=list[ProductRead])
 def get_new_arrivals(
-    limit: int = Query(8, ge=1, le=20),
-    service: CatalogService = Depends(get_catalog_service),
-):
+    limit: Annotated[int, Query(ge=1, le=20)] = 8,
+    service: Annotated[CatalogService, Depends(get_catalog_service)] = None,
+) -> list[ProductRead]:
     return service.get_new_arrivals(limit)
 
 
 @router.get("/gender/{gender}", response_model=list[ProductRead])
 def get_products_by_gender(
     gender: str,
-    limit: int = Query(8, ge=1, le=20),
-    service: CatalogService = Depends(get_catalog_service),
-):
+    limit: Annotated[int, Query(ge=1, le=20)] = 8,
+    service: Annotated[CatalogService, Depends(get_catalog_service)] = None,
+) -> list[ProductRead]:
     if gender.upper() not in ["MEN", "WOMEN", "UNISEX"]:
         raise HTTPException(status_code=400, detail="Invalid gender")
     return service.get_by_gender(gender.upper(), limit)
@@ -87,8 +88,8 @@ def get_products_by_gender(
 @router.get("/{slug}", response_model=ProductDetail)
 def get_product(
     slug: str,
-    service: CatalogService = Depends(get_catalog_service),
-):
+    service: Annotated[CatalogService, Depends(get_catalog_service)] = None,
+) -> ProductDetail:
     product = service.get_product(slug)
     if not product:
         raise HTTPException(status_code=404, detail="Product not found")
@@ -98,9 +99,9 @@ def get_product(
 @router.get("/{slug}/related", response_model=list[ProductRead])
 def get_related_products(
     slug: str,
-    limit: int = Query(4, ge=1, le=10),
-    service: CatalogService = Depends(get_catalog_service),
-):
+    limit: Annotated[int, Query(ge=1, le=10)] = 4,
+    service: Annotated[CatalogService, Depends(get_catalog_service)] = None,
+) -> list[ProductRead]:
     product = service.get_product(slug)
     if not product:
         raise HTTPException(status_code=404, detail="Product not found")

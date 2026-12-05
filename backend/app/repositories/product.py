@@ -1,5 +1,4 @@
 from datetime import datetime
-from typing import Optional
 
 from sqlalchemy import and_, asc, desc, func, or_, select
 from sqlalchemy.orm import Session, selectinload
@@ -20,11 +19,11 @@ class ProductRepository:
             selectinload(Product.images),
         ]
 
-    def get_by_id(self, product_id: int) -> Optional[Product]:
+    def get_by_id(self, product_id: int) -> Product | None:
         stmt = select(Product).options(*self._base_options()).where(Product.id == product_id)
         return self.db.execute(stmt).scalar_one_or_none()
 
-    def get_by_slug(self, slug: str) -> Optional[Product]:
+    def get_by_slug(self, slug: str) -> Product | None:
         stmt = select(Product).options(*self._base_options()).where(Product.slug == slug)
         return self.db.execute(stmt).scalar_one_or_none()
 
@@ -59,7 +58,7 @@ class ProductRepository:
         return self.db.execute(stmt).scalars().all()
 
     def get_related(
-        self, product_id: int, category_id: Optional[int], brand_id: int, limit: int = 4
+        self, product_id: int, category_id: int | None, brand_id: int, limit: int = 4
     ) -> list[Product]:
         stmt = (
             select(Product)
@@ -165,7 +164,7 @@ class ProductRepository:
         product_data: dict,
         variants_data: list[dict] | None = None,
         images_data: list[dict] | None = None,
-    ) -> Optional[Product]:
+    ) -> Product | None:
         """Update product with optional variants and images."""
         product = self.get_by_id(product_id)
         if not product:
@@ -236,7 +235,7 @@ class ProductRepository:
         self,
         page: int = 1,
         page_size: int = 20,
-        filters: Optional[dict] = None,
+        filters: dict | None = None,
         sort: str = "featured",
     ) -> tuple[list[Product], int]:
         stmt = select(Product).options(*self._base_options())

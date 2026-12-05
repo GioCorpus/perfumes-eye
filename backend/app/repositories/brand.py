@@ -1,4 +1,3 @@
-from typing import Optional
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -10,14 +9,14 @@ class BrandRepository:
     def __init__(self, db: Session):
         self.db = db
 
-    def get_by_id(self, brand_id: int) -> Optional[Brand]:
+    def get_by_id(self, brand_id: int) -> Brand | None:
         return self.db.get(Brand, brand_id)
 
-    def get_by_slug(self, slug: str) -> Optional[Brand]:
+    def get_by_slug(self, slug: str) -> Brand | None:
         stmt = select(Brand).where(Brand.slug == slug)
         return self.db.execute(stmt).scalar_one_or_none()
 
-    def get_by_name(self, name: str) -> Optional[Brand]:
+    def get_by_name(self, name: str) -> Brand | None:
         stmt = select(Brand).where(Brand.name == name)
         return self.db.execute(stmt).scalar_one_or_none()
 
@@ -25,8 +24,8 @@ class BrandRepository:
         self,
         page: int = 1,
         page_size: int = 20,
-        origin_type: Optional[str] = None,
-        is_active: Optional[bool] = None,
+        origin_type: str | None = None,
+        is_active: bool | None = None,
     ) -> tuple[list[Brand], int]:
         stmt = select(Brand)
         count_stmt = select(func.count(Brand.id))

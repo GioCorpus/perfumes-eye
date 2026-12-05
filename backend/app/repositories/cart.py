@@ -1,5 +1,4 @@
 from datetime import UTC, datetime, timedelta
-from typing import Optional
 
 from sqlalchemy import and_, delete, func, select, update
 from sqlalchemy.orm import Session, selectinload
@@ -26,7 +25,7 @@ class CartRepository:
             .selectinload(Product.images),
         ]
 
-    def get_by_session_token(self, session_token: str) -> Optional[Cart]:
+    def get_by_session_token(self, session_token: str) -> Cart | None:
         stmt = (
             select(Cart)
             .options(*self._base_options())
@@ -34,7 +33,7 @@ class CartRepository:
         )
         return self.db.execute(stmt).scalar_one_or_none()
 
-    def get_by_user_id(self, user_id: int) -> Optional[Cart]:
+    def get_by_user_id(self, user_id: int) -> Cart | None:
         stmt = (
             select(Cart)
             .options(*self._base_options())
@@ -42,12 +41,12 @@ class CartRepository:
         )
         return self.db.execute(stmt).scalar_one_or_none()
 
-    def get_by_id(self, cart_id: int) -> Optional[Cart]:
+    def get_by_id(self, cart_id: int) -> Cart | None:
         stmt = select(Cart).options(*self._base_options()).where(Cart.id == cart_id)
         return self.db.execute(stmt).scalar_one_or_none()
 
     def create(
-        self, session_token: str, user_id: Optional[int] = None, expires_days: int = 30
+        self, session_token: str, user_id: int | None = None, expires_days: int = 30
     ) -> Cart:
         now = datetime.now(UTC)
         expires_at = now + timedelta(days=expires_days)
@@ -65,7 +64,7 @@ class CartRepository:
         self.db.refresh(cart)
         return cart
 
-    def update_status(self, cart_id: int, status: CartStatus) -> Optional[Cart]:
+    def update_status(self, cart_id: int, status: CartStatus) -> Cart | None:
         cart = self.get_by_id(cart_id)
         if cart:
             cart.status = status
@@ -74,7 +73,7 @@ class CartRepository:
             self.db.refresh(cart)
         return cart
 
-    def update_expires_at(self, cart_id: int, expires_days: int = 30) -> Optional[Cart]:
+    def update_expires_at(self, cart_id: int, expires_days: int = 30) -> Cart | None:
         cart = self.get_by_id(cart_id)
         if cart:
             expires_at = datetime.now(UTC) + timedelta(days=expires_days)
@@ -84,7 +83,7 @@ class CartRepository:
             self.db.refresh(cart)
         return cart
 
-    def associate_user(self, cart_id: int, user_id: int) -> Optional[Cart]:
+    def associate_user(self, cart_id: int, user_id: int) -> Cart | None:
         cart = self.get_by_id(cart_id)
         if cart:
             cart.user_id = user_id
@@ -93,13 +92,13 @@ class CartRepository:
             self.db.refresh(cart)
         return cart
 
-    def get_item(self, cart_id: int, variant_id: int) -> Optional[CartItem]:
+    def get_item(self, cart_id: int, variant_id: int) -> CartItem | None:
         stmt = select(CartItem).where(
             and_(CartItem.cart_id == cart_id, CartItem.variant_id == variant_id)
         )
         return self.db.execute(stmt).scalar_one_or_none()
 
-    def get_item_by_id(self, item_id: int) -> Optional[CartItem]:
+    def get_item_by_id(self, item_id: int) -> CartItem | None:
         stmt = select(CartItem).where(CartItem.id == item_id)
         return self.db.execute(stmt).scalar_one_or_none()
 
@@ -124,7 +123,7 @@ class CartRepository:
         self.db.refresh(item)
         return item
 
-    def update_item_quantity(self, item_id: int, quantity: int) -> Optional[CartItem]:
+    def update_item_quantity(self, item_id: int, quantity: int) -> CartItem | None:
         item = self.get_item_by_id(item_id)
         if item:
             item.quantity = quantity
@@ -166,7 +165,7 @@ class CartRepository:
         self.db.flush()
         return result.rowcount
 
-    def merge_carts(self, user_cart_id: int, guest_cart_id: int) -> Optional[Cart]:
+    def merge_carts(self, user_cart_id: int, guest_cart_id: int) -> Cart | None:
         """Merge guest cart into user cart. Returns the merged user cart."""
         user_cart = self.get_by_id(user_cart_id)
         guest_cart = self.get_by_id(guest_cart_id)

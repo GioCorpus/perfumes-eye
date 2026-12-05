@@ -56,6 +56,14 @@ from app.schemas.product import (
     ProductVariantUpdate,
 )
 from app.schemas.supplier import SupplierCreate, SupplierList, SupplierRead, SupplierUpdate
+from app.schemas.whatsapp import (
+    WhatsAppHandoffRequest,
+    WhatsAppHandoffResponse,
+    WhatsAppLeadFilterParams,
+    WhatsAppLeadList,
+    WhatsAppLeadRead,
+    WhatsAppLeadStatusUpdate,
+)
 
 __all__ = [
     "AuthMe",
@@ -116,4 +124,11 @@ __all__ = [
     "ShippingQuoteItem",
     "ShippingQuoteRequest",
     "ShippingQuoteResponse",
+    # WhatsApp
+    "WhatsAppHandoffRequest",
+    "WhatsAppHandoffResponse",
+    "WhatsAppLeadFilterParams",
+    "WhatsAppLeadList",
+    "WhatsAppLeadRead",
+    "WhatsAppLeadStatusUpdate",
 ]

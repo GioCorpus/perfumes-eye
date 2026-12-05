@@ -1,10 +1,12 @@
-from typing import Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from typing import Annotated
+
+from fastapi import APIRouter, Body, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
 from app.core.security import require_admin_or_staff
 from app.db.session import get_db
+from app.models import User
 from app.schemas import (
     ProductCreate,
     ProductDetail,
@@ -20,44 +22,44 @@ from app.services import AdminCatalogService
 router = APIRouter(prefix="/products", tags=["Admin - Products"])
 
 
-def get_admin_service(db: Session = Depends(get_db)) -> AdminCatalogService:
+def get_admin_service(db: Annotated[Session, Depends(get_db)]) -> AdminCatalogService:
     return AdminCatalogService(db)
 
 
 @router.post("", response_model=ProductDetail, status_code=status.HTTP_201_CREATED)
 def create_product(
     product_data: ProductCreate,
-    variants: Optional[list[ProductVariantCreate]] = None,
-    images: Optional[list[dict]] = None,
-    service: AdminCatalogService = Depends(get_admin_service),
-    current_user=Depends(require_admin_or_staff),
-):
+    variants: Annotated[list[ProductVariantCreate] | None, Body()] = None,
+    images: Annotated[list[dict] | None, Body()] = None,
+    service: Annotated[AdminCatalogService, Depends(get_admin_service)] = None,
+    current_user: Annotated[User, Depends(require_admin_or_staff)] = None,
+) -> ProductDetail:
     """Create a new product with optional variants and images (admin/staff only)."""
     try:
         return service.create_product(product_data, variants, images)
     except ValueError as e:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e)) from e
 
 
 @router.get("", response_model=ProductList)
 def list_products(
-    page: int = Query(1, ge=1),
-    page_size: int = Query(20, ge=1, le=100),
-    q: Optional[str] = Query(None),
-    origin_type: Optional[str] = Query(None),
-    brand: Optional[str] = Query(None),
-    category: Optional[str] = Query(None),
-    gender: Optional[str] = Query(None),
-    olfactory_family: Optional[str] = Query(None),
-    inventory_source: Optional[str] = Query(None),
-    min_price: Optional[int] = Query(None),
-    max_price: Optional[int] = Query(None),
-    is_featured: Optional[bool] = Query(None),
-    is_new_arrival: Optional[bool] = Query(None),
-    sort: str = Query("featured"),
-    service: AdminCatalogService = Depends(get_admin_service),
-    current_user=Depends(require_admin_or_staff),
-):
+    page: Annotated[int, Query(ge=1)] = 1,
+    page_size: Annotated[int, Query(ge=1, le=100)] = 20,
+    q: Annotated[str | None, Query()] = None,
+    origin_type: Annotated[str | None, Query()] = None,
+    brand: Annotated[str | None, Query()] = None,
+    category: Annotated[str | None, Query()] = None,
+    gender: Annotated[str | None, Query()] = None,
+    olfactory_family: Annotated[str | None, Query()] = None,
+    inventory_source: Annotated[str | None, Query()] = None,
+    min_price: Annotated[int | None, Query()] = None,
+    max_price: Annotated[int | None, Query()] = None,
+    is_featured: Annotated[bool | None, Query()] = None,
+    is_new_arrival: Annotated[bool | None, Query()] = None,
+    sort: Annotated[str, Query()] = "featured",
+    service: Annotated[AdminCatalogService, Depends(get_admin_service)] = None,
+    current_user: Annotated[User, Depends(require_admin_or_staff)] = None,
+) -> ProductList:
     """List all products with pagination, filters, and sorting (admin/staff only)."""
     from app.repositories import ProductRepository
     from app.schemas import ProductFilterParams
@@ -142,9 +144,9 @@ def list_products(
 @router.get("/{product_id}", response_model=ProductDetail)
 def get_product(
     product_id: int,
-    service: AdminCatalogService = Depends(get_admin_service),
-    current_user=Depends(require_admin_or_staff),
-):
+    service: Annotated[AdminCatalogService, Depends(get_admin_service)],
+    current_user: Annotated[User, Depends(require_admin_or_staff)],
+) -> ProductDetail:
     """Get product by ID with full details (admin/staff only)."""
     product = service.products.get_by_id(product_id)
     if not product:
@@ -157,11 +159,11 @@ def get_product(
 def update_product(
     product_id: int,
     product_data: ProductUpdate,
-    variants: Optional[list[ProductVariantCreate]] = None,
-    images: Optional[list[dict]] = None,
-    service: AdminCatalogService = Depends(get_admin_service),
-    current_user=Depends(require_admin_or_staff),
-):
+    variants: Annotated[list[ProductVariantCreate] | None, Body()] = None,
+    images: Annotated[list[dict] | None, Body()] = None,
+    service: Annotated[AdminCatalogService, Depends(get_admin_service)] = None,
+    current_user: Annotated[User, Depends(require_admin_or_staff)] = None,
+) -> ProductDetail:
     """Update a product with optional variants and images (admin/staff only)."""
     try:
         product = service.update_product(product_id, product_data, variants, images)
@@ -169,15 +171,15 @@ def update_product(
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Product not found")
         return product
     except ValueError as e:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e)) from e
 
 
 @router.delete("/{product_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_product(
     product_id: int,
-    service: AdminCatalogService = Depends(get_admin_service),
-    current_user=Depends(require_admin_or_staff),
-):
+    service: Annotated[AdminCatalogService, Depends(get_admin_service)],
+    current_user: Annotated[User, Depends(require_admin_or_staff)],
+) -> None:
     """Delete a product (admin only)."""
     if not service.delete_product(product_id):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Product not found")
@@ -190,9 +192,9 @@ def delete_product(
 def create_variant(
     product_id: int,
     variant_data: ProductVariantCreate,
-    service: AdminCatalogService = Depends(get_admin_service),
-    current_user=Depends(require_admin_or_staff),
-):
+    service: Annotated[AdminCatalogService, Depends(get_admin_service)],
+    current_user: Annotated[User, Depends(require_admin_or_staff)],
+) -> ProductVariantRead:
     """Create a new variant for a product (admin/staff only)."""
     try:
         variant = service.create_variant(product_id, variant_data)
@@ -200,16 +202,16 @@ def create_variant(
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Product not found")
         return variant
     except ValueError as e:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e)) from e
 
 
 @router.patch("/variants/{variant_id}", response_model=ProductVariantRead)
 def update_variant(
     variant_id: int,
     variant_data: ProductVariantUpdate,
-    service: AdminCatalogService = Depends(get_admin_service),
-    current_user=Depends(require_admin_or_staff),
-):
+    service: Annotated[AdminCatalogService, Depends(get_admin_service)],
+    current_user: Annotated[User, Depends(require_admin_or_staff)],
+) -> ProductVariantRead:
     """Update a variant (admin/staff only)."""
     try:
         variant = service.update_variant(variant_id, variant_data)
@@ -217,15 +219,15 @@ def update_variant(
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Variant not found")
         return variant
     except ValueError as e:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e)) from e
 
 
 @router.delete("/variants/{variant_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_variant(
     variant_id: int,
-    service: AdminCatalogService = Depends(get_admin_service),
-    current_user=Depends(require_admin_or_staff),
-):
+    service: Annotated[AdminCatalogService, Depends(get_admin_service)],
+    current_user: Annotated[User, Depends(require_admin_or_staff)],
+) -> None:
     """Delete a variant (admin only)."""
     if not service.delete_variant(variant_id):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Variant not found")

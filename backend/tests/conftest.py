@@ -14,6 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.environ["APP_ENV"] = "test"
 os.environ["DATABASE_URL"] = "sqlite:///./test.db"
 os.environ["ALEMBIC_FORCE_OFFLINE"] = "1"
+os.environ["RATE_LIMIT_ENABLED"] = "false"
 
 from app.db.session import Base, get_db
 from app.main import app

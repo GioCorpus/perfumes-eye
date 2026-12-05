@@ -1,10 +1,12 @@
-from typing import Optional
+
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
 from app.core.security import require_admin_or_staff
 from app.db.session import get_db
+from app.models import User
 from app.schemas import (
     InventoryMovementCreate,
     InventoryMovementFilterParams,
@@ -16,7 +18,7 @@ from app.services import InventoryMovementService
 router = APIRouter(prefix="/inventory", tags=["Admin - Inventory"])
 
 
-def get_movement_service(db: Session = Depends(get_db)) -> InventoryMovementService:
+def get_movement_service(db: Annotated[Session, Depends(get_db)]) -> InventoryMovementService:
     return InventoryMovementService(db)
 
 
@@ -25,30 +27,30 @@ def get_movement_service(db: Session = Depends(get_db)) -> InventoryMovementServ
 )
 def create_movement(
     movement_data: InventoryMovementCreate,
-    service: InventoryMovementService = Depends(get_movement_service),
-    current_user=Depends(require_admin_or_staff),
-):
+    service: Annotated[InventoryMovementService, Depends(get_movement_service)],
+    current_user: Annotated[User, Depends(require_admin_or_staff)],
+) -> InventoryMovementRead:
     """Record a new inventory movement (admin/staff only)."""
     try:
         return service.create_movement(movement_data, current_user.id)
     except ValueError as e:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e)) from e
 
 
 @router.get("/movements", response_model=InventoryMovementList)
 def list_movements(
-    page: int = Query(1, ge=1),
-    page_size: int = Query(20, ge=1, le=100),
-    variant_id: Optional[int] = Query(None),
-    movement_type: Optional[str] = Query(None),
-    supplier_id: Optional[int] = Query(None),
-    actor_user_id: Optional[int] = Query(None),
-    batch_code: Optional[str] = Query(None),
-    date_from: Optional[str] = Query(None, description="ISO date string"),
-    date_to: Optional[str] = Query(None, description="ISO date string"),
-    service: InventoryMovementService = Depends(get_movement_service),
-    current_user=Depends(require_admin_or_staff),
-):
+    page: Annotated[int, Query(ge=1)] = 1,
+    page_size: Annotated[int, Query(ge=1, le=100)] = 20,
+    variant_id: Annotated[int | None, Query()] = None,
+    movement_type: Annotated[str | None, Query()] = None,
+    supplier_id: Annotated[int | None, Query()] = None,
+    actor_user_id: Annotated[int | None, Query()] = None,
+    batch_code: Annotated[str | None, Query()] = None,
+    date_from: Annotated[str | None, Query(description="ISO date string")] = None,
+    date_to: Annotated[str | None, Query(description="ISO date string")] = None,
+    service: Annotated[InventoryMovementService, Depends(get_movement_service)] = None,
+    current_user: Annotated[User, Depends(require_admin_or_staff)] = None,
+) -> InventoryMovementList:
     """List inventory movements with pagination and filters (admin/staff only)."""
     filters = InventoryMovementFilterParams(
         variant_id=variant_id,
@@ -65,9 +67,9 @@ def list_movements(
 @router.get("/movements/{movement_id}", response_model=InventoryMovementRead)
 def get_movement(
     movement_id: int,
-    service: InventoryMovementService = Depends(get_movement_service),
-    current_user=Depends(require_admin_or_staff),
-):
+    service: Annotated[InventoryMovementService, Depends(get_movement_service)],
+    current_user: Annotated[User, Depends(require_admin_or_staff)],
+) -> InventoryMovementRead:
     """Get inventory movement by ID (admin/staff only)."""
     movement = service.get_movement(movement_id)
     if not movement:
@@ -77,11 +79,11 @@ def get_movement(
 
 @router.get("/summary")
 def get_inventory_summary(
-    variant_id: Optional[int] = Query(None),
-    inventory_source: Optional[str] = Query(None),
-    service: InventoryMovementService = Depends(get_movement_service),
-    current_user=Depends(require_admin_or_staff),
-):
+    variant_id: Annotated[int | None, Query()] = None,
+    inventory_source: Annotated[str | None, Query()] = None,
+    service: Annotated[InventoryMovementService, Depends(get_movement_service)] = None,
+    current_user: Annotated[User, Depends(require_admin_or_staff)] = None,
+) -> dict:
     """Get inventory summary by variant (admin/staff only)."""
     from sqlalchemy import select
 

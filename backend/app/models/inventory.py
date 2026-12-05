@@ -30,6 +30,9 @@ class Inventory(Base):
     reserved_quantity: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     available_quantity: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
 
+    # Low stock alert threshold
+    low_stock_threshold: Mapped[int] = mapped_column(Integer, default=10, nullable=False)
+
     # Reorder / supplier info
     reorder_point: Mapped[int] = mapped_column(Integer, default=10, nullable=False)
     reorder_quantity: Mapped[int] = mapped_column(Integer, default=50, nullable=False)

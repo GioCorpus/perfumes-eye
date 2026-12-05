@@ -925,7 +925,7 @@ def seed_products(
             db.flush()
 
             # Create variants
-            for i, vdata in enumerate(pdata["variants"]):
+            for _i, vdata in enumerate(pdata["variants"]):
                 sku = f"{brand.slug.upper()[:4]}-{product.slug.upper().replace('-', '')[:8]}-{vdata['size_ml']}ML"
                 variant = ProductVariant(
                     product_id=product.id,

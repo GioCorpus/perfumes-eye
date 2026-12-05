@@ -1,0 +1,69 @@
+# Perfumes EYE Backend - Docker Ignore
+# Excludes files not needed in production image
+
+# Git & version control
+.git
+.gitignore
+
+# Python environment
+.venv
+venv
+env
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+.coverage
+htmlcov
+
+# IDE & editor
+.vscode
+.idea
+*.swp
+*.swo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# Tests
+tests/
+test_*.py
+conftest.py
+
+# Database & migrations (handled separately)
+migrations/versions/*.pyc
+alembic.ini
+
+# Logs
+*.log
+logs/
+
+# Build artifacts
+dist/
+build/
+*.egg-info
+
+# Documentation
+docs/
+README.md
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Scripts (dev only)
+*.sh
+*.bat
+*.ps1
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Coverage
+coverage.xml

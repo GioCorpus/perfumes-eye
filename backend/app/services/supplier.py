@@ -1,4 +1,3 @@
-from typing import Optional
 
 from sqlalchemy.orm import Session
 
@@ -11,13 +10,13 @@ class SupplierService:
         self.db = db
         self.suppliers = SupplierRepository(db)
 
-    def get_supplier(self, supplier_id: int) -> Optional[SupplierRead]:
+    def get_supplier(self, supplier_id: int) -> SupplierRead | None:
         supplier = self.suppliers.get_by_id(supplier_id)
         if supplier:
             return SupplierRead.model_validate(supplier)
         return None
 
-    def get_supplier_by_slug(self, slug: str) -> Optional[SupplierRead]:
+    def get_supplier_by_slug(self, slug: str) -> SupplierRead | None:
         supplier = self.suppliers.get_by_slug(slug)
         if supplier:
             return SupplierRead.model_validate(supplier)
@@ -27,8 +26,8 @@ class SupplierService:
         self,
         page: int = 1,
         page_size: int = 20,
-        is_active: Optional[bool] = None,
-        search: Optional[str] = None,
+        is_active: bool | None = None,
+        search: str | None = None,
     ) -> SupplierList:
         items, total = self.suppliers.get_all(page, page_size, is_active, search)
         return SupplierList(
@@ -66,7 +65,7 @@ class SupplierService:
 
     def update_supplier(
         self, supplier_id: int, supplier_data: SupplierUpdate
-    ) -> Optional[SupplierRead]:
+    ) -> SupplierRead | None:
         supplier = self.suppliers.get_by_id(supplier_id)
         if not supplier:
             return None

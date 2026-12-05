@@ -4,6 +4,7 @@ from app.repositories.category import CategoryRepository
 from app.repositories.inventory_movement import InventoryMovementRepository
 from app.repositories.product import ProductRepository
 from app.repositories.supplier import SupplierRepository
+from app.repositories.whatsapp_repository import WhatsAppRepository
 
 __all__ = [
     "BrandRepository",
@@ -12,4 +13,5 @@ __all__ = [
     "ProductRepository",
     "SupplierRepository",
     "InventoryMovementRepository",
+    "WhatsAppRepository",
 ]

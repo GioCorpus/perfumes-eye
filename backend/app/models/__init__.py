@@ -13,8 +13,10 @@ from app.models.order import (
     PaymentWebhookEvent,
 )
 from app.models.product import InventorySource, Product, ProductImage, ProductVariant
+from app.models.shipment import OrderStatusHistory, Shipment, ShipmentStatus
 from app.models.supplier import Supplier
 from app.models.user import User, UserRole
+from app.models.whatsapp_lead import WhatsAppLead, WhatsAppLeadSource, WhatsAppLeadStatus
 
 __all__ = [
     "Brand",
@@ -39,4 +41,10 @@ __all__ = [
     "PaymentProvider",
     "PaymentStatus",
     "PaymentWebhookEvent",
+    "WhatsAppLead",
+    "WhatsAppLeadSource",
+    "WhatsAppLeadStatus",
+    "Shipment",
+    "ShipmentStatus",
+    "OrderStatusHistory",
 ]
