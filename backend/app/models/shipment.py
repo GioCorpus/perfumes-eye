@@ -14,7 +14,7 @@ if TYPE_CHECKING:
     from app.models.user import User
 
 
-class ShipmentStatus(str, enum.Enum):
+class ShipmentStatus(str, enum.Enum):  # noqa: UP042
     CREATED = "created"
     SHIPPED = "shipped"
     IN_TRANSIT = "in_transit"

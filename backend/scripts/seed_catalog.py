@@ -5,24 +5,25 @@ Ejecutar desde la carpeta backend con el venv activado:
 """
 from __future__ import annotations
 
-import sys
 import os
-from datetime import datetime, timezone
+import sys
+from datetime import UTC, datetime
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from app.db.session import get_engine, Base
+from sqlalchemy.orm import Session
+
+from app.db.session import get_engine
 from app.models.brand import Brand
 from app.models.category import Category
-from app.models.product import Product, ProductVariant, InventorySource
-from sqlalchemy.orm import Session
+from app.models.product import InventorySource, Product, ProductVariant
 
 # ─────────────────────────────────────────────
 # Helpers
 # ─────────────────────────────────────────────
 
 def now() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%f")
+    return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%S.%f")
 
 def get_or_create(session: Session, model, filters: dict, defaults: dict):
     obj = session.query(model).filter_by(**filters).first()

@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from app.models.order import Order
 
 
-class WhatsAppLeadStatus(str, enum.Enum):
+class WhatsAppLeadStatus(str, enum.Enum):  # noqa: UP042
     NEW = "new"
     CONTACTED = "contacted"
     QUALIFIED = "qualified"
@@ -23,7 +23,7 @@ class WhatsAppLeadStatus(str, enum.Enum):
     CLOSED = "closed"
 
 
-class WhatsAppLeadSource(str, enum.Enum):
+class WhatsAppLeadSource(str, enum.Enum):  # noqa: UP042
     PRODUCT_DETAIL = "product_detail"
     CART = "cart"
     CHECKOUT = "checkout"

@@ -17,7 +17,7 @@ if TYPE_CHECKING:
     from app.models.supplier import Supplier
 
 
-class InventorySource(str, enum.Enum):
+class InventorySource(str, enum.Enum):  # noqa: UP042
     OWN_STOCK = "OWN_STOCK"
     SUPPLIER_STOCK = "SUPPLIER_STOCK"
     MADE_TO_ORDER = "MADE_TO_ORDER"

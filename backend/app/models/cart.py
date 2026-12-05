@@ -14,7 +14,7 @@ if TYPE_CHECKING:
     from app.models.user import User
 
 
-class CartStatus(str, enum.Enum):
+class CartStatus(str, enum.Enum):  # noqa: UP042
     ACTIVE = "active"
     CONVERTED = "converted"  # Converted to order
     ABANDONED = "abandoned"

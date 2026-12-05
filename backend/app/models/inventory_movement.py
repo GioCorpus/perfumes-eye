@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from app.models.user import User
 
 
-class InventoryMovementType(str, enum.Enum):
+class InventoryMovementType(str, enum.Enum):  # noqa: UP042
     INBOUND = "inbound"  # Stock received from supplier/purchase
     OUTBOUND = "outbound"  # Stock shipped/sold
     ADJUSTMENT_INCREASE = "adjustment_increase"  # Positive adjustment (found stock)

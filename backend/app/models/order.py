@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from app.models.user import User
 
 
-class OrderStatus(str, enum.Enum):
+class OrderStatus(str, enum.Enum):  # noqa: UP042
     PENDING_PAYMENT = "pending_payment"
     PAID = "paid"
     CANCELLED = "cancelled"
@@ -23,7 +23,7 @@ class OrderStatus(str, enum.Enum):
     FULFILLED = "fulfilled"
 
 
-class PaymentStatus(str, enum.Enum):
+class PaymentStatus(str, enum.Enum):  # noqa: UP042
     PENDING = "pending"
     SUCCEEDED = "succeeded"
     FAILED = "failed"
@@ -31,7 +31,7 @@ class PaymentStatus(str, enum.Enum):
     REFUNDED = "refunded"
 
 
-class PaymentProvider(str, enum.Enum):
+class PaymentProvider(str, enum.Enum):  # noqa: UP042
     MERCADO_PAGO = "mercado_pago"
     CONEKTA = "conekta"
     SANDBOX = "sandbox"

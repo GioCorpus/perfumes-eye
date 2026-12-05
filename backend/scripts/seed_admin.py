@@ -1,16 +1,16 @@
 """Script to seed the initial admin user."""
 
 import sys
-from pathlib import Path
 from datetime import UTC, datetime
+from pathlib import Path
 
 # Add backend to path so we can import app modules
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BACKEND_DIR))
 
-from app.core.security import get_password_hash
-from app.db.session import get_session_local
-from app.models import User, UserRole
+from app.core.security import get_password_hash  # noqa: E402
+from app.db.session import get_session_local  # noqa: E402
+from app.models import User, UserRole  # noqa: E402
 
 
 def seed_admin() -> None:
