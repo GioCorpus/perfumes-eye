@@ -3,6 +3,8 @@ import { Sparkles, Shield, Truck, Crown, MessageCircle } from 'lucide-react';
 import { FragranceCard } from '../components/products/FragranceCard';
 import { Skeleton } from '../components/ui';
 import { useProducts } from '../hooks/useProducts';
+import { Button } from '../components/ui/Button';
+import { createWhatsAppUrl, WHATSAPP_MESSAGES } from '../config/contact';
 
 export function HomePage() {
   const features = [
@@ -38,6 +40,10 @@ export function HomePage() {
     return genderMatch && typeMatch;
   });
 
+  const handleWhatsAppClick = () => {
+    window.open(createWhatsAppUrl(WHATSAPP_MESSAGES.general), '_blank', 'noopener,noreferrer');
+  };
+
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
@@ -56,18 +62,22 @@ export function HomePage() {
               Calidad verificada, envíos nacionales y experiencia luxury.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="#catalog"
-                className="inline-flex items-center justify-center gap-2 px-8 py-3 bg-accent text-text font-semibold rounded-lg hover:bg-accent-light transition-colors"
+              <Button
+                variant="primary"
+                size="lg"
+                leftIcon={<Sparkles className="h-5 w-5" aria-hidden="true" />}
+                onClick={() => document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 Explorar Catálogo
-              </a>
-              <a
-                href="/health"
-                className="inline-flex items-center justify-center gap-2 px-8 py-3 border border-border text-text font-semibold rounded-lg hover:bg-border transition-colors"
+              </Button>
+              <Button
+                variant="outline"
+                size="lg"
+                leftIcon={<MessageCircle className="h-5 w-5" aria-hidden="true" />}
+                onClick={handleWhatsAppClick}
               >
-                Estado del Sistema
-              </a>
+                Consultar por WhatsApp
+              </Button>
             </div>
           </div>
         </div>
@@ -109,33 +119,29 @@ export function HomePage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10 flex-wrap">
             <div className="flex items-center gap-2 flex-wrap" role="group" aria-label="Filtrar por género">
               {['ALL', 'MEN', 'WOMEN', 'UNISEX'].map((g) => (
-                <button
+                <Button
                   key={g}
+                  variant={genderFilter === g ? 'primary' : 'outline'}
+                  size="sm"
                   onClick={() => setGenderFilter(g)}
-                  className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-                    genderFilter === g
-                      ? 'bg-accent text-text'
-                      : 'border border-border text-text-muted hover:border-gold/50 hover:text-text'
-                  }`}
+                  className="transition-colors"
                 >
                   {g === 'ALL' ? 'Todos' : g === 'MEN' ? 'Hombre' : g === 'WOMEN' ? 'Mujer' : 'Unisex'}
-                </button>
+                </Button>
               ))}
             </div>
 
             <div className="flex items-center gap-2 flex-wrap" role="group" aria-label="Filtrar por tipo de marca">
               {['ALL', 'ARABIAN', 'DESIGNER'].map((t) => (
-                <button
+                <Button
                   key={t}
+                  variant={typeFilter === t ? 'primary' : 'outline'}
+                  size="sm"
                   onClick={() => setTypeFilter(t)}
-                  className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-                    typeFilter === t
-                      ? 'bg-accent text-text'
-                      : 'border border-border text-text-muted hover:border-gold/50 hover:text-text'
-                  }`}
+                  className="transition-colors"
                 >
                   {t === 'ALL' ? 'Todos' : t === 'ARABIAN' ? 'Árabe' : 'Diseñador'}
-                </button>
+                </Button>
               ))}
             </div>
           </div>
@@ -150,12 +156,9 @@ export function HomePage() {
           ) : error ? (
             <div className="text-center py-12 bg-surface-light rounded-xl border border-border">
               <p className="text-red mb-4">{error}</p>
-              <button
-                onClick={() => window.location.reload()}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-accent text-text font-semibold rounded-lg hover:bg-accent-light transition-colors"
-              >
+              <Button variant="primary" onClick={() => window.location.reload()}>
                 Reintentar
-              </button>
+              </Button>
             </div>
           ) : filtered.length === 0 ? (
             <div className="text-center py-12">
@@ -199,22 +202,21 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* CTA Section - Replaces "Listo para comenzar" */}
+      {/* CTA Section */}
       <section className="py-20 bg-surface-light">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl sm:text-4xl font-bold text-text mb-4">¿No encontraste tu fragancia?</h2>
           <p className="text-text-muted mb-8 max-w-2xl mx-auto">
             Contáctanos por WhatsApp y te asesoramos personalmente
           </p>
-          <a
-            href="https://wa.me/526861234567"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-8 py-3 bg-green text-white font-semibold rounded-lg hover:bg-green/90 transition-colors"
+          <Button
+            variant="whatsapp"
+            size="lg"
+            leftIcon={<MessageCircle className="h-5 w-5" aria-hidden="true" />}
+            onClick={handleWhatsAppClick}
           >
-            <MessageCircle className="h-5 w-5" aria-hidden="true" />
             Consultar por WhatsApp
-          </a>
+          </Button>
         </div>
       </section>
     </div>

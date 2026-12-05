@@ -1,5 +1,6 @@
 import { Heart, ShoppingBag, Star } from 'lucide-react';
 import { Badge } from '../ui';
+import { useState } from 'react';
 
 export interface FragranceCardProps {
   name: string;
@@ -46,6 +47,11 @@ export function FragranceCard({
   onClick,
 }: FragranceCardProps) {
   const inventory = INVENTORY_LABELS[inventoryType] || INVENTORY_LABELS.own_stock;
+  const [imageError, setImageError] = useState(false);
+
+  const handleImageError = () => {
+    setImageError(true);
+  };
 
   return (
     <article
@@ -58,16 +64,19 @@ export function FragranceCard({
     >
       {/* Image */}
       <div className="relative aspect-square bg-surface-alt overflow-hidden">
-        {image ? (
+        {image && !imageError ? (
           <img
             src={image}
             alt={name}
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             loading="lazy"
+            onError={handleImageError}
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center">
-            <span className="text-muted text-2xl font-display">🖼️</span>
+          <div className="w-full h-full flex flex-col items-center justify-center gap-2 p-4 text-center">
+            <span className="text-4xl">🌸</span>
+            <span className="text-sm font-medium text-muted line-clamp-2">{name}</span>
+            <span className="text-xs text-muted/60">{brand}</span>
           </div>
         )}
 

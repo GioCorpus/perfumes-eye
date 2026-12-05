@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router-dom';
 import { Header } from './layout/Header';
 import { Footer } from './layout/Footer';
+import { WhatsAppFloatButton } from './whatsapp';
 
 export function Layout() {
   return (
@@ -10,6 +11,7 @@ export function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <WhatsAppFloatButton />
     </div>
   );
 }

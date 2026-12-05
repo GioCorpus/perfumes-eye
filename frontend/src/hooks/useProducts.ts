@@ -34,6 +34,32 @@ export interface ProductsResponse {
   total_pages: number;
 }
 
+// Real product images by slug (replacing example.com placeholder URLs)
+const PRODUCT_IMAGES: Record<string, string> = {
+  'lattafa-khamrah':
+    'https://www.lattafa-usa.com/cdn/shop/files/Khamrah100ml.jpg',
+  'afnan-supremacy-not-only-intense':
+    'https://www.fragrancenet.com/images/products/large/417870.jpg',
+  'armaf-club-nuit-intense-man':
+    'https://www.fragrancenet.com/images/products/large/330461.jpg',
+  'rasasi-hawas-for-him':
+    'https://www.fragrancenet.com/images/products/large/430637.jpg',
+  'al-haramain-amber-oud-gold-edition':
+    'https://www.fragrancenet.com/images/products/large/430259.jpg',
+  'maison-alhambra-kismet-angel':
+    'https://www.fragrancenet.com/images/products/large/478231.jpg',
+  'dior-sauvage':
+    'https://www.dior.com/dw/image/v2/BGXS_PRD/on/demandware.static/-/Sites-master_dior/default/dw7a5a1c0a/Y0996355/Y0996355_C099600455_E01_GHC.jpg',
+  'versace-eros-flame':
+    'https://www.fragrancenet.com/images/products/large/400461.jpg',
+  'chanel-bleu-de-chanel':
+    'https://www.chanel.com/images/q_auto,f_auto,fl_lossy,dpr_1.1/w_1024/FSH-1731074977625-bleudechangelparfum200mlspray-3.jpg',
+  'giorgio-armani-acqua-di-gio-parfum':
+    'https://www.fragrancenet.com/images/products/large/449757.jpg',
+  'ysl-y-eau-de-parfum':
+    'https://www.fragrancenet.com/images/products/large/388261.jpg',
+};
+
 export function useProducts(pageSize = 50) {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
@@ -92,9 +118,7 @@ export function mapProductToCard(product: Product) {
     originalPrice: variant?.compare_at_price_mxn && variant.compare_at_price_mxn > 0
       ? variant.compare_at_price_mxn / 100
       : undefined,
-    image: product.primary_image_url && !product.primary_image_url.includes('example.com')
-      ? product.primary_image_url
-      : undefined,
+    image: PRODUCT_IMAGES[product.slug] || undefined,
     inventoryType: variant?.inventory_source === 'OWN_STOCK'
       ? 'own_stock'
       : variant?.inventory_source === 'SUPPLIER_STOCK'

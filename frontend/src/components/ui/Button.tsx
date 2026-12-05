@@ -1,12 +1,14 @@
 import { ButtonHTMLAttributes, forwardRef } from 'react';
 
-export type ButtonVariant = 'primary' | 'outline' | 'champagne' | 'ghost';
+export type ButtonVariant = 'primary' | 'outline' | 'champagne' | 'ghost' | 'whatsapp';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   size?: ButtonSize;
   isLoading?: boolean;
+  leftIcon?: React.ReactNode;
+  rightIcon?: React.ReactNode;
 }
 
 const variantStyles: Record<ButtonVariant, string> = {
@@ -14,6 +16,7 @@ const variantStyles: Record<ButtonVariant, string> = {
   outline: 'bg-transparent text-ink border border-ink hover:bg-ink hover:text-white',
   champagne: 'bg-champagne text-ink hover:bg-champagne/90 border border-champagne',
   ghost: 'bg-transparent text-ink hover:bg-surface-alt border border-transparent',
+  whatsapp: 'bg-green-600 text-white hover:bg-green-700 border border-green-600',
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
@@ -31,6 +34,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       isLoading = false,
       disabled,
       className = '',
+      leftIcon,
+      rightIcon,
       ...props
     },
     ref
@@ -53,7 +58,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         `}
         {...props}
       >
-        {isLoading && (
+        {isLoading ? (
           <svg
             className="animate-spin h-4 w-4"
             xmlns="http://www.w3.org/2000/svg"
@@ -75,8 +80,13 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
               d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
             />
           </svg>
+        ) : (
+          <>
+            {leftIcon && <span className="flex-shrink-0" aria-hidden="true">{leftIcon}</span>}
+            {children}
+            {rightIcon && <span className="flex-shrink-0" aria-hidden="true">{rightIcon}</span>}
+          </>
         )}
-        {children}
       </button>
     );
   }
