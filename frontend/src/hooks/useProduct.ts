@@ -23,8 +23,8 @@ export function useProduct(slug: string | undefined) {
 
       try {
         const [productData, relatedData] = await Promise.all([
-          fetchProduct(slug),
-          fetchRelatedProducts(slug, 4),
+          fetchProduct(slug as string),
+          fetchRelatedProducts(slug as string, 4),
         ]);
 
         if (!cancelled) {
