@@ -6,6 +6,7 @@ import { DesignSystemPage } from './routes/DesignSystem/DesignSystemPage'
 import { AdminDashboard } from './components/admin'
 import { LoginPage } from './routes/LoginPage'
 import { ContactPage } from './routes/ContactPage'
+import { ProductDetailPage } from './routes/ProductDetailPage'
 
 // Protección simple de ruta admin (verifica token en memoria)
 function AdminRoute({ children }: { children: React.ReactNode }) {
@@ -21,6 +22,7 @@ export function App() {
         <Route path="health" element={<HealthPage />} />
         <Route path="contacto" element={<ContactPage />} />
         <Route path="design-system" element={<DesignSystemPage />} />
+        <Route path="producto/:slug" element={<ProductDetailPage />} />
       </Route>
       <Route path="/admin/*" element={
         <AdminRoute>
