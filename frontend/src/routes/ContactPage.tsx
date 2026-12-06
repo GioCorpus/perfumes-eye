@@ -19,7 +19,7 @@ export function ContactPage() {
           </h1>
           <p className="font-ui text-lg text-muted max-w-2xl mx-auto">
             ¿Tienes dudas sobre nuestros perfumes? ¿Necesitas asesoría personalizada?
-            Nuestro equipo está listo para ayudarte por WhatsApp.
+            Nuestro equipo está listo para ayudarte por WhatsApp.code "C:\Users\HP\Documents\Documentos Personales GACB\Demo\perfumes-eye\frontend\src\routes\ContactPage.tsx"
           </p>
         </section>
 
@@ -128,8 +128,8 @@ export function ContactPage() {
                 <MessageCircle className="h-5 w-5 text-champagne flex-shrink-0 ml-4" aria-hidden="true" />
               </dt>
               <dd className="px-5 pb-5 text-muted text-sm border-t border-border">
-                Somos una boutique 100% digital. Esto nos permite ofrecer mejores precios y mayor variedad.
-                Envíos a todo México con seguimiento.
+                Sí, contamos con tienda física en <strong>Mexicali, Baja California</strong>.
+                También realizamos envíos a todo México con seguimiento en tiempo real.
               </dd>
             </div>
 

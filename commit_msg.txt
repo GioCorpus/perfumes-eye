@@ -1,1 +1,1 @@
-\"feat: complete buttons CTA navigation contact system audit\"  
+\"fix: corrige FAQ tienda fisica - elimina duplicado y actualiza respuesta con ubicacion Mexicali\"  
