@@ -1,0 +1,137 @@
+with open('src/components/products/FragranceCard.tsx', 'a', encoding='utf-8') as f:
+    f.write("""
+export function FragranceCard({
+  name,
+  brand,
+  price,
+  originalPrice,
+  image,
+  rating = 4.5,
+  reviewCount = 0,
+  inventoryType = 'own_stock',
+  isFavorite = false,
+  onFavoriteToggle,
+  onAddToCart,
+  onClick,
+}: FragranceCardProps) {
+  const inventory = INVENTORY_LABELS[inventoryType] || INVENTORY_LABELS.own_stock;
+  const placeholderRef = useRef<HTMLDivElement>(null);
+
+  const handleImageError = (e: React.SyntheticEvent<HTMLImageElement>) => {
+    const target = e.currentTarget;
+    target.style.display = 'none';
+    if (placeholderRef.current) {
+      placeholderRef.current.style.display = 'flex';
+    }
+  };
+
+  return (
+    <article
+      className="group relative bg-white border border-border rounded-xl overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-champagne/50 cursor-pointer"
+      onClick={onClick}
+      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick?.(); } }}
+      tabIndex={0}
+      role="button"
+      aria-label={name}
+    >
+      {/* Image */}
+      <div className="relative aspect-square bg-surface-alt overflow-hidden">
+        {image ? (
+          <img
+            src={image}
+            alt={name}
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
+            onError={handleImageError}
+          />
+        ) : (
+          <div
+            ref={placeholderRef}
+            className="w-full h-full flex flex-col items-center justify-center gap-2 p-4 text-center"
+          >
+            <span className="text-5xl">🌸</span>
+            <span className="text-sm font-medium text-muted line-clamp-2">{name}</span>
+            <span className="text-xs text-muted/60">{brand}</span>
+          </div>
+        )}
+
+        {/* Placeholder (hidden by default, shown on image error) */}
+        <div
+          ref={placeholderRef}
+          style={{ display: 'none' }}
+          className="w-full h-full flex flex-col items-center justify-center gap-2 p-4 text-center"
+        >
+          <span className="text-5xl">🌸</span>
+          <span className="text-sm font-medium text-muted line-clamp-2">{name}</span>
+          <span className="text-xs text-muted/60">{brand}</span>
+        </div>
+
+        {/* Favorite Button */}
+        <button
+          type="button"
+          className="absolute top-3 right-3 z-10 p-2 rounded-full bg-white/90 backdrop-blur-sm shadow-sm hover:bg-white transition-all duration-200"
+          onClick={(e) => { e.stopPropagation(); onFavoriteToggle?.(); }}
+          aria-label={isFavorite ? 'Quitar de favoritos' : 'Agregar a favoritos'}
+          aria-pressed={isFavorite}
+        >
+          <Heart
+            className={`h-5 w-5 transition-colors ${isFavorite ? 'fill-champagne text-champagne' : 'text-muted'}`}
+            aria-hidden="true"
+          />
+        </button>
+
+        {/* Inventory Badge */}
+        <div className="absolute bottom-3 left-3">
+          <Badge variant={inventory.variant} size="sm">
+            {inventory.label}
+          </Badge>
+        </div>
+
+        {/* Quick Add to Cart */}
+        {onAddToCart && (
+          <button
+            type="button"
+            className="absolute bottom-3 right-3 p-2 rounded-full bg-white/90 backdrop-blur-sm shadow-sm opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-200 hover:bg-champagne hover:text-ink"
+            onClick={(e) => { e.stopPropagation(); onAddToCart(); }}
+            aria-label="Agregar al carrito"
+          >
+            <ShoppingBag className="h-5 w-5" aria-hidden="true" />
+          </button>
+        )}
+      </div>
+
+      {/* Content */}
+      <div className="p-4 space-y-2">
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            <p className="font-ui text-xs font-medium text-champagne tracking-wide uppercase">{brand}</p>
+            <h3 className="font-display text-lg font-medium text-ink mt-0.5 line-clamp-1">{name}</h3>
+          </div>
+        </div>
+
+        {/* Rating */}
+        {rating && (
+          <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-0.5" aria-label={`${rating} de 5 estrellas`}>
+              <Star className="h-4 w-4 fill-champagne text-champagne" aria-hidden="true" />
+              <span className="font-ui text-sm font-medium text-ink">{rating.toFixed(1)}</span>
+            </div>
+            {reviewCount > 0 && (
+              <span className="font-ui text-xs text-muted">({reviewCount})</span>
+            )}
+          </div>
+        )}
+
+        {/* Price */}
+        <div className="flex items-baseline gap-2">
+          <span className="font-ui text-xl font-semibold text-ink tabular-nums">{formatMXN(price)}</span>
+          {originalPrice && originalPrice > price && (
+            <span className="font-ui text-sm text-muted line-through">{formatMXN(originalPrice)}</span>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+""")
+print('Part 3 done')

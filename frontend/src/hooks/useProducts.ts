@@ -35,7 +35,20 @@ export interface ProductsResponse {
 }
 
 // Real product images by slug (replacing example.com placeholder URLs)
+// Using Unsplash for reliable CORS-free images
 const PRODUCT_IMAGES: Record<string, string> = {
+  // Current 5 products in DB
+  'chanel-no-5':
+    'https://images.unsplash.com/photo-1541643600914-78b084683702?w=400&q=80',
+  'dior-sauvage':
+    'https://images.unsplash.com/photo-1547887537-6158d64c35b3?w=400&q=80',
+  'armani-acqua-di-gio':
+    'https://images.unsplash.com/photo-1619994403073-2cec844b8e63?w=400&q=80',
+  'versace-bright-crystal':
+    'https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=400&q=80',
+  'carolina-herrera-good-girl':
+    'https://images.unsplash.com/photo-1592945403407-9caf930b4f2b?w=400&q=80',
+  // Additional products (existing entries kept for reference)
   'lattafa-khamrah':
     'https://www.lattafa-usa.com/cdn/shop/files/Khamrah100ml.jpg',
   'afnan-supremacy-not-only-intense':
@@ -48,8 +61,6 @@ const PRODUCT_IMAGES: Record<string, string> = {
     'https://www.fragrancenet.com/images/products/large/430259.jpg',
   'maison-alhambra-kismet-angel':
     'https://www.fragrancenet.com/images/products/large/478231.jpg',
-  'dior-sauvage':
-    'https://www.dior.com/dw/image/v2/BGXS_PRD/on/demandware.static/-/Sites-master_dior/default/dw7a5a1c0a/Y0996355/Y0996355_C099600455_E01_GHC.jpg',
   'versace-eros-flame':
     'https://www.fragrancenet.com/images/products/large/400461.jpg',
   'chanel-bleu-de-chanel':
@@ -111,6 +122,13 @@ export function useProducts(pageSize = 50) {
 export function mapProductToCard(product: Product) {
   const variant = product.default_variant;
 
+  // Prioritize mapped image, filter out example.com placeholder URLs
+  const mappedImage = PRODUCT_IMAGES[product.slug];
+  const apiImage = product.primary_image_url?.includes('example.com')
+    ? undefined
+    : product.primary_image_url ?? undefined;
+  const finalImage = mappedImage ?? apiImage;
+
   return {
     name: product.name,
     brand: product.brand_name,
@@ -118,7 +136,7 @@ export function mapProductToCard(product: Product) {
     originalPrice: variant?.compare_at_price_mxn && variant.compare_at_price_mxn > 0
       ? variant.compare_at_price_mxn / 100
       : undefined,
-    image: PRODUCT_IMAGES[product.slug] || undefined,
+    image: finalImage,
     inventoryType: variant?.inventory_source === 'OWN_STOCK'
       ? 'own_stock'
       : variant?.inventory_source === 'SUPPLIER_STOCK'

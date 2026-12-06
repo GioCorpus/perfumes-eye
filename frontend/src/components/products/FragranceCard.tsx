@@ -1,6 +1,6 @@
-import { Heart, ShoppingBag, Star } from 'lucide-react';
-import { Badge } from '../ui';
-import { useState } from 'react';
+import { Heart, ShoppingBag, Star } from 'lucide-react';  
+import { Badge } from '../ui';  
+import { useRef } from 'react'; 
 
 export interface FragranceCardProps {
   name: string;
@@ -47,24 +47,28 @@ export function FragranceCard({
   onClick,
 }: FragranceCardProps) {
   const inventory = INVENTORY_LABELS[inventoryType] || INVENTORY_LABELS.own_stock;
-  const [imageError, setImageError] = useState(false);
+  const placeholderRef = useRef<HTMLDivElement>(null);
 
-  const handleImageError = () => {
-    setImageError(true);
+  const handleImageError = (e: React.SyntheticEvent<HTMLImageElement>) => {
+    const target = e.currentTarget;
+    target.style.display = 'none';
+    if (placeholderRef.current) {
+      placeholderRef.current.style.display = 'flex';
+    }
   };
 
   return (
     <article
       className="group relative bg-white border border-border rounded-xl overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-champagne/50 cursor-pointer"
       onClick={onClick}
-      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick?.(); }}}
+      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick?.(); } }}
       tabIndex={0}
       role="button"
       aria-label={name}
     >
       {/* Image */}
       <div className="relative aspect-square bg-surface-alt overflow-hidden">
-        {image && !imageError ? (
+        {image ? (
           <img
             src={image}
             alt={name}
@@ -73,12 +77,26 @@ export function FragranceCard({
             onError={handleImageError}
           />
         ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center gap-2 p-4 text-center">
-            <span className="text-4xl">🌸</span>
+          <div
+            ref={placeholderRef}
+            className="w-full h-full flex flex-col items-center justify-center gap-2 p-4 text-center"
+          >
+            <span className="text-5xl">🌸</span>
             <span className="text-sm font-medium text-muted line-clamp-2">{name}</span>
             <span className="text-xs text-muted/60">{brand}</span>
           </div>
         )}
+
+        {/* Placeholder (hidden by default, shown on image error) */}
+        <div
+          ref={placeholderRef}
+          style={{ display: 'none' }}
+          className="w-full h-full flex flex-col items-center justify-center gap-2 p-4 text-center"
+        >
+          <span className="text-5xl">🌸</span>
+          <span className="text-sm font-medium text-muted line-clamp-2">{name}</span>
+          <span className="text-xs text-muted/60">{brand}</span>
+        </div>
 
         {/* Favorite Button */}
         <button
