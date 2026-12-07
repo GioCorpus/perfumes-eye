@@ -16,10 +16,10 @@ export function ThemeToggle() {
         transition-all duration-300 ease-in-out
         focus-visible:outline-none focus-visible:ring-2
         focus-visible:ring-champagne focus-visible:ring-offset-2
-        focus-visible:ring-offset-surface
+        focus-visible:ring-offset-[var(--color-surface)]
         ${isDark
-          ? 'bg-gray-800 border-gray-700 text-champagne hover:bg-gray-700'
-          : 'bg-gray-100 border-gray-200 text-gray-700 hover:bg-gray-200'
+          ? 'bg-[var(--color-surface-alt)] border-[var(--color-border)] text-[var(--color-champagne)] hover:bg-[var(--color-border)]'
+          : 'bg-[var(--color-surface-alt)] border-[var(--color-border)] text-[var(--color-ink)] hover:bg-[var(--color-border)]'
         }
       `}
       type="button"

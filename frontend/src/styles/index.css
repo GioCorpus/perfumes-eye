@@ -1,32 +1,46 @@
 @import "tailwindcss";
 
 @theme {
-  /* M2 Design Tokens - Modern Luxury Editorial Aesthetic (Light Theme) */
+  /* ============================================
+     LIGHT MODE TOKENS (Default - Primary Theme)
+     ============================================ */
   --color-ink: #151515;
   --color-surface: #FFFFFF;
   --color-surface-alt: #F3F3F3;
+  --color-surface-light: #FAF8F5;
   --color-champagne: #C6AE83;
+  --color-champagne-hover: #B89D73;
   --color-muted: #777777;
   --color-border: #E5E5E5;
   --color-focus: #C6AE83;
   --color-gold: #D4A843;
   --color-text: #151515;
   --color-text-muted: #777777;
-  --color-surface-light: #FAFAFA;
+  --color-success: #16A34A;
+  --color-success-bg: #DCFCE7;
+  --color-error: #DC2626;
+  --color-error-bg: #FEF2F2;
 
-  /* Dark Mode Tokens - Luxury E-Commerce (from UI Pro Max skill) */
-  --color-bg: #0C0A09;
+  /* ============================================
+     DARK MODE TOKENS (Explicit opt-in only)
+     ============================================ */
+  --color-bg-dark: #0C0A09;
   --color-surface-dark: #131318;
   --color-surface-alt-dark: #1C1C24;
+  --color-surface-light-dark: #1A1714;
   --color-ink-dark: #F0EDE8;
   --color-muted-dark: #9A9490;
   --color-border-dark: #2A2520;
   --color-champagne-dark: #D4B483;
+  --color-champagne-hover-dark: #E8C88A;
   --color-focus-dark: #D4B483;
   --color-gold-dark: #E8C88A;
   --color-text-dark: #F0EDE8;
   --color-text-muted-dark: #9A9490;
-  --color-surface-light-dark: #1A1714;
+  --color-success-dark: #4ADE80;
+  --color-success-bg-dark: #064E1B;
+  --color-error-dark: #F87171;
+  --color-error-bg-dark: #450A0A;
 
   /* Admin Dashboard Dark Theme Tokens */
   --color-admin-bg: #0a0a0f;
@@ -64,6 +78,9 @@
   --radius-xl: 1rem;
 }
 
+/* ============================================
+   BASE STYLES - Light Mode (Default)
+   ============================================ */
 * {
   box-sizing: border-box;
 }
@@ -82,20 +99,107 @@ body {
   line-height: 1.6;
 }
 
-/* Dark mode class applied to <html> */
+/* ============================================
+   DARK MODE - Explicit .dark class on <html>
+   ============================================ */
 .dark {
   --color-surface: var(--color-surface-dark);
   --color-surface-alt: var(--color-surface-alt-dark);
+  --color-surface-light: var(--color-surface-light-dark);
   --color-ink: var(--color-ink-dark);
   --color-muted: var(--color-muted-dark);
   --color-border: var(--color-border-dark);
   --color-champagne: var(--color-champagne-dark);
+  --color-champagne-hover: var(--color-champagne-hover-dark);
   --color-focus: var(--color-focus-dark);
   --color-gold: var(--color-gold-dark);
   --color-text: var(--color-text-dark);
   --color-text-muted: var(--color-text-muted-dark);
-  --color-surface-light: var(--color-surface-light-dark);
-  background-color: var(--color-bg);
+  --color-success: var(--color-success-dark);
+  --color-success-bg: var(--color-success-bg-dark);
+  --color-error: var(--color-error-dark);
+  --color-error-bg: var(--color-error-bg-dark);
+  background-color: var(--color-bg-dark);
+}
+
+/* Smooth theme transitions */
+*, *::before, *::after {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: 200ms;
+  transition-timing-function: ease-in-out;
+}
+
+/* Exceptions: no transition on images, videos, iframes */
+img, video, iframe {
+  transition: none;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+input, textarea, select {
+  font-family: inherit;
+}
+
+::selection {
+  background-color: var(--color-champagne);
+  color: var(--color-ink);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted);
+}
+
+/* Focus visible for accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Typography utilities */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-ui {
+  font-family: var(--font-ui);
+}
+
+.text-balance {
+  text-wrap: balance;
 }
 
 /* Smooth theme transitions */

@@ -42,10 +42,10 @@ export function WhatsAppFloatButton() {
         }`}
         role="tooltip"
       >
-        <div className="flex items-center gap-2 px-4 py-2.5 bg-ink text-white rounded-lg shadow-lg whitespace-nowrap dark:bg-white dark:text-ink">
-          <MessageCircle className="w-5 h-5 text-green-400 dark:text-green-500" aria-hidden="true" />
+        <div className="flex items-center gap-2 px-4 py-2.5 bg-[var(--color-ink)] text-white rounded-lg shadow-lg whitespace-nowrap">
+          <MessageCircle className="w-5 h-5 text-green-400" aria-hidden="true" />
           <span className="font-medium text-sm">Asesor WhatsApp</span>
-          <kbd className="hidden sm:inline-flex px-1.5 py-0.5 text-xs bg-white/20 dark:bg-gray-800/50 rounded">Click</kbd>
+          <kbd className="hidden sm:inline-flex px-1.5 py-0.5 text-xs bg-white/20 rounded">Click</kbd>
         </div>
       </div>
 

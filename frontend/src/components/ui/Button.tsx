@@ -11,13 +11,21 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   rightIcon?: React.ReactNode;
 }
 
-// Theme-aware variant styles using CSS variables for proper light/dark mode contrast
+// Theme-aware variant styles using CSS variables ONLY (no dark: classes)
+// Light mode uses --color-ink (dark), --color-surface (white), --color-champagne (gold)
+// Dark mode uses --color-ink (light), --color-surface (dark), --color-champagne (gold)
+// CSS variables automatically swap based on .dark class on <html>
 const variantStyles: Record<ButtonVariant, string> = {
-  primary: 'bg-ink text-white hover:bg-ink/90 border border-ink dark:bg-white dark:text-ink dark:hover:bg-ink/10',
-  outline: 'bg-transparent text-ink border border-ink hover:bg-ink hover:text-white dark:text-white dark:border-white dark:hover:bg-white dark:hover:text-ink',
-  champagne: 'bg-champagne text-ink hover:bg-champagne/90 border border-champagne dark:bg-champagne-dark dark:text-ink dark:hover:bg-champagne-dark/90',
-  ghost: 'bg-transparent text-ink hover:bg-surface-alt border border-transparent dark:text-white dark:hover:bg-gray-800',
-  whatsapp: 'bg-green-600 text-white hover:bg-green-700 border border-green-600 dark:bg-green-600 dark:text-white dark:hover:bg-green-700',
+  // Primary: Dark background (ink) with white text in light mode; Light background (ink=light) with dark text in dark mode
+  primary: 'bg-[var(--color-ink)] text-white hover:bg-[var(--color-ink)]/90 border border-[var(--color-ink)]',
+  // Outline: Transparent background with ink border/text; hover fills with ink
+  outline: 'bg-transparent text-[var(--color-ink)] border border-[var(--color-ink)] hover:bg-[var(--color-ink)] hover:text-white',
+  // Champagne: Gold background with ink text (works in both modes since champagne is gold in both)
+  champagne: 'bg-[var(--color-champagne)] text-[var(--color-ink)] hover:bg-[var(--color-champagne-hover)] border border-[var(--color-champagne)]',
+  // Ghost: Transparent with ink text; hover uses surface-alt
+  ghost: 'bg-transparent text-[var(--color-ink)] hover:bg-[var(--color-surface-alt)] border border-transparent',
+  // WhatsApp: Green brand colors (consistent across themes)
+  whatsapp: 'bg-green-600 text-white hover:bg-green-700 border border-green-600',
 };
 
 const sizeStyles: Record<ButtonSize, string> = {

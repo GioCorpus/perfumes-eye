@@ -24,18 +24,18 @@ export function Header() {
   const closeMenu = () => setIsMenuOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 dark:bg-gray-950/95 backdrop-blur-sm border-b border-border dark:border-gray-800">
+    <header className="sticky top-0 z-50 bg-[var(--color-surface)]/95 backdrop-blur-sm border-b border-[var(--color-border)]">
       <nav className="relative" aria-label="Navegación principal">
         <Container as="div">
           <div className="flex h-16 sm:h-20 items-center justify-between">
             {/* Brand */}
             <Link
               to="/"
-              className="flex items-center gap-2 font-display text-xl sm:text-2xl font-medium text-ink dark:text-white"
+              className="flex items-center gap-2 font-display text-xl sm:text-2xl font-medium text-[var(--color-ink)]"
               aria-label="Perfumes EYE - Inicio"
               onClick={closeMenu}
             >
-              <Sparkles className="h-7 w-7 text-champagne" aria-hidden="true" />
+              <Sparkles className="h-7 w-7 text-[var(--color-champagne)]" aria-hidden="true" />
               <span className="tracking-tight">PERFUMES EYE</span>
             </Link>
 
@@ -48,8 +48,8 @@ export function Header() {
                   className={`
                     text-sm font-medium transition-colors duration-200
                     ${location.pathname === link.path
-                      ? 'text-champagne'
-                      : 'text-ink dark:text-white hover:text-champagne dark:hover:text-champagne'
+                      ? 'text-[var(--color-champagne)]'
+                      : 'text-[var(--color-ink)] hover:text-[var(--color-champagne)]'
                     }
                   `}
                   aria-current={location.pathname === link.path ? 'page' : undefined}
@@ -60,7 +60,7 @@ export function Header() {
               ))}
 
               <Link to="/carrito" onClick={closeMenu} aria-label="Carrito de compras">
-                <ShoppingBag className="h-5 w-5 text-ink dark:text-white hover:text-champagne dark:hover:text-champagne transition-colors" aria-hidden="true" />
+                <ShoppingBag className="h-5 w-5 text-[var(--color-ink)] hover:text-[var(--color-champagne)] transition-colors" aria-hidden="true" />
               </Link>
 
               <ThemeToggle />
@@ -69,11 +69,11 @@ export function Header() {
             {/* Mobile Menu Button */}
             <div className="md:hidden flex items-center gap-4">
               <Link to="/carrito" aria-label="Carrito de compras">
-                <ShoppingBag className="h-5 w-5 text-ink dark:text-white" aria-hidden="true" />
+                <ShoppingBag className="h-5 w-5 text-[var(--color-ink)]" aria-hidden="true" />
               </Link>
               <button
                 type="button"
-                className="inline-flex items-center justify-center p-2 rounded-md text-ink dark:text-white hover:bg-surface-alt dark:hover:bg-gray-800"
+                className="inline-flex items-center justify-center p-2 rounded-md text-[var(--color-ink)] hover:bg-[var(--color-surface-alt)]"
                 onClick={toggleMenu}
                 aria-expanded={isMenuOpen}
                 aria-controls="mobile-menu"
@@ -88,7 +88,7 @@ export function Header() {
           {isMenuOpen && (
             <div
               id="mobile-menu"
-              className="md:hidden py-4 border-t border-border dark:border-gray-700 animate-slide-down"
+              className="md:hidden py-4 border-t border-[var(--color-border)] animate-slide-down"
               role="navigation"
               aria-label="Menú móvil"
             >
@@ -100,8 +100,8 @@ export function Header() {
                     className={`
                       px-2 py-3 text-base font-medium rounded-md
                       ${location.pathname === link.path
-                        ? 'bg-surface-alt dark:bg-gray-800 text-champagne'
-                        : 'text-ink dark:text-white hover:bg-surface-alt dark:hover:bg-gray-800 hover:text-champagne dark:hover:text-champagne'
+                        ? 'bg-[var(--color-surface-alt)] text-[var(--color-champagne)]'
+                        : 'text-[var(--color-ink)] hover:bg-[var(--color-surface-alt)] hover:text-[var(--color-champagne)]'
                       }
                     `}
                     aria-current={location.pathname === link.path ? 'page' : undefined}
@@ -110,15 +110,15 @@ export function Header() {
                     {link.label}
                   </Link>
                 ))}
-                <div className="pt-2 border-t border-border dark:border-gray-700 flex items-center justify-between">
+                <div className="pt-2 border-t border-[var(--color-border)] flex items-center justify-between">
                   <Link
                     to="/carrito"
-                    className="text-base font-medium text-ink dark:text-white hover:text-champagne dark:hover:text-champagne"
+                    className="text-base font-medium text-[var(--color-ink)] hover:text-[var(--color-champagne)]"
                     onClick={closeMenu}
                   >
                     Carrito
                   </Link>
-                  <ShoppingBag className="h-5 w-5 text-ink dark:text-white" aria-hidden="true" />
+                  <ShoppingBag className="h-5 w-5 text-[var(--color-ink)]" aria-hidden="true" />
                 </div>
                 <div className="pt-2 flex justify-center">
                   <ThemeToggle />

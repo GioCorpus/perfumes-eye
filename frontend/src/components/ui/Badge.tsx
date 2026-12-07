@@ -8,12 +8,16 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   size?: BadgeSize;
 }
 
+// Theme-aware variant styles using CSS variables ONLY (no dark: classes)
+// Light mode uses --color-ink (dark), --color-surface (white), --color-champagne (gold)
+// Dark mode uses --color-ink (light), --color-surface (dark), --color-champagne (gold)
+// CSS variables automatically swap based on .dark class on <html>
 const variantStyles: Record<BadgeVariant, string> = {
-  default: 'bg-ink text-white',
-  champagne: 'bg-champagne text-ink',
-  muted: 'bg-surface-alt text-muted',
-  success: 'bg-green-600 text-white',
-  outline: 'bg-transparent text-ink border border-ink',
+  default: 'bg-[var(--color-ink)] text-white',
+  champagne: 'bg-[var(--color-champagne)] text-[var(--color-ink)]',
+  muted: 'bg-[var(--color-surface-alt)] text-[var(--color-muted)]',
+  success: 'bg-[var(--color-success)] text-white',
+  outline: 'bg-transparent text-[var(--color-ink)] border border-[var(--color-ink)]',
 };
 
 const sizeStyles: Record<BadgeSize, string> = {

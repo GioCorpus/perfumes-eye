@@ -59,7 +59,7 @@ export function FragranceCard({
 
   return (
     <article
-      className="group relative bg-white dark:bg-gray-900 border border-border dark:border-gray-700 rounded-xl overflow-hidden transition-all duration-300 hover:shadow-lg dark:hover:shadow-gray-900 hover:border-champagne/50 dark:hover:border-champagne/30 cursor-pointer"
+      className="group relative bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-[var(--color-champagne)]/50 cursor-pointer"
       onClick={onClick}
       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick?.(); } }}
       tabIndex={0}
@@ -67,7 +67,7 @@ export function FragranceCard({
       aria-label={name}
     >
       {/* Image */}
-      <div className="relative aspect-square bg-surface-alt dark:bg-gray-800 overflow-hidden">
+      <div className="relative aspect-square bg-[var(--color-surface-alt)] overflow-hidden">
         {image ? (
           <img
             src={image}
@@ -82,8 +82,8 @@ export function FragranceCard({
             className="w-full h-full flex flex-col items-center justify-center gap-2 p-4 text-center"
           >
             <span className="text-5xl">🌸</span>
-            <span className="text-sm font-medium text-muted dark:text-gray-400 line-clamp-2">{name}</span>
-            <span className="text-xs text-muted/60 dark:text-gray-500">{brand}</span>
+            <span className="text-sm font-medium text-[var(--color-muted)] line-clamp-2">{name}</span>
+            <span className="text-xs text-[var(--color-muted)]/60">{brand}</span>
           </div>
         )}
 
@@ -94,20 +94,20 @@ export function FragranceCard({
           className="w-full h-full flex flex-col items-center justify-center gap-2 p-4 text-center"
         >
           <span className="text-5xl">🌸</span>
-          <span className="text-sm font-medium text-muted dark:text-gray-400 line-clamp-2">{name}</span>
-          <span className="text-xs text-muted/60 dark:text-gray-500">{brand}</span>
+          <span className="text-sm font-medium text-[var(--color-muted)] line-clamp-2">{name}</span>
+          <span className="text-xs text-[var(--color-muted)]/60">{brand}</span>
         </div>
 
         {/* Favorite Button */}
         <button
           type="button"
-          className="absolute top-3 right-3 z-10 p-2 rounded-full bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm shadow-sm hover:bg-white dark:hover:bg-gray-800 transition-all duration-200"
+          className="absolute top-3 right-3 z-10 p-2 rounded-full bg-[var(--color-surface)]/90 backdrop-blur-sm shadow-sm hover:bg-[var(--color-surface)] transition-all duration-200"
           onClick={(e) => { e.stopPropagation(); onFavoriteToggle?.(); }}
           aria-label={isFavorite ? 'Quitar de favoritos' : 'Agregar a favoritos'}
           aria-pressed={isFavorite}
         >
           <Heart
-            className={`h-5 w-5 transition-colors ${isFavorite ? 'fill-champagne text-champagne' : 'text-muted dark:text-gray-400'}`}
+            className={`h-5 w-5 transition-colors ${isFavorite ? 'fill-[var(--color-champagne)] text-[var(--color-champagne)]' : 'text-[var(--color-muted)]'}`}
             aria-hidden="true"
           />
         </button>
@@ -123,7 +123,7 @@ export function FragranceCard({
         {onAddToCart && (
           <button
             type="button"
-            className="absolute bottom-3 right-3 p-2 rounded-full bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm shadow-sm opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-200 hover:bg-champagne hover:text-ink"
+            className="absolute bottom-3 right-3 p-2 rounded-full bg-[var(--color-surface)]/90 backdrop-blur-sm shadow-sm opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-200 hover:bg-[var(--color-champagne)] hover:text-[var(--color-ink)]"
             onClick={(e) => { e.stopPropagation(); onAddToCart(); }}
             aria-label="Agregar al carrito"
           >
@@ -136,8 +136,8 @@ export function FragranceCard({
       <div className="p-4 space-y-2">
         <div className="flex items-start justify-between gap-2">
           <div>
-            <p className="font-ui text-xs font-medium text-champagne tracking-wide uppercase">{brand}</p>
-            <h3 className="font-display text-lg font-medium text-ink dark:text-white mt-0.5 line-clamp-1">{name}</h3>
+            <p className="font-ui text-xs font-medium text-[var(--color-champagne)] tracking-wide uppercase">{brand}</p>
+            <h3 className="font-display text-lg font-medium text-[var(--color-ink)] mt-0.5 line-clamp-1">{name}</h3>
           </div>
         </div>
 
@@ -145,20 +145,20 @@ export function FragranceCard({
         {rating && (
           <div className="flex items-center gap-1.5">
             <div className="flex items-center gap-0.5" aria-label={`${rating} de 5 estrellas`}>
-              <Star className="h-4 w-4 fill-champagne text-champagne" aria-hidden="true" />
-              <span className="font-ui text-sm font-medium text-ink dark:text-white">{rating.toFixed(1)}</span>
+              <Star className="h-4 w-4 fill-[var(--color-champagne)] text-[var(--color-champagne)]" aria-hidden="true" />
+              <span className="font-ui text-sm font-medium text-[var(--color-ink)]">{rating.toFixed(1)}</span>
             </div>
             {reviewCount > 0 && (
-              <span className="font-ui text-xs text-muted dark:text-gray-400">({reviewCount})</span>
+              <span className="font-ui text-xs text-[var(--color-muted)]">({reviewCount})</span>
             )}
           </div>
         )}
 
         {/* Price */}
         <div className="flex items-baseline gap-2">
-          <span className="font-ui text-xl font-semibold text-ink dark:text-white tabular-nums">{formatMXN(price)}</span>
+          <span className="font-ui text-xl font-semibold text-[var(--color-ink)] tabular-nums">{formatMXN(price)}</span>
           {originalPrice && originalPrice > price && (
-            <span className="font-ui text-sm text-muted dark:text-gray-400 line-through">{formatMXN(originalPrice)}</span>
+            <span className="font-ui text-sm text-[var(--color-muted)] line-through">{formatMXN(originalPrice)}</span>
           )}
         </div>
       </div>
