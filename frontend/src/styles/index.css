@@ -9,6 +9,24 @@
   --color-muted: #777777;
   --color-border: #E5E5E5;
   --color-focus: #C6AE83;
+  --color-gold: #D4A843;
+  --color-text: #151515;
+  --color-text-muted: #777777;
+  --color-surface-light: #FAFAFA;
+
+  /* Dark Mode Tokens - Luxury E-Commerce (from UI Pro Max skill) */
+  --color-bg: #0C0A09;
+  --color-surface-dark: #131318;
+  --color-surface-alt-dark: #1C1C24;
+  --color-ink-dark: #F0EDE8;
+  --color-muted-dark: #9A9490;
+  --color-border-dark: #2A2520;
+  --color-champagne-dark: #D4B483;
+  --color-focus-dark: #D4B483;
+  --color-gold-dark: #E8C88A;
+  --color-text-dark: #F0EDE8;
+  --color-text-muted-dark: #9A9490;
+  --color-surface-light-dark: #1A1714;
 
   /* Admin Dashboard Dark Theme Tokens */
   --color-admin-bg: #0a0a0f;
@@ -62,6 +80,41 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.6;
+}
+
+/* Dark mode class applied to <html> */
+.dark {
+  --color-surface: var(--color-surface-dark);
+  --color-surface-alt: var(--color-surface-alt-dark);
+  --color-ink: var(--color-ink-dark);
+  --color-muted: var(--color-muted-dark);
+  --color-border: var(--color-border-dark);
+  --color-champagne: var(--color-champagne-dark);
+  --color-focus: var(--color-focus-dark);
+  --color-gold: var(--color-gold-dark);
+  --color-text: var(--color-text-dark);
+  --color-text-muted: var(--color-text-muted-dark);
+  --color-surface-light: var(--color-surface-light-dark);
+  background-color: var(--color-bg);
+}
+
+/* Smooth theme transitions */
+*, *::before, *::after {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: 200ms;
+  transition-timing-function: ease-in-out;
+}
+
+/* Exceptions: no transition on images, videos, iframes */
+img, video, iframe {
+  transition: none;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
 }
 
 #root {

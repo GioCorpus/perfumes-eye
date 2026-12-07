@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
 export interface Product {
   id: number;
@@ -33,6 +33,9 @@ export interface ProductsResponse {
   page_size: number;
   total_pages: number;
 }
+
+const API_BASE = 'http://127.0.0.1:8000/api/v1';
+const FETCH_TIMEOUT = 8000; // 8 seconds
 
 // Real product images by slug (replacing example.com placeholder URLs)
 // Using Unsplash for reliable CORS-free images
@@ -76,17 +79,62 @@ export function useProducts(pageSize = 50) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    let cancelled = false;
+  const fetchProducts = useCallback(async () => {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT);
 
-    async function fetchProducts() {
+    try {
       setLoading(true);
       setError(null);
 
+      const response = await fetch(
+        `${API_BASE}/products?page_size=${pageSize}`,
+        { signal: controller.signal }
+      );
+
+      clearTimeout(timeoutId);
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+      }
+
+      const data: ProductsResponse = await response.json();
+      setProducts(data.items);
+    } catch (err) {
+      clearTimeout(timeoutId);
+      if (err instanceof Error) {
+        if (err.name === 'AbortError') {
+          setError('El servidor tardó demasiado en responder. Verifica que el backend esté corriendo en http://127.0.0.1:8000');
+        } else if (err.message.includes('Failed to fetch') || err.message.includes('NetworkError')) {
+          setError('No se pudo conectar al servidor. Verifica que el backend esté corriendo en http://127.0.0.1:8000');
+        } else {
+          setError(err.message);
+        }
+      } else {
+        setError('Error desconocido al cargar productos');
+      }
+    } finally {
+      setLoading(false);
+    }
+  }, [pageSize]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadProducts = async () => {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT);
+
       try {
+        setLoading(true);
+        setError(null);
+
         const response = await fetch(
-          `http://127.0.0.1:8000/api/v1/products?page_size=${pageSize}`
+          `${API_BASE}/products?page_size=${pageSize}`,
+          { signal: controller.signal }
         );
+
+        clearTimeout(timeoutId);
 
         if (!response.ok) {
           throw new Error(`HTTP ${response.status}: ${response.statusText}`);
@@ -98,24 +146,39 @@ export function useProducts(pageSize = 50) {
           setProducts(data.items);
         }
       } catch (err) {
+        clearTimeout(timeoutId);
         if (!cancelled) {
-          setError(err instanceof Error ? err.message : 'Error desconocido');
+          if (err instanceof Error) {
+            if (err.name === 'AbortError') {
+              setError('El servidor tardó demasiado en responder. Verifica que el backend esté corriendo en http://127.0.0.1:8000');
+            } else if (err.message.includes('Failed to fetch') || err.message.includes('NetworkError')) {
+              setError('No se pudo conectar al servidor. Verifica que el backend esté corriendo en http://127.0.0.1:8000');
+            } else {
+              setError(err.message);
+            }
+          } else {
+            setError('Error desconocido al cargar productos');
+          }
         }
       } finally {
         if (!cancelled) {
           setLoading(false);
         }
       }
-    }
+    };
 
-    fetchProducts();
+    loadProducts();
 
     return () => {
       cancelled = true;
     };
   }, [pageSize]);
 
-  return { products, loading, error };
+  const retry = useCallback(() => {
+    fetchProducts();
+  }, [fetchProducts]);
+
+  return { products, loading, error, retry };
 }
 
 // Helper to transform API product to FragranceCard format
