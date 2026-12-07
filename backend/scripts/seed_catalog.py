@@ -3,7 +3,7 @@ Seed script para poblar el catálogo inicial de Perfumes EYE.
 Ejecutar desde la carpeta backend con el venv activado:
   python scripts/seed_catalog.py
 
-11 productos: 6 árabes + 5 de diseñador, precios en MXN (centavos), stock=5 cada variante
+16 productos: 7 árabes + 9 de diseñador, precios en MXN (centavos), stock=5 cada variante
 """
 from __future__ import annotations
 
@@ -47,6 +47,10 @@ BRANDS = [
     {"name": "Giorgio Armani",   "slug": "armani",           "origin_type": "DESIGNER", "description": "Marca italiana de lujo reconocida por sus perfumes elegantes."},
     {"name": "Versace",          "slug": "versace",          "origin_type": "DESIGNER", "description": "Icónica casa italiana conocida por su estilo audaz y fragancias intensas."},
     {"name": "Carolina Herrera", "slug": "carolina-herrera", "origin_type": "DESIGNER", "description": "Firma venezolana-estadounidense de moda y perfumería."},
+    # New brands for additional showcase fragrances
+    {"name": "Yves Saint Laurent", "slug": "ysl",         "origin_type": "DESIGNER", "description": "Casa de moda francesa icónica, sinónimo de audacia y elegancia en perfumería."},
+    {"name": "Tom Ford",         "slug": "tom-ford",     "origin_type": "DESIGNER", "description": "Marca de lujo estadounidense que redefinió la perfumería nicho con composiciones audaces."},
+    {"name": "Creed",            "slug": "creed",        "origin_type": "DESIGNER", "description": "Casa perfumista británica con más de 260 años de tradición, proveedora de casas reales."},
 ]
 
 CATEGORIES = [
@@ -302,6 +306,121 @@ PRODUCTS = [
         "variants": [
             {"sku": "CH-GG-50ML", "name": "50ml", "size_ml": 50, "price_mxn": 239000, "stock_on_hand": 5, "is_default": False},
             {"sku": "CH-GG-80ML", "name": "80ml", "size_ml": 80, "price_mxn": 315000, "stock_on_hand": 5, "is_default": True},
+        ],
+    },
+    # ─────────────────────────────────────────────
+    # Additional Showcase Fragrances (expand to 16)
+    # ─────────────────────────────────────────────
+    {
+        "product": {
+            "name": "Bleu de Chanel Eau de Parfum",
+            "slug": "bleu-de-chanel-edp",
+            "description": "Una fragancia amaderada aromática que encarna la libertad masculina. Profunda, elegante y atemporal.",
+            "short_description": "Amaderada aromática, elegante y libre.",
+            "gender": "MEN",
+            "olfactory_family": "Amaderada Aromática",
+            "concentration": "Eau de Parfum",
+            "top_notes": "Limón, Menta, Pimienta Rosa, Pomelo",
+            "heart_notes": "Jengibre, Nuez Moscada, Jazmín, Cedro",
+            "base_notes": "Sándalo, Pachulí, Incienso, Vetiver, Almizcle Blanco",
+            "is_active": True,
+            "is_featured": True,
+            "is_new_arrival": True,
+        },
+        "brand_slug": "chanel",
+        "category_slug": "hombre",
+        "variants": [
+            {"sku": "CHAN-BLEU-100ML", "name": "100ml", "size_ml": 100, "price_mxn": 315000, "stock_on_hand": 5, "is_default": True},
+        ],
+    },
+    {
+        "product": {
+            "name": "Yves Saint Laurent Y Eau de Parfum",
+            "slug": "ysl-y-edp",
+            "description": "La esencia de la masculinidad moderna. Fresca, intensa y sensual con notas de salvia, geranio y madera de ámbar.",
+            "short_description": "Fresca, intensa y sensual con salvia y ámbar.",
+            "gender": "MEN",
+            "olfactory_family": "Fougère Aromática",
+            "concentration": "Eau de Parfum",
+            "top_notes": "Manzana, Jengibre, Bergamota, Aldehídos",
+            "heart_notes": "Salvia, Geranio, Bayas de Enebro",
+            "base_notes": "Madera de Ámbar, Haba Tonka, Cedro, Vetiver, Olibano",
+            "is_active": True,
+            "is_featured": True,
+            "is_new_arrival": True,
+        },
+        "brand_slug": "ysl",
+        "category_slug": "hombre",
+        "variants": [
+            {"sku": "YSL-Y-100ML", "name": "100ml", "size_ml": 100, "price_mxn": 239000, "stock_on_hand": 5, "is_default": True},
+        ],
+    },
+    {
+        "product": {
+            "name": "Tom Ford Oud Wood",
+            "slug": "tom-ford-oud-wood",
+            "description": "Una obra maestra de la perfumería nicho. Exótica, ahumada y lujosa con oud, sándalo y vainilla.",
+            "short_description": "Exótica, ahumada y lujosa con oud y sándalo.",
+            "gender": "UNISEX",
+            "olfactory_family": "Oriental Amaderada",
+            "concentration": "Eau de Parfum",
+            "top_notes": "Pimienta Rosa, Cardamomo, Palo de Rosa",
+            "heart_notes": "Madera de Agar (Oud), Sándalo, Vetiver",
+            "base_notes": "Haba Tonka, Vainilla, Ámbar",
+            "is_active": True,
+            "is_featured": True,
+            "is_new_arrival": True,
+        },
+        "brand_slug": "tom-ford",
+        "category_slug": "unisex",
+        "variants": [
+            {"sku": "TF-OW-50ML", "name": "50ml", "size_ml": 50, "price_mxn": 420000, "stock_on_hand": 5, "is_default": False},
+            {"sku": "TF-OW-100ML", "name": "100ml", "size_ml": 100, "price_mxn": 420000, "stock_on_hand": 5, "is_default": True},
+        ],
+    },
+    {
+        "product": {
+            "name": "Creed Aventus",
+            "slug": "creed-aventus",
+            "description": "El icono de la perfumería masculina de lujo. Frutal, ahumado y triunfante: piña, abedul y almizcle.",
+            "short_description": "Frutal, ahumado y triunfante: piña y abedul.",
+            "gender": "MEN",
+            "olfactory_family": "Frutal Amaderada",
+            "concentration": "Eau de Parfum",
+            "top_notes": "Piña, Bergamota, Grosella Negra, Manzana",
+            "heart_notes": "Abedul, Pachulí, Jazmín de Marruecos, Rosa",
+            "base_notes": "Almizcle, Haba Tonka, Vainilla, Roble, Ámbar Gris",
+            "is_active": True,
+            "is_featured": True,
+            "is_new_arrival": True,
+        },
+        "brand_slug": "creed",
+        "category_slug": "hombre",
+        "variants": [
+            {"sku": "CRE-AVE-50ML", "name": "50ml", "size_ml": 50, "price_mxn": 780000, "stock_on_hand": 5, "is_default": False},
+            {"sku": "CRE-AVE-100ML", "name": "100ml", "size_ml": 100, "price_mxn": 780000, "stock_on_hand": 5, "is_default": True},
+        ],
+    },
+    {
+        "product": {
+            "name": "Lattafa Asad",
+            "slug": "lattafa-asad",
+            "description": "La joya árabe que rivaliza con Dior Sauvage. Fresca, especiada y con una proyección bestial.",
+            "short_description": "Fresca, especiada y con proyección bestial.",
+            "gender": "MEN",
+            "olfactory_family": "Aromática Especiada",
+            "concentration": "Eau de Parfum",
+            "top_notes": "Pimienta Negra, Piña, Bergamota",
+            "heart_notes": "Lavanda, Geranio, Pachulí",
+            "base_notes": "Ámbar, Vainilla, Madera de Agar (Oud), Cedro",
+            "is_active": True,
+            "is_featured": True,
+            "is_new_arrival": True,
+        },
+        "brand_slug": "lattafa",
+        "category_slug": "hombre",
+        "variants": [
+            {"sku": "LAT-ASA-100ML", "name": "100ml", "size_ml": 100, "price_mxn": 68000, "stock_on_hand": 5, "is_default": True},
         ],
     },
 ]
