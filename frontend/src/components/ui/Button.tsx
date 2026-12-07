@@ -1,6 +1,6 @@
 import { ButtonHTMLAttributes, forwardRef } from 'react';
 
-export type ButtonVariant = 'primary' | 'outline' | 'champagne' | 'ghost' | 'whatsapp';
+export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'champagne' | 'ghost' | 'whatsapp';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -12,16 +12,20 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 // Theme-aware variant styles using CSS variables ONLY (no dark: classes)
-// Light mode uses --color-ink (dark), --color-surface (white), --color-champagne (gold)
-// Dark mode uses --color-ink (light), --color-surface (dark), --color-champagne (gold)
-// CSS variables automatically swap based on .dark class on <html>
+// CSS variables automatically swap based on [data-theme="dark"] or .dark on <html>
+// Key principle: Primary CTA always has high contrast - dark bg + light text OR accent bg + dark text
 const variantStyles: Record<ButtonVariant, string> = {
-  // Primary: Dark background (ink) with white text in light mode; Light background (ink=light) with dark text in dark mode
-  primary: 'bg-[var(--color-ink)] text-white hover:bg-[var(--color-ink)]/90 border border-[var(--color-ink)]',
-  // Outline: Transparent background with ink border/text; hover fills with ink
-  outline: 'bg-transparent text-[var(--color-ink)] border border-[var(--color-ink)] hover:bg-[var(--color-ink)] hover:text-white',
-  // Champagne: Gold background with ink text (works in both modes since champagne is gold in both)
-  champagne: 'bg-[var(--color-champagne)] text-[var(--color-ink)] hover:bg-[var(--color-champagne-hover)] border border-[var(--color-champagne)]',
+  // Primary: Luxury champagne accent background with ALWAYS dark text (ink)
+  // Works in both modes because --color-btn-primary-text is always dark (#151515)
+  primary: 'bg-[var(--color-champagne)] text-[var(--color-btn-primary-text)] hover:bg-[var(--color-champagne-hover)] border border-[var(--color-champagne)]',
+  // Secondary (formerly primary-dark): Deep ink background with light text
+  // Light: --color-ink (#151515) bg + white text | Dark: --color-surface-elevated (#1E222C) bg + --color-ink (light) text
+  secondary: 'bg-[var(--color-btn-secondary-bg)] text-[var(--color-btn-secondary-text)] hover:bg-[var(--color-btn-secondary-bg)]/90 border border-[var(--color-btn-secondary-bg)]',
+  // Outline: Transparent with ink border/text; hover fills with ink (light mode) or surface-elevated (dark mode)
+  // Uses --color-btn-outline-hover-bg and --color-btn-outline-hover-text which swap per mode
+  outline: 'bg-transparent text-[var(--color-ink)] border border-[var(--color-ink)] hover:bg-[var(--color-btn-outline-hover-bg)] hover:text-[var(--color-btn-outline-hover-text)]',
+  // Champagne: Gold background with ink text (alias for primary, kept for compatibility)
+  champagne: 'bg-[var(--color-champagne)] text-[var(--color-btn-primary-text)] hover:bg-[var(--color-champagne-hover)] border border-[var(--color-champagne)]',
   // Ghost: Transparent with ink text; hover uses surface-alt
   ghost: 'bg-transparent text-[var(--color-ink)] hover:bg-[var(--color-surface-alt)] border border-transparent',
   // WhatsApp: Green brand colors (consistent across themes)

@@ -46,16 +46,15 @@ export function HomePage() {
 
   return (
     <div className="flex flex-col">
-      {/* Hero Section */}
+      {/* Hero Section - Clean, no radial glows */}
       <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-gradient-to-b from-[var(--color-surface)] via-[var(--color-surface-light)] to-[var(--color-surface)]">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--color-champagne)_0%,_transparent_70%)] opacity-50" />
         <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=%2260%22 height=%2260%22 viewBox=%220 0 60 60%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22none%22 fill-rule=%22evenodd%22%3E%3Cg fill=%22%23d4a843%22 fill-opacity=%220.03%22%3E%3Cpath d=%22M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-30" />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 text-center">
           <div className="max-w-3xl mx-auto">
-            <Sparkles className="mx-auto h-16 w-16 text-[var(--color-gold)] mb-6" aria-hidden="true" />
+            <Sparkles className="mx-auto h-16 w-16 text-[var(--color-champagne)] mb-6" aria-hidden="true" />
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[var(--color-text)] mb-6">
-              Perfumes <span className="text-[var(--color-gold)]">EYE</span>
+              Perfumes <span className="text-[var(--color-champagne)]">EYE</span>
             </h1>
             <p className="text-lg sm:text-xl text-[var(--color-text-muted)] mb-8 max-w-2xl mx-auto">
               Tu destino exclusivo para fragancias árabes auténticas y perfumes de diseñador en México.
