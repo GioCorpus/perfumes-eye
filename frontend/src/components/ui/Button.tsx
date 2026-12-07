@@ -11,12 +11,13 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   rightIcon?: React.ReactNode;
 }
 
+// Theme-aware variant styles using CSS variables for proper light/dark mode contrast
 const variantStyles: Record<ButtonVariant, string> = {
-  primary: 'bg-ink text-white hover:bg-ink/90 border border-ink',
-  outline: 'bg-transparent text-ink border border-ink hover:bg-ink hover:text-white',
-  champagne: 'bg-champagne text-ink hover:bg-champagne/90 border border-champagne',
-  ghost: 'bg-transparent text-ink hover:bg-surface-alt border border-transparent',
-  whatsapp: 'bg-green-600 text-white hover:bg-green-700 border border-green-600',
+  primary: 'bg-ink text-white hover:bg-ink/90 border border-ink dark:bg-white dark:text-ink dark:hover:bg-ink/10',
+  outline: 'bg-transparent text-ink border border-ink hover:bg-ink hover:text-white dark:text-white dark:border-white dark:hover:bg-white dark:hover:text-ink',
+  champagne: 'bg-champagne text-ink hover:bg-champagne/90 border border-champagne dark:bg-champagne-dark dark:text-ink dark:hover:bg-champagne-dark/90',
+  ghost: 'bg-transparent text-ink hover:bg-surface-alt border border-transparent dark:text-white dark:hover:bg-gray-800',
+  whatsapp: 'bg-green-600 text-white hover:bg-green-700 border border-green-600 dark:bg-green-600 dark:text-white dark:hover:bg-green-700',
 };
 
 const sizeStyles: Record<ButtonSize, string> = {

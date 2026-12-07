@@ -2,6 +2,8 @@
 Seed script para poblar el catálogo inicial de Perfumes EYE.
 Ejecutar desde la carpeta backend con el venv activado:
   python scripts/seed_catalog.py
+
+11 productos: 6 árabes + 5 de diseñador, precios en MXN (centavos), stock=5 cada variante
 """
 from __future__ import annotations
 
@@ -18,14 +20,11 @@ from app.models.brand import Brand
 from app.models.category import Category
 from app.models.product import InventorySource, Product, ProductVariant
 
-# ─────────────────────────────────────────────
-# Helpers
-# ─────────────────────────────────────────────
 
 def now() -> str:
     return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%S.%f")
 
-def get_or_create(session: Session, model, filters: dict, defaults: dict):
+def get_or_create(session, model, filters: dict, defaults: dict):
     obj = session.query(model).filter_by(**filters).first()
     if obj:
         print(f"  [EXISTS] Ya existe: {model.__name__} {filters}")
@@ -36,12 +35,13 @@ def get_or_create(session: Session, model, filters: dict, defaults: dict):
     print(f"  [CREATED] Creado: {model.__name__} {filters}")
     return obj, True
 
-
-# ─────────────────────────────────────────────
-# Datos
-# ─────────────────────────────────────────────
-
 BRANDS = [
+    {"name": "Lattafa",         "slug": "lattafa",         "origin_type": "ARABIAN", "description": "Marca árabe de perfumería de lujo accesible, reconocida por su excelente proyección y longevidad."},
+    {"name": "Afnan",           "slug": "afnan",           "origin_type": "ARABIAN", "description": "Casa árabe de fragancias premium con inspiración en la tradición perfumista de Oriente Medio."},
+    {"name": "Armaf",           "slug": "armaf",           "origin_type": "ARABIAN", "description": "Marca árabe que ofrece alternativas de alta calidad a fragancias de diseñador famosas."},
+    {"name": "Rasasi",          "slug": "rasasi",          "origin_type": "ARABIAN", "description": "Casa perfumista de Dubái con más de 40 años de tradición en perfumería árabe."},
+    {"name": "Al Haramain",     "slug": "al-haramain",     "origin_type": "ARABIAN", "description": "Legendaria casa árabe fundada en 1970, pionera en la perfumería de Oriente Medio."},
+    {"name": "Maison Alhambra", "slug": "maison-alhambra", "origin_type": "ARABIAN", "description": "Marca árabe moderna que reinterpretar clásicos de la perfumería de lujo."},
     {"name": "Chanel",           "slug": "chanel",           "origin_type": "DESIGNER", "description": "Maison de moda y perfumería francesa fundada en 1910."},
     {"name": "Dior",             "slug": "dior",             "origin_type": "DESIGNER", "description": "Casa de alta costura francesa con una icónica línea de fragancias."},
     {"name": "Giorgio Armani",   "slug": "armani",           "origin_type": "DESIGNER", "description": "Marca italiana de lujo reconocida por sus perfumes elegantes."},
@@ -55,7 +55,140 @@ CATEGORIES = [
     {"name": "Unisex",  "slug": "unisex",  "gender": "UNISEX","description": "Fragancias unisex"},
 ]
 
+
 PRODUCTS = [
+    {
+        "product": {
+            "name": "Lattafa Khamrah",
+            "slug": "lattafa-khamrah",
+            "description": "Una fragancia cálida y especiada con notas de canela, nuez moscada y vainilla. Dulce, acogedora y con excelente proyección.",
+            "short_description": "Especiada dulce con canela y vainilla.",
+            "gender": "UNISEX",
+            "olfactory_family": "Oriental Especiada",
+            "concentration": "Eau de Parfum",
+            "top_notes": "Canela, Nuez Moscada, Bergamota",
+            "heart_notes": "Dátiles, Praliné, Tubérculo",
+            "base_notes": "Vainilla, Haba Tonka, Benjuí, Madera de Agar",
+            "is_active": True,
+            "is_featured": True,
+            "is_new_arrival": False,
+        },
+        "brand_slug": "lattafa",
+        "category_slug": "unisex",
+        "variants": [
+            {"sku": "LAT-KHA-100ML", "name": "100ml", "size_ml": 100, "price_mxn": 89000, "stock_on_hand": 5, "is_default": True},
+        ],
+    },
+    {
+        "product": {
+            "name": "Afnan Supremacy Not Only Intense",
+            "slug": "afnan-supremacy-not-only-intense",
+            "description": "Una fragancia intensa y sofisticada con apertura cítrica y corazón floral-amaderado. Elegante y duradera.",
+            "short_description": "Cítrica amaderada intensa y elegante.",
+            "gender": "MEN",
+            "olfactory_family": "Amaderada Aromática",
+            "concentration": "Eau de Parfum",
+            "top_notes": "Bergamota, Manzana, Piña, Grosella Negra",
+            "heart_notes": "Rosa, Jazmín, Abedul, Pachulí",
+            "base_notes": "Almizcle, Roble, Ámbar Gris, Vainilla",
+            "is_active": True,
+            "is_featured": True,
+            "is_new_arrival": False,
+        },
+        "brand_slug": "afnan",
+        "category_slug": "hombre",
+        "variants": [
+            {"sku": "AFN-SNO-100ML", "name": "100ml", "size_ml": 100, "price_mxn": 135000, "stock_on_hand": 5, "is_default": True},
+        ],
+    },
+    {
+        "product": {
+            "name": "Armaf Club de Nuit Intense Man",
+            "slug": "armaf-club-nuit-intense-man",
+            "description": "La alternativa árabe por excelencia a Creed Aventus. Apertura explosiva de piña y bergamota, fondo ahumado y amaderado.",
+            "short_description": "Alternativa a Aventus: piña, abedul, almizcle.",
+            "gender": "MEN",
+            "olfactory_family": "Frutal Amaderada",
+            "concentration": "Eau de Parfum",
+            "top_notes": "Limón, Piña, Bergamota, Grosella Negra, Manzana",
+            "heart_notes": "Rosa, Jazmín, Abedul",
+            "base_notes": "Almizcle, Ámbar Gris, Vainilla, Haba Tonka",
+            "is_active": True,
+            "is_featured": False,
+            "is_new_arrival": False,
+        },
+        "brand_slug": "armaf",
+        "category_slug": "hombre",
+        "variants": [
+            {"sku": "ARM-CNI-100ML", "name": "100ml", "size_ml": 100, "price_mxn": 92000, "stock_on_hand": 5, "is_default": True},
+        ],
+    },
+    {
+        "product": {
+            "name": "Rasasi Hawas for Him",
+            "slug": "rasasi-hawas-for-him",
+            "description": "Fragancia acuática masculina con notas de manzana, bergamota y ámbar gris. Fresca, deportiva y muy versátil.",
+            "short_description": "Acuática fresca con manzana y ámbar gris.",
+            "gender": "MEN",
+            "olfactory_family": "Acuática Aromática",
+            "concentration": "Eau de Parfum",
+            "top_notes": "Manzana, Bergamota, Limón, Canela",
+            "heart_notes": "Cardamomo, Nuez Moscada, Lavanda, Agua de Mar",
+            "base_notes": "Ámbar Gris, Almizcle, Cedro, Pachulí",
+            "is_active": True,
+            "is_featured": False,
+            "is_new_arrival": True,
+        },
+        "brand_slug": "rasasi",
+        "category_slug": "hombre",
+        "variants": [
+            {"sku": "RAS-HAW-100ML", "name": "100ml", "size_ml": 100, "price_mxn": 118000, "stock_on_hand": 5, "is_default": True},
+        ],
+    },
+    {
+        "product": {
+            "name": "Al Haramain Amber Oud Gold Edition",
+            "slug": "al-haramain-amber-oud-gold-edition",
+            "description": "Una joya de la perfumería árabe: ámbar, oud y especias en una composición rica, lujosa y de gran longevidad.",
+            "short_description": "Ámbar, oud y especias - lujo árabe puro.",
+            "gender": "UNISEX",
+            "olfactory_family": "Oriental Amaderada",
+            "concentration": "Eau de Parfum",
+            "top_notes": "Bergamota, Limón, Verde",
+            "heart_notes": "Rosa, Jazmín, Especias, Madera de Agar",
+            "base_notes": "Ámbar, Oud, Vainilla, Haba Tonka, Almizcle",
+            "is_active": True,
+            "is_featured": True,
+            "is_new_arrival": False,
+        },
+        "brand_slug": "al-haramain",
+        "category_slug": "unisex",
+        "variants": [
+            {"sku": "ALH-AOG-100ML", "name": "100ml", "size_ml": 100, "price_mxn": 142000, "stock_on_hand": 5, "is_default": True},
+        ],
+    },
+    {
+        "product": {
+            "name": "Maison Alhambra Kismet Angel",
+            "slug": "maison-alhambra-kismet-angel",
+            "description": "Dulce y celestial: notas de algodón de azúcar, vainilla y frutos rojos. Una fragancia golosa y reconfortante.",
+            "short_description": "Golosa dulce con algodón de azúcar y vainilla.",
+            "gender": "WOMEN",
+            "olfactory_family": "Gourmand",
+            "concentration": "Eau de Parfum",
+            "top_notes": "Frutos Rojos, Bergamota, Mandarina",
+            "heart_notes": "Algodón de Azúcar, Vainilla, Jazmín",
+            "base_notes": "Almizcle, Vainilla, Madera de Sándalo, Caramelo",
+            "is_active": True,
+            "is_featured": False,
+            "is_new_arrival": True,
+        },
+        "brand_slug": "maison-alhambra",
+        "category_slug": "mujer",
+        "variants": [
+            {"sku": "MAH-KIS-100ML", "name": "100ml", "size_ml": 100, "price_mxn": 68000, "stock_on_hand": 5, "is_default": True},
+        ],
+    },
     {
         "product": {
             "name": "Chanel No. 5",
@@ -75,8 +208,8 @@ PRODUCTS = [
         "brand_slug": "chanel",
         "category_slug": "mujer",
         "variants": [
-            {"sku": "CHAN-N5-50ML",  "name": "50ml",  "size_ml": 50,  "price_mxn": 350000, "stock_on_hand": 15, "is_default": False},
-            {"sku": "CHAN-N5-100ML", "name": "100ml", "size_ml": 100, "price_mxn": 520000, "stock_on_hand": 10, "is_default": True},
+            {"sku": "CHAN-N5-50ML", "name": "50ml", "size_ml": 50, "price_mxn": 265000, "stock_on_hand": 5, "is_default": False},
+            {"sku": "CHAN-N5-100ML", "name": "100ml", "size_ml": 100, "price_mxn": 350000, "stock_on_hand": 5, "is_default": True},
         ],
     },
     {
@@ -98,9 +231,8 @@ PRODUCTS = [
         "brand_slug": "dior",
         "category_slug": "hombre",
         "variants": [
-            {"sku": "DIOR-SAU-60ML",  "name": "60ml",  "size_ml": 60,  "price_mxn": 280000, "stock_on_hand": 20, "is_default": False},
-            {"sku": "DIOR-SAU-100ML", "name": "100ml", "size_ml": 100, "price_mxn": 380000, "stock_on_hand": 12, "is_default": True},
-            {"sku": "DIOR-SAU-200ML", "name": "200ml", "size_ml": 200, "price_mxn": 560000, "stock_on_hand": 5,  "is_default": False},
+            {"sku": "DIOR-SAU-60ML", "name": "60ml", "size_ml": 60, "price_mxn": 280000, "stock_on_hand": 5, "is_default": False},
+            {"sku": "DIOR-SAU-100ML", "name": "100ml", "size_ml": 100, "price_mxn": 380000, "stock_on_hand": 5, "is_default": True},
         ],
     },
     {
@@ -122,8 +254,8 @@ PRODUCTS = [
         "brand_slug": "armani",
         "category_slug": "hombre",
         "variants": [
-            {"sku": "ARM-ADG-50ML",  "name": "50ml",  "size_ml": 50,  "price_mxn": 190000, "stock_on_hand": 25, "is_default": False},
-            {"sku": "ARM-ADG-100ML", "name": "100ml", "size_ml": 100, "price_mxn": 280000, "stock_on_hand": 18, "is_default": True},
+            {"sku": "ARM-ADG-50ML", "name": "50ml", "size_ml": 50, "price_mxn": 190000, "stock_on_hand": 5, "is_default": False},
+            {"sku": "ARM-ADG-100ML", "name": "100ml", "size_ml": 100, "price_mxn": 280000, "stock_on_hand": 5, "is_default": True},
         ],
     },
     {
@@ -145,8 +277,8 @@ PRODUCTS = [
         "brand_slug": "versace",
         "category_slug": "mujer",
         "variants": [
-            {"sku": "VER-BC-50ML",  "name": "50ml",  "size_ml": 50,  "price_mxn": 220000, "stock_on_hand": 30, "is_default": False},
-            {"sku": "VER-BC-90ML",  "name": "90ml",  "size_ml": 90,  "price_mxn": 310000, "stock_on_hand": 15, "is_default": True},
+            {"sku": "VER-BC-50ML", "name": "50ml", "size_ml": 50, "price_mxn": 179000, "stock_on_hand": 5, "is_default": False},
+            {"sku": "VER-BC-90ML", "name": "90ml", "size_ml": 90, "price_mxn": 248000, "stock_on_hand": 5, "is_default": True},
         ],
     },
     {
@@ -168,8 +300,8 @@ PRODUCTS = [
         "brand_slug": "carolina-herrera",
         "category_slug": "mujer",
         "variants": [
-            {"sku": "CH-GG-50ML",  "name": "50ml",  "size_ml": 50,  "price_mxn": 290000, "stock_on_hand": 20, "is_default": False},
-            {"sku": "CH-GG-80ML",  "name": "80ml",  "size_ml": 80,  "price_mxn": 390000, "stock_on_hand": 10, "is_default": True},
+            {"sku": "CH-GG-50ML", "name": "50ml", "size_ml": 50, "price_mxn": 239000, "stock_on_hand": 5, "is_default": False},
+            {"sku": "CH-GG-80ML", "name": "80ml", "size_ml": 80, "price_mxn": 315000, "stock_on_hand": 5, "is_default": True},
         ],
     },
 ]
@@ -187,7 +319,7 @@ def main():
 
         # 1. Marcas
         print("[BRANDS] Creando marcas...")
-        brand_map: dict[str, Brand] = {}
+        brand_map = {}
         for b in BRANDS:
             brand, _ = get_or_create(
                 session, Brand,
@@ -199,9 +331,8 @@ def main():
             brand_map[b["slug"]] = brand
         session.flush()
 
-        # 2. Categorías
         print("\n[CATEGORIES] Creando categorias...")
-        category_map: dict[str, Category] = {}
+        category_map = {}
         for c in CATEGORIES:
             cat, _ = get_or_create(
                 session, Category,
@@ -213,7 +344,6 @@ def main():
             category_map[c["slug"]] = cat
         session.flush()
 
-        # 3. Productos
         print("\n[PRODUCTS] Creando productos y variantes...")
         for item in PRODUCTS:
             pd = item["product"]

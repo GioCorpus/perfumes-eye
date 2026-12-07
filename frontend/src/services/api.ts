@@ -1,5 +1,6 @@
 import axios, { AxiosError, AxiosRequestConfig, InternalAxiosRequestConfig } from "axios";
 
+// Use relative URL to leverage Vite proxy in dev, configurable via VITE_API_URL for production
 const API_BASE_URL = import.meta.env.VITE_API_URL || "/api/v1";
 
 export const api = axios.create({
@@ -8,6 +9,7 @@ export const api = axios.create({
     "Content-Type": "application/json",
   },
   withCredentials: false,
+  timeout: 10000, // 10 second timeout
 });
 
 let accessToken: string | null = null;

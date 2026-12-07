@@ -34,7 +34,7 @@ export interface ProductsResponse {
   total_pages: number;
 }
 
-const API_BASE = 'http://127.0.0.1:8000/api/v1';
+const API_BASE = "/api/v1";
 const FETCH_TIMEOUT = 8000; // 8 seconds
 
 // Real product images by slug (replacing example.com placeholder URLs)
@@ -104,9 +104,9 @@ export function useProducts(pageSize = 50) {
       clearTimeout(timeoutId);
       if (err instanceof Error) {
         if (err.name === 'AbortError') {
-          setError('El servidor tardó demasiado en responder. Verifica que el backend esté corriendo en http://127.0.0.1:8000');
+          setError('El servidor tardó demasiado en responder. Verifica que el backend esté corriendo.');
         } else if (err.message.includes('Failed to fetch') || err.message.includes('NetworkError')) {
-          setError('No se pudo conectar al servidor. Verifica que el backend esté corriendo en http://127.0.0.1:8000');
+          setError('No se pudo conectar al servidor. Verifica que el backend esté corriendo.');
         } else {
           setError(err.message);
         }
@@ -150,9 +150,9 @@ export function useProducts(pageSize = 50) {
         if (!cancelled) {
           if (err instanceof Error) {
             if (err.name === 'AbortError') {
-              setError('El servidor tardó demasiado en responder. Verifica que el backend esté corriendo en http://127.0.0.1:8000');
+              setError('El servidor tardó demasiado en responder. Verifica que el backend esté corriendo.');
             } else if (err.message.includes('Failed to fetch') || err.message.includes('NetworkError')) {
-              setError('No se pudo conectar al servidor. Verifica que el backend esté corriendo en http://127.0.0.1:8000');
+              setError('No se pudo conectar al servidor. Verifica que el backend esté corriendo.');
             } else {
               setError(err.message);
             }

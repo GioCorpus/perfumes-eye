@@ -93,8 +93,8 @@ class Settings(BaseSettings):
     WHATSAPP_BUSINESS_PHONE: str = "5216860000000"  # digits only with country code
     WHATSAPP_BRAND_NAME: str = "Perfumes EYE"
 
-    # CORS
-    CORS_ALLOWED_ORIGINS: str = "http://localhost:5173"
+    # CORS - Support both localhost and 127.0.0.1 for development
+    CORS_ALLOWED_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
 
     # Rate Limiting
     RATE_LIMIT_ENABLED: bool = True

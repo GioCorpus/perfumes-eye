@@ -49,7 +49,7 @@ export function Header() {
                     text-sm font-medium transition-colors duration-200
                     ${location.pathname === link.path
                       ? 'text-champagne'
-                      : 'text-muted dark:text-gray-400 hover:text-ink dark:hover:text-white'
+                      : 'text-ink dark:text-white hover:text-champagne dark:hover:text-champagne'
                     }
                   `}
                   aria-current={location.pathname === link.path ? 'page' : undefined}
@@ -60,7 +60,7 @@ export function Header() {
               ))}
 
               <Link to="/carrito" onClick={closeMenu} aria-label="Carrito de compras">
-                <ShoppingBag className="h-5 w-5 text-muted dark:text-gray-400 hover:text-ink dark:hover:text-white transition-colors" aria-hidden="true" />
+                <ShoppingBag className="h-5 w-5 text-ink dark:text-white hover:text-champagne dark:hover:text-champagne transition-colors" aria-hidden="true" />
               </Link>
 
               <ThemeToggle />
@@ -101,7 +101,7 @@ export function Header() {
                       px-2 py-3 text-base font-medium rounded-md
                       ${location.pathname === link.path
                         ? 'bg-surface-alt dark:bg-gray-800 text-champagne'
-                        : 'text-muted dark:text-gray-400 hover:text-ink dark:hover:text-white hover:bg-surface-alt dark:hover:bg-gray-800'
+                        : 'text-ink dark:text-white hover:bg-surface-alt dark:hover:bg-gray-800 hover:text-champagne dark:hover:text-champagne'
                       }
                     `}
                     aria-current={location.pathname === link.path ? 'page' : undefined}
@@ -113,12 +113,12 @@ export function Header() {
                 <div className="pt-2 border-t border-border dark:border-gray-700 flex items-center justify-between">
                   <Link
                     to="/carrito"
-                    className="text-base font-medium text-muted dark:text-gray-400 hover:text-ink dark:hover:text-white"
+                    className="text-base font-medium text-ink dark:text-white hover:text-champagne dark:hover:text-champagne"
                     onClick={closeMenu}
                   >
                     Carrito
                   </Link>
-                  <ShoppingBag className="h-5 w-5 text-muted dark:text-gray-400" aria-hidden="true" />
+                  <ShoppingBag className="h-5 w-5 text-ink dark:text-white" aria-hidden="true" />
                 </div>
                 <div className="pt-2 flex justify-center">
                   <ThemeToggle />
