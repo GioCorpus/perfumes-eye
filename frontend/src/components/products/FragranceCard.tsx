@@ -71,7 +71,7 @@ export function FragranceCard({
         {image ? (
           <img
             src={image}
-            alt={name}
+            alt={`${brand} ${name} 100 ml`}
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             loading="lazy"
             onError={handleImageError}
@@ -79,10 +79,47 @@ export function FragranceCard({
         ) : (
           <div
             ref={placeholderRef}
-            className="w-full h-full flex flex-col items-center justify-center gap-2 p-4 text-center"
+            className="w-full h-full flex flex-col items-center justify-center gap-2 p-4 text-center bg-[var(--color-surface-alt)]"
           >
-            <span className="text-5xl">🌸</span>
-            <span className="text-sm font-medium text-[var(--color-muted)] line-clamp-2">{name}</span>
+            {/* Minimal 100ml perfume bottle silhouette */}
+            <svg
+              className="w-20 h-28 text-[var(--color-muted)]/40"
+              viewBox="0 0 60 84"
+              fill="none"
+              aria-hidden="true"
+            >
+              {/* Bottle body */}
+              <path
+                d="M22 8 L20 72 C20 76 24 78 28 78 H32 C36 78 40 76 40 72 L38 8 Z"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              {/* Bottle neck */}
+              <path
+                d="M26 8 L25 4 C25 2 27 0 30 0 C33 0 35 2 35 4 L34 8"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              {/* Cap */}
+              <rect x="24" y="0" width="12" height="4" rx="1" stroke="currentColor" strokeWidth="2" />
+              {/* 100ml label */}
+              <text
+                x="30"
+                y="58"
+                textAnchor="middle"
+                fontSize="8"
+                fill="currentColor"
+                fontFamily="system-ui, sans-serif"
+                fontWeight="500"
+              >
+                100 ml
+              </text>
+            </svg>
+            <span className="text-sm font-medium text-[var(--color-muted)] line-clamp-2 max-w-[80%]">{name}</span>
             <span className="text-xs text-[var(--color-muted)]/60">{brand}</span>
           </div>
         )}
@@ -91,10 +128,43 @@ export function FragranceCard({
         <div
           ref={placeholderRef}
           style={{ display: 'none' }}
-          className="w-full h-full flex flex-col items-center justify-center gap-2 p-4 text-center"
+          className="w-full h-full flex flex-col items-center justify-center gap-2 p-4 text-center bg-[var(--color-surface-alt)]"
         >
-          <span className="text-5xl">🌸</span>
-          <span className="text-sm font-medium text-[var(--color-muted)] line-clamp-2">{name}</span>
+          {/* Minimal 100ml perfume bottle silhouette */}
+          <svg
+            className="w-20 h-28 text-[var(--color-muted)]/40"
+            viewBox="0 0 60 84"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M22 8 L20 72 C20 76 24 78 28 78 H32 C36 78 40 76 40 72 L38 8 Z"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M26 8 L25 4 C25 2 27 0 30 0 C33 0 35 2 35 4 L34 8"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <rect x="24" y="0" width="12" height="4" rx="1" stroke="currentColor" strokeWidth="2" />
+            <text
+              x="30"
+              y="58"
+              textAnchor="middle"
+              fontSize="8"
+              fill="currentColor"
+              fontFamily="system-ui, sans-serif"
+              fontWeight="500"
+            >
+              100 ml
+            </text>
+          </svg>
+          <span className="text-sm font-medium text-[var(--color-muted)] line-clamp-2 max-w-[80%]">{name}</span>
           <span className="text-xs text-[var(--color-muted)]/60">{brand}</span>
         </div>
 

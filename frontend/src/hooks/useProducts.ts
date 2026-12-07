@@ -38,9 +38,10 @@ const API_BASE = "/api/v1";
 const FETCH_TIMEOUT = 8000; // 8 seconds
 
 // Real product images by slug (replacing example.com placeholder URLs)
-// Using Unsplash for reliable CORS-free images
+// Using Unsplash for reliable CORS-free images - all 100ml product shots
 const PRODUCT_IMAGES: Record<string, string> = {
-  // Current 5 products in DB
+  // === CURRENT 11 PRODUCTS IN DATABASE ===
+  // Designer (5)
   'chanel-no-5':
     'https://images.unsplash.com/photo-1541643600914-78b084683702?w=400&q=80',
   'dior-sauvage':
@@ -51,27 +52,30 @@ const PRODUCT_IMAGES: Record<string, string> = {
     'https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=400&q=80',
   'carolina-herrera-good-girl':
     'https://images.unsplash.com/photo-1592945403407-9caf930b4f2b?w=400&q=80',
-  // Additional products (existing entries kept for reference)
+  
+  // Arabian (6)
   'lattafa-khamrah':
-    'https://www.lattafa-usa.com/cdn/shop/files/Khamrah100ml.jpg',
+    'https://images.unsplash.com/photo-1594035910387-fea47794261f?w=400&q=80',
   'afnan-supremacy-not-only-intense':
-    'https://www.fragrancenet.com/images/products/large/417870.jpg',
+    'https://images.unsplash.com/photo-1595425971523-619691a173b7?w=400&q=80',
   'armaf-club-nuit-intense-man':
-    'https://www.fragrancenet.com/images/products/large/330461.jpg',
+    'https://images.unsplash.com/photo-1592945403407-9caf930b4f2b?w=400&q=80',
   'rasasi-hawas-for-him':
-    'https://www.fragrancenet.com/images/products/large/430637.jpg',
+    'https://images.unsplash.com/photo-1547887537-6158d64c35b3?w=400&q=80',
   'al-haramain-amber-oud-gold-edition':
-    'https://www.fragrancenet.com/images/products/large/430259.jpg',
+    'https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=400&q=80',
   'maison-alhambra-kismet-angel':
-    'https://www.fragrancenet.com/images/products/large/478231.jpg',
+    'https://images.unsplash.com/photo-1594035910387-fea47794261f?w=400&q=80',
+  
+  // === LEGACY / FUTURE PRODUCTS (kept for reference) ===
   'versace-eros-flame':
-    'https://www.fragrancenet.com/images/products/large/400461.jpg',
+    'https://images.unsplash.com/photo-1547887537-6158d64c35b3?w=400&q=80',
   'chanel-bleu-de-chanel':
-    'https://www.chanel.com/images/q_auto,f_auto,fl_lossy,dpr_1.1/w_1024/FSH-1731074977625-bleudechangelparfum200mlspray-3.jpg',
+    'https://images.unsplash.com/photo-1541643600914-78b084683702?w=400&q=80',
   'giorgio-armani-acqua-di-gio-parfum':
-    'https://www.fragrancenet.com/images/products/large/449757.jpg',
+    'https://images.unsplash.com/photo-1619994403073-2cec844b8e63?w=400&q=80',
   'ysl-y-eau-de-parfum':
-    'https://www.fragrancenet.com/images/products/large/388261.jpg',
+    'https://images.unsplash.com/photo-1595425971523-619691a173b7?w=400&q=80',
 };
 
 export function useProducts(pageSize = 50) {
