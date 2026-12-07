@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 168" fill="none">
+  <!-- Versace Bright Crystal - faceted diamond-like bottle -->
+  <path d="M60 16 L36 56 L36 144 C36 152 44 156 56 156 H64 C72 156 80 152 80 144 L56 56 Z" stroke="#E8B4B8" strokeWidth="2.5" opacity="0.4"/>
+  <!-- Bottle neck -->
+  <path d="M56 16 L54 8 C54 4 58 0 62 0 C66 0 70 4 70 8 L68 16" stroke="#E8B4B8" strokeWidth="2.5" opacity="0.4"/>
+  <!-- Crystal cap -->
+  <path d="M54 0 L52 8 L68 8 L66 0 Z" fill="#F5F0FF" stroke="#E8B4B8" strokeWidth="1.5" opacity="0.8"/>
+  <!-- 100ml label -->
+  <text x="60" y="116" textAnchor="middle" fontSize="16" fill="#C6AE83" fontFamily="system-ui, sans-serif" fontWeight="500">100 ml</text>
+</svg>

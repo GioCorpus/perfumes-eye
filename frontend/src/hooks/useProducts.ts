@@ -37,45 +37,30 @@ export interface ProductsResponse {
 const API_BASE = "/api/v1";
 const FETCH_TIMEOUT = 8000; // 8 seconds
 
-// Real product images by slug (replacing example.com placeholder URLs)
-// Using Unsplash for reliable CORS-free images - all 100ml product shots
+// Local product images by slug - served from frontend/public/images/perfumes-100ml/
+// All images are SVG format with 100ml bottle visuals and "100 ml" label
 const PRODUCT_IMAGES: Record<string, string> = {
   // === CURRENT 11 PRODUCTS IN DATABASE ===
   // Designer (5)
-  'chanel-no-5':
-    'https://images.unsplash.com/photo-1541643600914-78b084683702?w=400&q=80',
-  'dior-sauvage':
-    'https://images.unsplash.com/photo-1547887537-6158d64c35b3?w=400&q=80',
-  'armani-acqua-di-gio':
-    'https://images.unsplash.com/photo-1619994403073-2cec844b8e63?w=400&q=80',
-  'versace-bright-crystal':
-    'https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=400&q=80',
-  'carolina-herrera-good-girl':
-    'https://images.unsplash.com/photo-1592945403407-9caf930b4f2b?w=400&q=80',
+  'chanel-no-5': '/images/perfumes-100ml/chanel-no-5-100ml.svg',
+  'dior-sauvage': '/images/perfumes-100ml/dior-sauvage-100ml.svg',
+  'armani-acqua-di-gio': '/images/perfumes-100ml/armani-acqua-di-gio-100ml.svg',
+  'versace-bright-crystal': '/images/perfumes-100ml/versace-bright-crystal-100ml.svg',
+  'carolina-herrera-good-girl': '/images/perfumes-100ml/carolina-herrera-good-girl-100ml.svg',
   
   // Arabian (6)
-  'lattafa-khamrah':
-    'https://images.unsplash.com/photo-1594035910387-fea47794261f?w=400&q=80',
-  'afnan-supremacy-not-only-intense':
-    'https://images.unsplash.com/photo-1595425971523-619691a173b7?w=400&q=80',
-  'armaf-club-nuit-intense-man':
-    'https://images.unsplash.com/photo-1592945403407-9caf930b4f2b?w=400&q=80',
-  'rasasi-hawas-for-him':
-    'https://images.unsplash.com/photo-1547887537-6158d64c35b3?w=400&q=80',
-  'al-haramain-amber-oud-gold-edition':
-    'https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=400&q=80',
-  'maison-alhambra-kismet-angel':
-    'https://images.unsplash.com/photo-1594035910387-fea47794261f?w=400&q=80',
+  'lattafa-khamrah': '/images/perfumes-100ml/lattafa-khamrah-100ml.svg',
+  'afnan-supremacy-not-only-intense': '/images/perfumes-100ml/afnan-supremacy-not-only-intense-100ml.svg',
+  'armaf-club-nuit-intense-man': '/images/perfumes-100ml/armaf-club-nuit-intense-man-100ml.svg',
+  'rasasi-hawas-for-him': '/images/perfumes-100ml/rasasi-hawas-for-him-100ml.svg',
+  'al-haramain-amber-oud-gold-edition': '/images/perfumes-100ml/al-haramain-amber-oud-gold-edition-100ml.svg',
+  'maison-alhambra-kismet-angel': '/images/perfumes-100ml/maison-alhambra-kismet-angel-100ml.svg',
   
-  // === LEGACY / FUTURE PRODUCTS (kept for reference) ===
-  'versace-eros-flame':
-    'https://images.unsplash.com/photo-1547887537-6158d64c35b3?w=400&q=80',
-  'chanel-bleu-de-chanel':
-    'https://images.unsplash.com/photo-1541643600914-78b084683702?w=400&q=80',
-  'giorgio-armani-acqua-di-gio-parfum':
-    'https://images.unsplash.com/photo-1619994403073-2cec844b8e63?w=400&q=80',
-  'ysl-y-eau-de-parfum':
-    'https://images.unsplash.com/photo-1595425971523-619691a173b7?w=400&q=80',
+  // === LEGACY / FUTURE PRODUCTS (kept for reference - will fallback to default) ===
+  'versace-eros-flame': '/images/perfumes-100ml/default-bottle-100ml.svg',
+  'chanel-bleu-de-chanel': '/images/perfumes-100ml/default-bottle-100ml.svg',
+  'giorgio-armani-acqua-di-gio-parfum': '/images/perfumes-100ml/default-bottle-100ml.svg',
+  'ysl-y-eau-de-parfum': '/images/perfumes-100ml/default-bottle-100ml.svg',
 };
 
 export function useProducts(pageSize = 50) {

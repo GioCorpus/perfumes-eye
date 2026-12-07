@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 168" fill="none">
+  <!-- Maison Alhambra Kismet Angel - sweet gourmand bottle -->
+  <path d="M42 16 L40 144 C40 152 48 156 56 156 H64 C72 156 80 152 80 144 L78 16 Z" stroke="#D4A574" strokeWidth="2.5" opacity="0.3"/>
+  <!-- Warm gradient -->
+  <rect x="44" y="20" width="32" height="120" rx="2" fill="url(#warmGrad)"/>
+  <defs>
+    <linearGradient id="warmGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F4D4A5" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#D4A574" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+  <!-- Bottle neck -->
+  <path d="M54 16 L52 8 C52 4 56 0 60 0 C64 0 68 4 68 8 L66 16" stroke="#D4A574" strokeWidth="2.5" opacity="0.4"/>
+  <!-- Rose gold cap -->
+  <rect x="50" y="0" width="20" height="10" rx="1.5" fill="#E8C5A0" stroke="#D4A574" strokeWidth="1.5"/>
+  <rect x="54" y="2" width="12" height="4" fill="#D4A574" opacity="0.8"/>
+  <!-- Gold accent -->
+  <rect x="46" y="40" width="28" height="3" fill="#C6AE83" opacity="0.8"/>
+  <!-- 100ml label -->
+  <text x="60" y="116" textAnchor="middle" fontSize="16" fill="#C6AE83" fontFamily="system-ui, sans-serif" fontWeight="500">100 ml</text>
+</svg>

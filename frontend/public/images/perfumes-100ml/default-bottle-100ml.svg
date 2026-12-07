@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 168" fill="none">
+  <!-- Bottle body -->
+  <path d="M44 16 L40 144 C40 152 48 156 56 156 H64 C72 156 80 152 80 144 L76 16 Z" stroke="#C6AE83" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" opacity="0.3"/>
+  <!-- Bottle neck -->
+  <path d="M52 16 L50 8 C50 4 54 0 60 0 C66 0 70 4 70 8 L68 16" stroke="#C6AE83" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" opacity="0.3"/>
+  <!-- Cap -->
+  <rect x="48" y="0" width="24" height="8" rx="2" stroke="#C6AE83" strokeWidth="3" opacity="0.3"/>
+  <!-- 100ml label -->
+  <text x="60" y="116" textAnchor="middle" fontSize="16" fill="#C6AE83" fontFamily="system-ui, sans-serif" fontWeight="500" opacity="0.5">100 ml</text>
+</svg>

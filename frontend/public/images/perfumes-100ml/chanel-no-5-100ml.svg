@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 168" fill="none">
+  <!-- Chanel No. 5 - iconic rectangular bottle -->
+  <rect x="36" y="16" width="48" height="128" rx="2" stroke="#000000" strokeWidth="2.5" opacity="0.4"/>
+  <!-- Bottle neck -->
+  <rect x="52" y="0" width="16" height="16" rx="1" stroke="#000000" strokeWidth="2.5" opacity="0.4"/>
+  <!-- Cap -->
+  <rect x="50" y="0" width="20" height="8" rx="1" fill="#FFFFFF" stroke="#000000" strokeWidth="2"/>
+  <!-- Gold label accent -->
+  <rect x="44" y="40" width="32" height="60" rx="2" stroke="#C6AE83" strokeWidth="2" opacity="0.6"/>
+  <!-- 100ml label -->
+  <text x="60" y="116" textAnchor="middle" fontSize="16" fill="#C6AE83" fontFamily="system-ui, sans-serif" fontWeight="500">100 ml</text>
+</svg>

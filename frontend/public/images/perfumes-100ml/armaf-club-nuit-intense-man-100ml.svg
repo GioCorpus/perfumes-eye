@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 168" fill="none">
+  <!-- Armaf Club de Nuit - dark mysterious bottle -->
+  <path d="M42 16 L40 144 C40 152 48 156 56 156 H64 C72 156 80 152 80 144 L78 16 Z" stroke="#1A1A2E" strokeWidth="2.5" opacity="0.4"/>
+  <!-- Bottle neck -->
+  <path d="M54 16 L52 8 C52 4 56 0 60 0 C64 0 68 4 68 8 L66 16" stroke="#1A1A2E" strokeWidth="2.5" opacity="0.4"/>
+  <!-- Dark cap with gold top -->
+  <rect x="50" y="0" width="20" height="12" rx="1.5" fill="#1A1A2E" opacity="0.9"/>
+  <rect x="52" y="2" width="16" height="4" fill="#C6AE83" opacity="0.9"/>
+  <!-- Gold accent band -->
+  <rect x="46" y="40" width="28" height="3" fill="#C6AE83" opacity="0.8"/>
+  <!-- 100ml label -->
+  <text x="60" y="116" textAnchor="middle" fontSize="16" fill="#C6AE83" fontFamily="system-ui, sans-serif" fontWeight="500">100 ml</text>
+</svg>

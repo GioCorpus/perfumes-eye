@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 168" fill="none">
+  <!-- Lattafa Khamrah - ornate Arabian bottle -->
+  <path d="M40 16 L36 144 C36 152 44 156 56 156 H64 C76 156 84 152 84 144 L80 16 Z" stroke="#8B4513" strokeWidth="2.5" opacity="0.4"/>
+  <!-- Bottle neck -->
+  <path d="M52 16 L50 8 C50 4 54 0 60 0 C66 0 70 4 70 8 L68 16" stroke="#8B4513" strokeWidth="2.5" opacity="0.4"/>
+  <!-- Ornate gold cap -->
+  <path d="M48 0 L46 8 L74 8 L72 0 Z" fill="#C6AE83" opacity="0.9"/>
+  <circle cx="60" cy="4" r="4" fill="#8B4513" opacity="0.8"/>
+  <!-- Gold decorative band -->
+  <rect x="44" y="36" width="32" height="4" fill="#C6AE83" opacity="0.8"/>
+  <!-- 100ml label -->
+  <text x="60" y="116" textAnchor="middle" fontSize="16" fill="#C6AE83" fontFamily="system-ui, sans-serif" fontWeight="500">100 ml</text>
+</svg>

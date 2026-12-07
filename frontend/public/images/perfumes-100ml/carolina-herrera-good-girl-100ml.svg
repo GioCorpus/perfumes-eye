@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 168" fill="none">
+  <!-- Carolina Herrera Good Girl - stiletto heel bottle -->
+  <path d="M60 16 L48 50 L48 130 Q48 145 60 145 Q72 145 72 130 L72 50 Z" stroke="#000000" strokeWidth="2.5" opacity="0.4"/>
+  <!-- Heel -->
+  <path d="M56 130 Q56 150 60 150 Q64 150 64 130" stroke="#C6AE83" strokeWidth="3" fill="#000000" fill-opacity="0.8"/>
+  <!-- Cap at top -->
+  <rect x="52" y="0" width="16" height="10" rx="1" fill="#000000" stroke="#C6AE83" strokeWidth="2"/>
+  <!-- Gold accent band -->
+  <rect x="50" y="48" width="20" height="4" fill="#C6AE83" opacity="0.8"/>
+  <!-- 100ml label -->
+  <text x="60" y="116" textAnchor="middle" fontSize="16" fill="#C6AE83" fontFamily="system-ui, sans-serif" fontWeight="500">100 ml</text>
+</svg>

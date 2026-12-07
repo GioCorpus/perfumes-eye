@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 168" fill="none">
+  <!-- Afnan Supremacy - bold angular bottle -->
+  <path d="M38 16 L34 144 C34 152 42 156 54 156 H66 C78 156 86 152 86 144 L82 16 Z" stroke="#2C3E50" strokeWidth="2.5" opacity="0.4"/>
+  <!-- Bottle neck -->
+  <path d="M52 16 L50 8 C50 4 54 0 60 0 C66 0 70 4 70 8 L68 16" stroke="#2C3E50" strokeWidth="2.5" opacity="0.4"/>
+  <!-- Angular cap -->
+  <path d="M48 0 L46 8 L74 8 L72 0 Z" fill="#2C3E50" opacity="0.9"/>
+  <rect x="52" y="2" width="16" height="4" fill="#C6AE83" opacity="0.8"/>
+  <!-- Silver band -->
+  <rect x="44" y="36" width="32" height="4" fill="#C6AE83" opacity="0.8"/>
+  <!-- 100ml label -->
+  <text x="60" y="116" textAnchor="middle" fontSize="16" fill="#C6AE83" fontFamily="system-ui, sans-serif" fontWeight="500">100 ml</text>
+</svg>
