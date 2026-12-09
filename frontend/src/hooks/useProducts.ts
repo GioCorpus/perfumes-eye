@@ -37,18 +37,11 @@ export interface ProductsResponse {
 const API_BASE = "/api/v1";
 const FETCH_TIMEOUT = 8000; // 8 seconds
 
-// Local product images by slug - served from frontend/public/images/perfumes-100ml/
-// All images are SVG format with 100ml bottle visuals and "100 ml" label
+// Local product images from public/images/perfumes-100ml/
+// All 16 products now have local images (SVG or JPG)
 const PRODUCT_IMAGES: Record<string, string> = {
-  // === CURRENT 11 PRODUCTS IN DATABASE ===
-  // Designer (5)
-  'chanel-no-5': '/images/perfumes-100ml/chanel-no-5-100ml.svg',
-  'dior-sauvage': '/images/perfumes-100ml/dior-sauvage-100ml.svg',
-  'armani-acqua-di-gio': '/images/perfumes-100ml/armani-acqua-di-gio-100ml.svg',
-  'versace-bright-crystal': '/images/perfumes-100ml/versace-bright-crystal-100ml.svg',
-  'carolina-herrera-good-girl': '/images/perfumes-100ml/carolina-herrera-good-girl-100ml.svg',
-  
-  // Arabian (6)
+  // Arabian fragrances
+  'lattafa-asad': '/images/perfumes-100ml/lattafa-asad-100ml.jpg',
   'lattafa-khamrah': '/images/perfumes-100ml/lattafa-khamrah-100ml.svg',
   'afnan-supremacy-not-only-intense': '/images/perfumes-100ml/afnan-supremacy-not-only-intense-100ml.svg',
   'armaf-club-nuit-intense-man': '/images/perfumes-100ml/armaf-club-nuit-intense-man-100ml.svg',
@@ -56,11 +49,16 @@ const PRODUCT_IMAGES: Record<string, string> = {
   'al-haramain-amber-oud-gold-edition': '/images/perfumes-100ml/al-haramain-amber-oud-gold-edition-100ml.svg',
   'maison-alhambra-kismet-angel': '/images/perfumes-100ml/maison-alhambra-kismet-angel-100ml.svg',
   
-  // === LEGACY / FUTURE PRODUCTS (kept for reference - will fallback to default) ===
-  'versace-eros-flame': '/images/perfumes-100ml/default-bottle-100ml.svg',
-  'chanel-bleu-de-chanel': '/images/perfumes-100ml/default-bottle-100ml.svg',
-  'giorgio-armani-acqua-di-gio-parfum': '/images/perfumes-100ml/default-bottle-100ml.svg',
-  'ysl-y-eau-de-parfum': '/images/perfumes-100ml/default-bottle-100ml.svg',
+  // Designer fragrances
+  'chanel-no-5': '/images/perfumes-100ml/chanel-no-5-100ml.svg',
+  'dior-sauvage': '/images/perfumes-100ml/dior-sauvage-100ml.svg',
+  'armani-acqua-di-gio': '/images/perfumes-100ml/armani-acqua-di-gio-100ml.svg',
+  'versace-bright-crystal': '/images/perfumes-100ml/versace-bright-crystal-100ml.svg',
+  'carolina-herrera-good-girl': '/images/perfumes-100ml/carolina-herrera-good-girl-100ml.svg',
+  'creed-aventus': '/images/perfumes-100ml/creed-aventus-100ml.jpg',
+  'tom-ford-oud-wood': '/images/perfumes-100ml/tom-ford-oud-wood-100ml.jpg',
+  'ysl-y-edp': '/images/perfumes-100ml/ysl-y-edp-100ml.jpg',
+  'bleu-de-chanel-edp': '/images/perfumes-100ml/bleu-de-chanel-edp-100ml.jpg',
 };
 
 export function useProducts(pageSize = 50) {
@@ -68,7 +66,7 @@ export function useProducts(pageSize = 50) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchProducts = useCallback(async () => {
+  const loadProducts = useCallback(async () => {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT);
 
@@ -110,7 +108,7 @@ export function useProducts(pageSize = 50) {
   useEffect(() => {
     let cancelled = false;
 
-    const loadProducts = async () => {
+    const fetchData = async () => {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT);
 
@@ -156,7 +154,7 @@ export function useProducts(pageSize = 50) {
       }
     };
 
-    loadProducts();
+    fetchData();
 
     return () => {
       cancelled = true;
@@ -164,8 +162,8 @@ export function useProducts(pageSize = 50) {
   }, [pageSize]);
 
   const retry = useCallback(() => {
-    fetchProducts();
-  }, [fetchProducts]);
+    loadProducts();
+  }, [loadProducts]);
 
   return { products, loading, error, retry };
 }
@@ -181,6 +179,15 @@ export function mapProductToCard(product: Product) {
     : product.primary_image_url ?? undefined;
   const finalImage = mappedImage ?? apiImage;
 
+  let inventoryType: 'own_stock' | 'supplier_stock' | 'made_to_order' = 'own_stock';
+  if (variant?.inventory_source === 'OWN_STOCK') {
+    inventoryType = 'own_stock';
+  } else if (variant?.inventory_source === 'SUPPLIER_STOCK') {
+    inventoryType = 'supplier_stock';
+  } else {
+    inventoryType = 'made_to_order';
+  }
+
   return {
     name: product.name,
     brand: product.brand_name,
@@ -189,11 +196,7 @@ export function mapProductToCard(product: Product) {
       ? variant.compare_at_price_mxn / 100
       : undefined,
     image: finalImage,
-    inventoryType: variant?.inventory_source === 'OWN_STOCK'
-      ? 'own_stock'
-      : variant?.inventory_source === 'SUPPLIER_STOCK'
-        ? 'supplier_stock'
-        : 'made_to_order' as const,
+    inventoryType,
     onClick: () => {},
     onAddToCart: () => {},
     onFavoriteToggle: () => {},
