@@ -72,7 +72,7 @@ export function FragranceCard({
           <img
             src={image}
             alt={`${brand} ${name} 100 ml`}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
             loading="lazy"
             onError={handleImageError}
           />
