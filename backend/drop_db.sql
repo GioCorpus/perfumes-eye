@@ -1,2 +1,0 @@
-DROP DATABASE IF EXISTS perfumes_eye_test_empty;
-CREATE DATABASE perfumes_eye_test_empty;
