@@ -37,7 +37,9 @@ test_engine = create_engine(
     pool_pre_ping=True,
 )
 
-TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=test_engine, expire_on_commit=False)
+TestingSessionLocal = sessionmaker(
+    autocommit=False, autoflush=False, bind=test_engine, expire_on_commit=False
+)
 
 
 @pytest.fixture(scope="session", autouse=True)

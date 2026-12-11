@@ -119,7 +119,9 @@ class AdminOrderFilterParams(BaseModel):
     status: OrderStatus | None = None
     payment_status: PaymentStatus | None = None
     origin_type: str | None = None  # ARABIAN, DESIGNER
-    q: str | None = Field(None, max_length=100, description="Search in order_number, customer_name, customer_phone")
+    q: str | None = Field(
+        None, max_length=100, description="Search in order_number, customer_name, customer_phone"
+    )
     page: int = Field(1, ge=1)
     page_size: int = Field(20, ge=1, le=100)
 

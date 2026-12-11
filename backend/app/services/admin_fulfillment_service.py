@@ -69,7 +69,11 @@ class AdminFulfillmentService:
             raise ValueError(f"Invalid status transition from {order.status} to {new_status}")
 
         # Handle stock restoration on cancellation
-        if new_status == OrderStatus.CANCELLED and order.status in [OrderStatus.PENDING_PAYMENT, OrderStatus.PAID, OrderStatus.PREPARING]:
+        if new_status == OrderStatus.CANCELLED and order.status in [
+            OrderStatus.PENDING_PAYMENT,
+            OrderStatus.PAID,
+            OrderStatus.PREPARING,
+        ]:
             self.repo.restore_stock_on_cancellation(order, actor_user_id)
 
         return self.repo.update_order_status(order_id, new_status, actor_user_id, notes)

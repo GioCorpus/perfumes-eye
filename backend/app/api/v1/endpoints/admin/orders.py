@@ -25,6 +25,7 @@ router = APIRouter(prefix="/orders", tags=["Admin - Orders"])
 def get_fulfillment_service(db: Annotated[Session, Depends(get_db)]) -> AdminFulfillmentService:
     return AdminFulfillmentService(db)
 
+
 @router.get(
     "",
     response_model=AdminOrderList,
@@ -66,6 +67,7 @@ def get_order_detail(
     if not order:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found")
     return order
+
 
 @router.patch(
     "/{order_id}/status",

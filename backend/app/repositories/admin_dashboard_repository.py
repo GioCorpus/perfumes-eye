@@ -25,9 +25,17 @@ class AdminDashboardRepository:
         return datetime.now(UTC).isoformat().replace("+00:00", "Z")
 
     def get_revenue_metrics(self) -> tuple[Decimal, int, Decimal]:
-        stmt = select(func.sum(Order.total_mxn)).join(Payment).where(Payment.status == PaymentStatus.SUCCEEDED)
+        stmt = (
+            select(func.sum(Order.total_mxn))
+            .join(Payment)
+            .where(Payment.status == PaymentStatus.SUCCEEDED)
+        )
         total_revenue = Decimal(str(self.db.execute(stmt).scalar() or 0))
-        stmt = select(func.count(Order.id)).join(Payment).where(Payment.status == PaymentStatus.SUCCEEDED)
+        stmt = (
+            select(func.count(Order.id))
+            .join(Payment)
+            .where(Payment.status == PaymentStatus.SUCCEEDED)
+        )
         paid_order_count = self.db.execute(stmt).scalar() or 0
         avg_order_value = total_revenue / paid_order_count if paid_order_count > 0 else Decimal("0")
         return total_revenue, paid_order_count, avg_order_value

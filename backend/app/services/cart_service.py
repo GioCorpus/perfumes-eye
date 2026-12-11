@@ -304,7 +304,7 @@ class CartService:
                         type="PRICE_CHANGED",
                         variant_id=variant.id,
                         sku=variant.sku,
-                        message=f"El precio ha cambiado de ${item.unit_price_snapshot_mxn/100:.2f} a ${variant.price_mxn/100:.2f} MXN",
+                        message=f"El precio ha cambiado de ${item.unit_price_snapshot_mxn / 100:.2f} a ${variant.price_mxn / 100:.2f} MXN",
                         current_value=variant.price_mxn,
                         requested_value=item.unit_price_snapshot_mxn,
                     )

@@ -68,7 +68,9 @@ def create_suppliers(db: Session) -> dict[str, Supplier]:
 
     suppliers_map = {}
     for data in suppliers_data:
-        supplier = db.execute(select(Supplier).where(Supplier.slug == data["slug"])).scalar_one_or_none()
+        supplier = db.execute(
+            select(Supplier).where(Supplier.slug == data["slug"])
+        ).scalar_one_or_none()
         if not supplier:
             supplier = Supplier(**data, created_at=_now_iso(), updated_at=_now_iso())
             db.add(supplier)
@@ -84,17 +86,94 @@ def create_suppliers(db: Session) -> dict[str, Supplier]:
 
 def seed_brands(db: Session) -> dict[str, Brand]:
     brands_data = [
-        {"name": "Lattafa", "slug": "lattafa", "description": "Premium Arabic perfumery from UAE.", "origin_type": "ARABIAN", "logo_url": "https://example.com/logos/lattafa.png", "website_url": "https://lattafa.com"},
-        {"name": "Afnan", "slug": "afnan", "description": "Dubai-based luxury perfume house.", "origin_type": "ARABIAN", "logo_url": "https://example.com/logos/afnan.png", "website_url": "https://afnan.ae"},
-        {"name": "Armaf", "slug": "armaf", "description": "UAE fragrance house with designer-inspired scents.", "origin_type": "ARABIAN", "logo_url": "https://example.com/logos/armaf.png", "website_url": "https://armaf.com"},
-        {"name": "Rasasi", "slug": "rasasi", "description": "Established 1979, Dubai's premium perfumery.", "origin_type": "ARABIAN", "logo_url": "https://example.com/logos/rasasi.png", "website_url": "https://rasasi.com"},
-        {"name": "Al Haramain", "slug": "al-haramain", "description": "Heritage perfume house from UAE since 1970.", "origin_type": "ARABIAN", "logo_url": "https://example.com/logos/al-haramain.png", "website_url": "https://alharamainperfumes.com"},
-        {"name": "Maison Alhambra", "slug": "maison-alhambra", "description": "Affordable luxury Arabic fragrances.", "origin_type": "ARABIAN", "logo_url": "https://example.com/logos/maison-alhambra.png", "website_url": "https://maisonalhambra.com"},
-        {"name": "Dior", "slug": "dior", "description": "Iconic French luxury house founded 1947.", "origin_type": "DESIGNER", "logo_url": "https://example.com/logos/dior.png", "website_url": "https://dior.com"},
-        {"name": "Versace", "slug": "versace", "description": "Italian luxury fashion house.", "origin_type": "DESIGNER", "logo_url": "https://example.com/logos/versace.png", "website_url": "https://versace.com"},
-        {"name": "Chanel", "slug": "chanel", "description": "Legendary French maison.", "origin_type": "DESIGNER", "logo_url": "https://example.com/logos/chanel.png", "website_url": "https://chanel.com"},
-        {"name": "Giorgio Armani", "slug": "giorgio-armani", "description": "Italian luxury fashion empire.", "origin_type": "DESIGNER", "logo_url": "https://example.com/logos/giorgio-armani.png", "website_url": "https://armani.com"},
-        {"name": "Yves Saint Laurent", "slug": "ysl", "description": "French luxury house.", "origin_type": "DESIGNER", "logo_url": "https://example.com/logos/ysl.png", "website_url": "https://yslbeauty.com"},
+        {
+            "name": "Lattafa",
+            "slug": "lattafa",
+            "description": "Premium Arabic perfumery from UAE.",
+            "origin_type": "ARABIAN",
+            "logo_url": "https://example.com/logos/lattafa.png",
+            "website_url": "https://lattafa.com",
+        },
+        {
+            "name": "Afnan",
+            "slug": "afnan",
+            "description": "Dubai-based luxury perfume house.",
+            "origin_type": "ARABIAN",
+            "logo_url": "https://example.com/logos/afnan.png",
+            "website_url": "https://afnan.ae",
+        },
+        {
+            "name": "Armaf",
+            "slug": "armaf",
+            "description": "UAE fragrance house with designer-inspired scents.",
+            "origin_type": "ARABIAN",
+            "logo_url": "https://example.com/logos/armaf.png",
+            "website_url": "https://armaf.com",
+        },
+        {
+            "name": "Rasasi",
+            "slug": "rasasi",
+            "description": "Established 1979, Dubai's premium perfumery.",
+            "origin_type": "ARABIAN",
+            "logo_url": "https://example.com/logos/rasasi.png",
+            "website_url": "https://rasasi.com",
+        },
+        {
+            "name": "Al Haramain",
+            "slug": "al-haramain",
+            "description": "Heritage perfume house from UAE since 1970.",
+            "origin_type": "ARABIAN",
+            "logo_url": "https://example.com/logos/al-haramain.png",
+            "website_url": "https://alharamainperfumes.com",
+        },
+        {
+            "name": "Maison Alhambra",
+            "slug": "maison-alhambra",
+            "description": "Affordable luxury Arabic fragrances.",
+            "origin_type": "ARABIAN",
+            "logo_url": "https://example.com/logos/maison-alhambra.png",
+            "website_url": "https://maisonalhambra.com",
+        },
+        {
+            "name": "Dior",
+            "slug": "dior",
+            "description": "Iconic French luxury house founded 1947.",
+            "origin_type": "DESIGNER",
+            "logo_url": "https://example.com/logos/dior.png",
+            "website_url": "https://dior.com",
+        },
+        {
+            "name": "Versace",
+            "slug": "versace",
+            "description": "Italian luxury fashion house.",
+            "origin_type": "DESIGNER",
+            "logo_url": "https://example.com/logos/versace.png",
+            "website_url": "https://versace.com",
+        },
+        {
+            "name": "Chanel",
+            "slug": "chanel",
+            "description": "Legendary French maison.",
+            "origin_type": "DESIGNER",
+            "logo_url": "https://example.com/logos/chanel.png",
+            "website_url": "https://chanel.com",
+        },
+        {
+            "name": "Giorgio Armani",
+            "slug": "giorgio-armani",
+            "description": "Italian luxury fashion empire.",
+            "origin_type": "DESIGNER",
+            "logo_url": "https://example.com/logos/giorgio-armani.png",
+            "website_url": "https://armani.com",
+        },
+        {
+            "name": "Yves Saint Laurent",
+            "slug": "ysl",
+            "description": "French luxury house.",
+            "origin_type": "DESIGNER",
+            "logo_url": "https://example.com/logos/ysl.png",
+            "website_url": "https://yslbeauty.com",
+        },
     ]
 
     brands_map = {}
@@ -115,8 +194,20 @@ def seed_brands(db: Session) -> dict[str, Brand]:
 
 def seed_categories(db: Session) -> dict[str, Category]:
     categories_data = [
-        {"name": "Perfumería Árabe", "slug": "perfumeria-arabe", "description": "Auténticas fragancias árabes y orientales", "gender": "UNISEX", "display_order": 1},
-        {"name": "Perfumería de Diseñador", "slug": "perfumeria-diseno", "description": "Perfumes de casas de moda internacionales", "gender": "UNISEX", "display_order": 2},
+        {
+            "name": "Perfumería Árabe",
+            "slug": "perfumeria-arabe",
+            "description": "Auténticas fragancias árabes y orientales",
+            "gender": "UNISEX",
+            "display_order": 1,
+        },
+        {
+            "name": "Perfumería de Diseñador",
+            "slug": "perfumeria-diseno",
+            "description": "Perfumes de casas de moda internacionales",
+            "gender": "UNISEX",
+            "display_order": 2,
+        },
     ]
 
     categories_map = {}
@@ -135,7 +226,12 @@ def seed_categories(db: Session) -> dict[str, Category]:
     return categories_map
 
 
-def seed_products(db: Session, brands_map: dict[str, Brand], categories_map: dict[str, Category], suppliers_map: dict[str, Supplier]) -> dict[str, Product]:
+def seed_products(
+    db: Session,
+    brands_map: dict[str, Brand],
+    categories_map: dict[str, Category],
+    suppliers_map: dict[str, Supplier],
+) -> dict[str, Product]:
     """Seed 11 products (6 Arabian + 5 Designer) with variants, inventory, and movements."""
     now = _now_iso()
 
@@ -156,19 +252,21 @@ def seed_products(db: Session, brands_map: dict[str, Brand], categories_map: dic
             "base": "Vainilla, Benjuí, Haba tonka, Ámbar, Madera de oud",
             "feat": False,
             "new": True,
-            "var": [{
-                "name": "100 ml",
-                "ml": 100,
-                "price": 890.00,
-                "src": InventorySource.OWN_STOCK,
-                "stock": 5,
-                "lt": 0,
-                "cost": 540.00,
-                "batch": "LT-KHM-2026-01",
-                "sup": None,
-                "def": True
-            }],
-            "img": ["https://example.com/images/lattafa-khamrah-1.jpg"]
+            "var": [
+                {
+                    "name": "100 ml",
+                    "ml": 100,
+                    "price": 890.00,
+                    "src": InventorySource.OWN_STOCK,
+                    "stock": 5,
+                    "lt": 0,
+                    "cost": 540.00,
+                    "batch": "LT-KHM-2026-01",
+                    "sup": None,
+                    "def": True,
+                }
+            ],
+            "img": ["https://example.com/images/lattafa-khamrah-1.jpg"],
         },
         {
             "brand": "afnan",
@@ -185,19 +283,21 @@ def seed_products(db: Session, brands_map: dict[str, Brand], categories_map: dic
             "base": "Pachulí, Ámbar, Vainilla, Musgo de roble, Almizcle",
             "feat": True,
             "new": False,
-            "var": [{
-                "name": "100 ml",
-                "ml": 100,
-                "price": 1350.00,
-                "src": InventorySource.OWN_STOCK,
-                "stock": 5,
-                "lt": 0,
-                "cost": 860.00,
-                "batch": "AF-SNOI-2026-04",
-                "sup": None,
-                "def": True
-            }],
-            "img": ["https://example.com/images/afnan-supremacy-1.jpg"]
+            "var": [
+                {
+                    "name": "100 ml",
+                    "ml": 100,
+                    "price": 1350.00,
+                    "src": InventorySource.OWN_STOCK,
+                    "stock": 5,
+                    "lt": 0,
+                    "cost": 860.00,
+                    "batch": "AF-SNOI-2026-04",
+                    "sup": None,
+                    "def": True,
+                }
+            ],
+            "img": ["https://example.com/images/afnan-supremacy-1.jpg"],
         },
         {
             "brand": "armaf",
@@ -214,19 +314,21 @@ def seed_products(db: Session, brands_map: dict[str, Brand], categories_map: dic
             "base": "Vainilla, Ámbar, Musgo de roble, Almizcle",
             "feat": True,
             "new": False,
-            "var": [{
-                "name": "105 ml",
-                "ml": 105,
-                "price": 920.00,
-                "src": InventorySource.OWN_STOCK,
-                "stock": 5,
-                "lt": 0,
-                "cost": 560.00,
-                "batch": "AR-CDNIM-2026-02",
-                "sup": None,
-                "def": True
-            }],
-            "img": ["https://example.com/images/armaf-cdin-1.jpg"]
+            "var": [
+                {
+                    "name": "105 ml",
+                    "ml": 105,
+                    "price": 920.00,
+                    "src": InventorySource.OWN_STOCK,
+                    "stock": 5,
+                    "lt": 0,
+                    "cost": 560.00,
+                    "batch": "AR-CDNIM-2026-02",
+                    "sup": None,
+                    "def": True,
+                }
+            ],
+            "img": ["https://example.com/images/armaf-cdin-1.jpg"],
         },
         {
             "brand": "rasasi",
@@ -243,19 +345,21 @@ def seed_products(db: Session, brands_map: dict[str, Brand], categories_map: dic
             "base": "Ámbar, Almizcle, Madera de oud, Vainilla, Musgo de roble",
             "feat": True,
             "new": False,
-            "var": [{
-                "name": "100 ml",
-                "ml": 100,
-                "price": 1180.00,
-                "src": InventorySource.SUPPLIER_STOCK,
-                "stock": 5,
-                "lt": 3,
-                "cost": 740.00,
-                "batch": "RS-HWS-2026-03",
-                "sup": "fragrance-wholesale-mx",
-                "def": True
-            }],
-            "img": ["https://example.com/images/rasasi-hawas-1.jpg"]
+            "var": [
+                {
+                    "name": "100 ml",
+                    "ml": 100,
+                    "price": 1180.00,
+                    "src": InventorySource.SUPPLIER_STOCK,
+                    "stock": 5,
+                    "lt": 3,
+                    "cost": 740.00,
+                    "batch": "RS-HWS-2026-03",
+                    "sup": "fragrance-wholesale-mx",
+                    "def": True,
+                }
+            ],
+            "img": ["https://example.com/images/rasasi-hawas-1.jpg"],
         },
         {
             "brand": "al-haramain",
@@ -272,19 +376,21 @@ def seed_products(db: Session, brands_map: dict[str, Brand], categories_map: dic
             "base": "Ámbar, Oud, Vainilla, Pachulí, Almizcle, Madera de sándalo",
             "feat": False,
             "new": True,
-            "var": [{
-                "name": "120 ml",
-                "ml": 120,
-                "price": 1420.00,
-                "src": InventorySource.SUPPLIER_STOCK,
-                "stock": 5,
-                "lt": 4,
-                "cost": 910.00,
-                "batch": "AH-AOG-2026-01",
-                "sup": "fragrance-wholesale-mx",
-                "def": True
-            }],
-            "img": ["https://example.com/images/alharamain-amber-oud-1.jpg"]
+            "var": [
+                {
+                    "name": "120 ml",
+                    "ml": 120,
+                    "price": 1420.00,
+                    "src": InventorySource.SUPPLIER_STOCK,
+                    "stock": 5,
+                    "lt": 4,
+                    "cost": 910.00,
+                    "batch": "AH-AOG-2026-01",
+                    "sup": "fragrance-wholesale-mx",
+                    "def": True,
+                }
+            ],
+            "img": ["https://example.com/images/alharamain-amber-oud-1.jpg"],
         },
         {
             "brand": "maison-alhambra",
@@ -301,19 +407,21 @@ def seed_products(db: Session, brands_map: dict[str, Brand], categories_map: dic
             "base": "Vainilla, Haba tonka, Almizcle, Ámbar, Caramelo",
             "feat": False,
             "new": True,
-            "var": [{
-                "name": "100 ml",
-                "ml": 100,
-                "price": 680.00,
-                "src": InventorySource.OWN_STOCK,
-                "stock": 5,
-                "lt": 0,
-                "cost": 390.00,
-                "batch": "MA-KSA-2026-05",
-                "sup": None,
-                "def": True
-            }],
-            "img": ["https://example.com/images/alhambra-kismet-1.jpg"]
+            "var": [
+                {
+                    "name": "100 ml",
+                    "ml": 100,
+                    "price": 680.00,
+                    "src": InventorySource.OWN_STOCK,
+                    "stock": 5,
+                    "lt": 0,
+                    "cost": 390.00,
+                    "batch": "MA-KSA-2026-05",
+                    "sup": None,
+                    "def": True,
+                }
+            ],
+            "img": ["https://example.com/images/alhambra-kismet-1.jpg"],
         },
         # DESIGNER (5)
         {
@@ -331,19 +439,21 @@ def seed_products(db: Session, brands_map: dict[str, Brand], categories_map: dic
             "base": "Ambroxan, Cedro, Labdanum",
             "feat": True,
             "new": False,
-            "var": [{
-                "name": "100 ml",
-                "ml": 100,
-                "price": 2650.00,
-                "src": InventorySource.OWN_STOCK,
-                "stock": 5,
-                "lt": 0,
-                "cost": 1820.00,
-                "batch": "DR-SVG-EDP-8841",
-                "sup": None,
-                "def": True
-            }],
-            "img": ["https://example.com/images/dior-sauvage-1.jpg"]
+            "var": [
+                {
+                    "name": "100 ml",
+                    "ml": 100,
+                    "price": 2650.00,
+                    "src": InventorySource.OWN_STOCK,
+                    "stock": 5,
+                    "lt": 0,
+                    "cost": 1820.00,
+                    "batch": "DR-SVG-EDP-8841",
+                    "sup": None,
+                    "def": True,
+                }
+            ],
+            "img": ["https://example.com/images/dior-sauvage-1.jpg"],
         },
         {
             "brand": "versace",
@@ -360,19 +470,21 @@ def seed_products(db: Session, brands_map: dict[str, Brand], categories_map: dic
             "base": "Vainilla, Haba tonka, Sándalo, Cedro, Musgo de roble",
             "feat": True,
             "new": False,
-            "var": [{
-                "name": "100 ml",
-                "ml": 100,
-                "price": 1790.00,
-                "src": InventorySource.OWN_STOCK,
-                "stock": 5,
-                "lt": 0,
-                "cost": 1180.00,
-                "batch": "VS-EFL-2026-09",
-                "sup": None,
-                "def": True
-            }],
-            "img": ["https://example.com/images/versace-eros-flame-1.jpg"]
+            "var": [
+                {
+                    "name": "100 ml",
+                    "ml": 100,
+                    "price": 1790.00,
+                    "src": InventorySource.OWN_STOCK,
+                    "stock": 5,
+                    "lt": 0,
+                    "cost": 1180.00,
+                    "batch": "VS-EFL-2026-09",
+                    "sup": None,
+                    "def": True,
+                }
+            ],
+            "img": ["https://example.com/images/versace-eros-flame-1.jpg"],
         },
         {
             "brand": "chanel",
@@ -389,19 +501,21 @@ def seed_products(db: Session, brands_map: dict[str, Brand], categories_map: dic
             "base": "Incienso, Vetiver, Cedro, Sándalo, Pachulí, Labdanum, Almizcle blanco",
             "feat": True,
             "new": False,
-            "var": [{
-                "name": "100 ml",
-                "ml": 100,
-                "price": 3150.00,
-                "src": InventorySource.SUPPLIER_STOCK,
-                "stock": 5,
-                "lt": 3,
-                "cost": 2240.00,
-                "batch": "CH-BDC-EDP-7712",
-                "sup": "designer-fragrance-distributors",
-                "def": True
-            }],
-            "img": ["https://example.com/images/chanel-bleu-1.jpg"]
+            "var": [
+                {
+                    "name": "100 ml",
+                    "ml": 100,
+                    "price": 3150.00,
+                    "src": InventorySource.SUPPLIER_STOCK,
+                    "stock": 5,
+                    "lt": 3,
+                    "cost": 2240.00,
+                    "batch": "CH-BDC-EDP-7712",
+                    "sup": "designer-fragrance-distributors",
+                    "def": True,
+                }
+            ],
+            "img": ["https://example.com/images/chanel-bleu-1.jpg"],
         },
         {
             "brand": "giorgio-armani",
@@ -418,19 +532,21 @@ def seed_products(db: Session, brands_map: dict[str, Brand], categories_map: dic
             "base": "Almizcle blanco, Cedro, Pachulí, Ámbar, Musgo de roble",
             "feat": False,
             "new": True,
-            "var": [{
-                "name": "100 ml",
-                "ml": 100,
-                "price": 2480.00,
-                "src": InventorySource.OWN_STOCK,
-                "stock": 5,
-                "lt": 0,
-                "cost": 1690.00,
-                "batch": "GA-ADGP-2026-07",
-                "sup": None,
-                "def": True
-            }],
-            "img": ["https://example.com/images/armani-acqua-di-gio-parfum-1.jpg"]
+            "var": [
+                {
+                    "name": "100 ml",
+                    "ml": 100,
+                    "price": 2480.00,
+                    "src": InventorySource.OWN_STOCK,
+                    "stock": 5,
+                    "lt": 0,
+                    "cost": 1690.00,
+                    "batch": "GA-ADGP-2026-07",
+                    "sup": None,
+                    "def": True,
+                }
+            ],
+            "img": ["https://example.com/images/armani-acqua-di-gio-parfum-1.jpg"],
         },
         {
             "brand": "ysl",
@@ -447,19 +563,21 @@ def seed_products(db: Session, brands_map: dict[str, Brand], categories_map: dic
             "base": "Vetiver, Cedro, Haba tonka, Ámbar gris, Olíbano",
             "feat": True,
             "new": False,
-            "var": [{
-                "name": "100 ml",
-                "ml": 100,
-                "price": 2390.00,
-                "src": InventorySource.SUPPLIER_STOCK,
-                "stock": 5,
-                "lt": 3,
-                "cost": 1620.00,
-                "batch": "YSL-YEDP-2026-06",
-                "sup": "designer-fragrance-distributors",
-                "def": True
-            }],
-            "img": ["https://example.com/images/ysl-y-edp-1.jpg"]
+            "var": [
+                {
+                    "name": "100 ml",
+                    "ml": 100,
+                    "price": 2390.00,
+                    "src": InventorySource.SUPPLIER_STOCK,
+                    "stock": 5,
+                    "lt": 3,
+                    "cost": 1620.00,
+                    "batch": "YSL-YEDP-2026-06",
+                    "sup": "designer-fragrance-distributors",
+                    "def": True,
+                }
+            ],
+            "img": ["https://example.com/images/ysl-y-edp-1.jpg"],
         },
     ]
 
@@ -468,7 +586,9 @@ def seed_products(db: Session, brands_map: dict[str, Brand], categories_map: dic
         brand = brands_map[pdata["brand"]]
         category = categories_map[pdata["cat"]]
 
-        product = db.execute(select(Product).where(Product.slug == pdata["slug"])).scalar_one_or_none()
+        product = db.execute(
+            select(Product).where(Product.slug == pdata["slug"])
+        ).scalar_one_or_none()
         if not product:
             product = Product(
                 name=pdata["name"],
@@ -487,7 +607,7 @@ def seed_products(db: Session, brands_map: dict[str, Brand], categories_map: dic
                 is_featured=pdata["feat"],
                 is_new_arrival=pdata["new"],
                 created_at=now,
-                updated_at=now
+                updated_at=now,
             )
             db.add(product)
             db.flush()
@@ -498,7 +618,9 @@ def seed_products(db: Session, brands_map: dict[str, Brand], categories_map: dic
 
         for vdata in pdata["var"]:
             sku = f"{brand.slug.upper()[:4]}-{product.slug.upper().replace('-', '')[:8]}-{vdata['ml']}ML"
-            variant = db.execute(select(ProductVariant).where(ProductVariant.sku == sku)).scalar_one_or_none()
+            variant = db.execute(
+                select(ProductVariant).where(ProductVariant.sku == sku)
+            ).scalar_one_or_none()
             supplier = suppliers_map.get(vdata["sup"]) if vdata["sup"] else None
 
             if not variant:
@@ -508,7 +630,9 @@ def seed_products(db: Session, brands_map: dict[str, Brand], categories_map: dic
                     name=vdata["name"],
                     size_ml=vdata["ml"],
                     price_mxn=_mxn_to_cents(vdata["price"]),
-                    compare_at_price_mxn=_mxn_to_cents(Decimal(str(vdata["price"])) * Decimal("1.3")),
+                    compare_at_price_mxn=_mxn_to_cents(
+                        Decimal(str(vdata["price"])) * Decimal("1.3")
+                    ),
                     inventory_source=vdata["src"],
                     stock_on_hand=vdata["stock"],
                     lead_time_days=vdata["lt"],
@@ -518,7 +642,7 @@ def seed_products(db: Session, brands_map: dict[str, Brand], categories_map: dic
                     is_active=True,
                     is_default=vdata["def"],
                     created_at=now,
-                    updated_at=now
+                    updated_at=now,
                 )
                 db.add(variant)
                 db.flush()
@@ -534,10 +658,12 @@ def seed_products(db: Session, brands_map: dict[str, Brand], categories_map: dic
                     allow_backorder=vdata["src"] != InventorySource.OWN_STOCK,
                     supplier_sku=sku if supplier else None,
                     supplier_lead_time_days=vdata["lt"],
-                    warehouse_location="BC-WH-01" if vdata["src"] == InventorySource.OWN_STOCK else "SUPPLIER-WH",
+                    warehouse_location="BC-WH-01"
+                    if vdata["src"] == InventorySource.OWN_STOCK
+                    else "SUPPLIER-WH",
                     created_at=now,
                     updated_at=now,
-                    last_counted_at=now
+                    last_counted_at=now,
                 )
                 db.add(inv)
 
@@ -553,13 +679,19 @@ def seed_products(db: Session, brands_map: dict[str, Brand], categories_map: dic
                     reference_number=f"DEMO-SEED-{sku}",
                     notes="Initial demo seed for Baja California",
                     is_reconciled=True,
-                    created_at=now
+                    created_at=now,
                 )
                 db.add(mov)
-                print(f"    Variant: {sku} | {vdata['src'].value} | {vdata['stock']} units | {vdata['cost']} MXN | {vdata['batch']}")
+                print(
+                    f"    Variant: {sku} | {vdata['src'].value} | {vdata['stock']} units | {vdata['cost']} MXN | {vdata['batch']}"
+                )
 
         for i, img_url in enumerate(pdata["img"]):
-            img = db.execute(select(ProductImage).where(ProductImage.product_id == product.id, ProductImage.url == img_url)).scalar_one_or_none()
+            img = db.execute(
+                select(ProductImage).where(
+                    ProductImage.product_id == product.id, ProductImage.url == img_url
+                )
+            ).scalar_one_or_none()
             if not img:
                 img = ProductImage(
                     product_id=product.id,
@@ -567,7 +699,7 @@ def seed_products(db: Session, brands_map: dict[str, Brand], categories_map: dic
                     alt_text=pdata["name"],
                     display_order=i,
                     is_primary=(i == 0),
-                    created_at=now
+                    created_at=now,
                 )
                 db.add(img)
 
@@ -575,7 +707,11 @@ def seed_products(db: Session, brands_map: dict[str, Brand], categories_map: dic
     return products_map
 
 
-def export_json_fixture(products_map: dict[str, Product], brands_map: dict[str, Brand], categories_map: dict[str, Category]) -> None:
+def export_json_fixture(
+    products_map: dict[str, Product],
+    brands_map: dict[str, Brand],
+    categories_map: dict[str, Category],
+) -> None:
     """Export complete catalog to JSON fixture for frontend consumption."""
     import json
     from pathlib import Path
@@ -592,43 +728,44 @@ def export_json_fixture(products_map: dict[str, Product], brands_map: dict[str, 
             "seeded_at": _now_iso(),
             "total_products": len(products_map),
             "total_brands": len(brands_map),
-            "spec_version": "1.0"
+            "spec_version": "1.0",
         },
         "brands": [
             {"name": b.name, "slug": b.slug, "origin_type": b.origin_type}
             for b in brands_map.values()
         ],
-        "categories": [
-            {"name": c.name, "slug": c.slug}
-            for c in categories_map.values()
-        ],
-        "products": []
+        "categories": [{"name": c.name, "slug": c.slug} for c in categories_map.values()],
+        "products": [],
     }
 
     for p in products_map.values():
         vars_data = []
         for v in p.variants:
-            vars_data.append({
-                "sku": v.sku,
-                "name": v.name,
-                "size_ml": v.size_ml,
-                "price_mxn": v.price_mxn / 100,
-                "inventory_source": v.inventory_source.value,
-                "stock_on_hand": v.stock_on_hand,
-                "lead_time_days": v.lead_time_days,
-                "unit_cost_mxn": v.unit_cost_mxn / 100 if v.unit_cost_mxn else None,
-                "batch_code": v.batch_code
-            })
-        fixture["products"].append({
-            "name": p.name,
-            "slug": p.slug,
-            "brand": p.brand.name,
-            "category": p.category.name if p.category else None,
-            "gender": p.gender,
-            "olfactory_family": p.olfactory_family,
-            "concentration": p.concentration,
-            "variants": vars_data
-        })
+            vars_data.append(
+                {
+                    "sku": v.sku,
+                    "name": v.name,
+                    "size_ml": v.size_ml,
+                    "price_mxn": v.price_mxn / 100,
+                    "inventory_source": v.inventory_source.value,
+                    "stock_on_hand": v.stock_on_hand,
+                    "lead_time_days": v.lead_time_days,
+                    "unit_cost_mxn": v.unit_cost_mxn / 100 if v.unit_cost_mxn else None,
+                    "batch_code": v.batch_code,
+                }
+            )
+        fixture["products"].append(
+            {
+                "name": p.name,
+                "slug": p.slug,
+                "brand": p.brand.name,
+                "category": p.category.name if p.category else None,
+                "gender": p.gender,
+                "olfactory_family": p.olfactory_family,
+                "concentration": p.concentration,
+                "variants": vars_data,
+            }
+        )
 
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump(fixture, f, indent=2, ensure_ascii=False)
@@ -665,9 +802,24 @@ def main() -> None:
 
         # Summary
         total_variants = sum(len(p.variants) for p in products_map.values())
-        own_stock = sum(1 for p in products_map.values() for v in p.variants if v.inventory_source == InventorySource.OWN_STOCK)
-        supplier_stock = sum(1 for p in products_map.values() for v in p.variants if v.inventory_source == InventorySource.SUPPLIER_STOCK)
-        made_to_order = sum(1 for p in products_map.values() for v in p.variants if v.inventory_source == InventorySource.MADE_TO_ORDER)
+        own_stock = sum(
+            1
+            for p in products_map.values()
+            for v in p.variants
+            if v.inventory_source == InventorySource.OWN_STOCK
+        )
+        supplier_stock = sum(
+            1
+            for p in products_map.values()
+            for v in p.variants
+            if v.inventory_source == InventorySource.SUPPLIER_STOCK
+        )
+        made_to_order = sum(
+            1
+            for p in products_map.values()
+            for v in p.variants
+            if v.inventory_source == InventorySource.MADE_TO_ORDER
+        )
         total_units = sum(v.stock_on_hand for p in products_map.values() for v in p.variants)
 
         print("\n" + "=" * 70)

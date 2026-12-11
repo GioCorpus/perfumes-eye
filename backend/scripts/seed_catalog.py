@@ -5,6 +5,7 @@ Ejecutar desde la carpeta backend con el venv activado:
 
 16 productos: 7 árabes + 9 de diseñador, precios en MXN (centavos), stock=5 cada variante
 """
+
 from __future__ import annotations
 
 import os
@@ -24,6 +25,7 @@ from app.models.product import InventorySource, Product, ProductVariant
 def now() -> str:
     return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%S.%f")
 
+
 def get_or_create(session, model, filters: dict, defaults: dict):
     obj = session.query(model).filter_by(**filters).first()
     if obj:
@@ -35,28 +37,99 @@ def get_or_create(session, model, filters: dict, defaults: dict):
     print(f"  [CREATED] Creado: {model.__name__} {filters}")
     return obj, True
 
+
 BRANDS = [
-    {"name": "Lattafa",         "slug": "lattafa",         "origin_type": "ARABIAN", "description": "Marca árabe de perfumería de lujo accesible, reconocida por su excelente proyección y longevidad."},
-    {"name": "Afnan",           "slug": "afnan",           "origin_type": "ARABIAN", "description": "Casa árabe de fragancias premium con inspiración en la tradición perfumista de Oriente Medio."},
-    {"name": "Armaf",           "slug": "armaf",           "origin_type": "ARABIAN", "description": "Marca árabe que ofrece alternativas de alta calidad a fragancias de diseñador famosas."},
-    {"name": "Rasasi",          "slug": "rasasi",          "origin_type": "ARABIAN", "description": "Casa perfumista de Dubái con más de 40 años de tradición en perfumería árabe."},
-    {"name": "Al Haramain",     "slug": "al-haramain",     "origin_type": "ARABIAN", "description": "Legendaria casa árabe fundada en 1970, pionera en la perfumería de Oriente Medio."},
-    {"name": "Maison Alhambra", "slug": "maison-alhambra", "origin_type": "ARABIAN", "description": "Marca árabe moderna que reinterpretar clásicos de la perfumería de lujo."},
-    {"name": "Chanel",           "slug": "chanel",           "origin_type": "DESIGNER", "description": "Maison de moda y perfumería francesa fundada en 1910."},
-    {"name": "Dior",             "slug": "dior",             "origin_type": "DESIGNER", "description": "Casa de alta costura francesa con una icónica línea de fragancias."},
-    {"name": "Giorgio Armani",   "slug": "armani",           "origin_type": "DESIGNER", "description": "Marca italiana de lujo reconocida por sus perfumes elegantes."},
-    {"name": "Versace",          "slug": "versace",          "origin_type": "DESIGNER", "description": "Icónica casa italiana conocida por su estilo audaz y fragancias intensas."},
-    {"name": "Carolina Herrera", "slug": "carolina-herrera", "origin_type": "DESIGNER", "description": "Firma venezolana-estadounidense de moda y perfumería."},
+    {
+        "name": "Lattafa",
+        "slug": "lattafa",
+        "origin_type": "ARABIAN",
+        "description": "Marca árabe de perfumería de lujo accesible, reconocida por su excelente proyección y longevidad.",
+    },
+    {
+        "name": "Afnan",
+        "slug": "afnan",
+        "origin_type": "ARABIAN",
+        "description": "Casa árabe de fragancias premium con inspiración en la tradición perfumista de Oriente Medio.",
+    },
+    {
+        "name": "Armaf",
+        "slug": "armaf",
+        "origin_type": "ARABIAN",
+        "description": "Marca árabe que ofrece alternativas de alta calidad a fragancias de diseñador famosas.",
+    },
+    {
+        "name": "Rasasi",
+        "slug": "rasasi",
+        "origin_type": "ARABIAN",
+        "description": "Casa perfumista de Dubái con más de 40 años de tradición en perfumería árabe.",
+    },
+    {
+        "name": "Al Haramain",
+        "slug": "al-haramain",
+        "origin_type": "ARABIAN",
+        "description": "Legendaria casa árabe fundada en 1970, pionera en la perfumería de Oriente Medio.",
+    },
+    {
+        "name": "Maison Alhambra",
+        "slug": "maison-alhambra",
+        "origin_type": "ARABIAN",
+        "description": "Marca árabe moderna que reinterpretar clásicos de la perfumería de lujo.",
+    },
+    {
+        "name": "Chanel",
+        "slug": "chanel",
+        "origin_type": "DESIGNER",
+        "description": "Maison de moda y perfumería francesa fundada en 1910.",
+    },
+    {
+        "name": "Dior",
+        "slug": "dior",
+        "origin_type": "DESIGNER",
+        "description": "Casa de alta costura francesa con una icónica línea de fragancias.",
+    },
+    {
+        "name": "Giorgio Armani",
+        "slug": "armani",
+        "origin_type": "DESIGNER",
+        "description": "Marca italiana de lujo reconocida por sus perfumes elegantes.",
+    },
+    {
+        "name": "Versace",
+        "slug": "versace",
+        "origin_type": "DESIGNER",
+        "description": "Icónica casa italiana conocida por su estilo audaz y fragancias intensas.",
+    },
+    {
+        "name": "Carolina Herrera",
+        "slug": "carolina-herrera",
+        "origin_type": "DESIGNER",
+        "description": "Firma venezolana-estadounidense de moda y perfumería.",
+    },
     # New brands for additional showcase fragrances
-    {"name": "Yves Saint Laurent", "slug": "ysl",         "origin_type": "DESIGNER", "description": "Casa de moda francesa icónica, sinónimo de audacia y elegancia en perfumería."},
-    {"name": "Tom Ford",         "slug": "tom-ford",     "origin_type": "DESIGNER", "description": "Marca de lujo estadounidense que redefinió la perfumería nicho con composiciones audaces."},
-    {"name": "Creed",            "slug": "creed",        "origin_type": "DESIGNER", "description": "Casa perfumista británica con más de 260 años de tradición, proveedora de casas reales."},
+    {
+        "name": "Yves Saint Laurent",
+        "slug": "ysl",
+        "origin_type": "DESIGNER",
+        "description": "Casa de moda francesa icónica, sinónimo de audacia y elegancia en perfumería.",
+    },
+    {
+        "name": "Tom Ford",
+        "slug": "tom-ford",
+        "origin_type": "DESIGNER",
+        "description": "Marca de lujo estadounidense que redefinió la perfumería nicho con composiciones audaces.",
+    },
+    {
+        "name": "Creed",
+        "slug": "creed",
+        "origin_type": "DESIGNER",
+        "description": "Casa perfumista británica con más de 260 años de tradición, proveedora de casas reales.",
+    },
 ]
 
 CATEGORIES = [
-    {"name": "Mujer",   "slug": "mujer",   "gender": "WOMEN", "description": "Fragancias femeninas"},
-    {"name": "Hombre",  "slug": "hombre",  "gender": "MEN",   "description": "Fragancias masculinas"},
-    {"name": "Unisex",  "slug": "unisex",  "gender": "UNISEX","description": "Fragancias unisex"},
+    {"name": "Mujer", "slug": "mujer", "gender": "WOMEN", "description": "Fragancias femeninas"},
+    {"name": "Hombre", "slug": "hombre", "gender": "MEN", "description": "Fragancias masculinas"},
+    {"name": "Unisex", "slug": "unisex", "gender": "UNISEX", "description": "Fragancias unisex"},
 ]
 
 
@@ -80,7 +153,14 @@ PRODUCTS = [
         "brand_slug": "lattafa",
         "category_slug": "unisex",
         "variants": [
-            {"sku": "LAT-KHA-100ML", "name": "100ml", "size_ml": 100, "price_mxn": 89000, "stock_on_hand": 5, "is_default": True},
+            {
+                "sku": "LAT-KHA-100ML",
+                "name": "100ml",
+                "size_ml": 100,
+                "price_mxn": 89000,
+                "stock_on_hand": 5,
+                "is_default": True,
+            },
         ],
     },
     {
@@ -102,7 +182,14 @@ PRODUCTS = [
         "brand_slug": "afnan",
         "category_slug": "hombre",
         "variants": [
-            {"sku": "AFN-SNO-100ML", "name": "100ml", "size_ml": 100, "price_mxn": 135000, "stock_on_hand": 5, "is_default": True},
+            {
+                "sku": "AFN-SNO-100ML",
+                "name": "100ml",
+                "size_ml": 100,
+                "price_mxn": 135000,
+                "stock_on_hand": 5,
+                "is_default": True,
+            },
         ],
     },
     {
@@ -124,7 +211,14 @@ PRODUCTS = [
         "brand_slug": "armaf",
         "category_slug": "hombre",
         "variants": [
-            {"sku": "ARM-CNI-100ML", "name": "100ml", "size_ml": 100, "price_mxn": 92000, "stock_on_hand": 5, "is_default": True},
+            {
+                "sku": "ARM-CNI-100ML",
+                "name": "100ml",
+                "size_ml": 100,
+                "price_mxn": 92000,
+                "stock_on_hand": 5,
+                "is_default": True,
+            },
         ],
     },
     {
@@ -146,7 +240,14 @@ PRODUCTS = [
         "brand_slug": "rasasi",
         "category_slug": "hombre",
         "variants": [
-            {"sku": "RAS-HAW-100ML", "name": "100ml", "size_ml": 100, "price_mxn": 118000, "stock_on_hand": 5, "is_default": True},
+            {
+                "sku": "RAS-HAW-100ML",
+                "name": "100ml",
+                "size_ml": 100,
+                "price_mxn": 118000,
+                "stock_on_hand": 5,
+                "is_default": True,
+            },
         ],
     },
     {
@@ -168,7 +269,14 @@ PRODUCTS = [
         "brand_slug": "al-haramain",
         "category_slug": "unisex",
         "variants": [
-            {"sku": "ALH-AOG-100ML", "name": "100ml", "size_ml": 100, "price_mxn": 142000, "stock_on_hand": 5, "is_default": True},
+            {
+                "sku": "ALH-AOG-100ML",
+                "name": "100ml",
+                "size_ml": 100,
+                "price_mxn": 142000,
+                "stock_on_hand": 5,
+                "is_default": True,
+            },
         ],
     },
     {
@@ -190,7 +298,14 @@ PRODUCTS = [
         "brand_slug": "maison-alhambra",
         "category_slug": "mujer",
         "variants": [
-            {"sku": "MAH-KIS-100ML", "name": "100ml", "size_ml": 100, "price_mxn": 68000, "stock_on_hand": 5, "is_default": True},
+            {
+                "sku": "MAH-KIS-100ML",
+                "name": "100ml",
+                "size_ml": 100,
+                "price_mxn": 68000,
+                "stock_on_hand": 5,
+                "is_default": True,
+            },
         ],
     },
     {
@@ -212,8 +327,22 @@ PRODUCTS = [
         "brand_slug": "chanel",
         "category_slug": "mujer",
         "variants": [
-            {"sku": "CHAN-N5-50ML", "name": "50ml", "size_ml": 50, "price_mxn": 265000, "stock_on_hand": 5, "is_default": False},
-            {"sku": "CHAN-N5-100ML", "name": "100ml", "size_ml": 100, "price_mxn": 350000, "stock_on_hand": 5, "is_default": True},
+            {
+                "sku": "CHAN-N5-50ML",
+                "name": "50ml",
+                "size_ml": 50,
+                "price_mxn": 265000,
+                "stock_on_hand": 5,
+                "is_default": False,
+            },
+            {
+                "sku": "CHAN-N5-100ML",
+                "name": "100ml",
+                "size_ml": 100,
+                "price_mxn": 350000,
+                "stock_on_hand": 5,
+                "is_default": True,
+            },
         ],
     },
     {
@@ -235,8 +364,22 @@ PRODUCTS = [
         "brand_slug": "dior",
         "category_slug": "hombre",
         "variants": [
-            {"sku": "DIOR-SAU-60ML", "name": "60ml", "size_ml": 60, "price_mxn": 280000, "stock_on_hand": 5, "is_default": False},
-            {"sku": "DIOR-SAU-100ML", "name": "100ml", "size_ml": 100, "price_mxn": 380000, "stock_on_hand": 5, "is_default": True},
+            {
+                "sku": "DIOR-SAU-60ML",
+                "name": "60ml",
+                "size_ml": 60,
+                "price_mxn": 280000,
+                "stock_on_hand": 5,
+                "is_default": False,
+            },
+            {
+                "sku": "DIOR-SAU-100ML",
+                "name": "100ml",
+                "size_ml": 100,
+                "price_mxn": 380000,
+                "stock_on_hand": 5,
+                "is_default": True,
+            },
         ],
     },
     {
@@ -258,8 +401,22 @@ PRODUCTS = [
         "brand_slug": "armani",
         "category_slug": "hombre",
         "variants": [
-            {"sku": "ARM-ADG-50ML", "name": "50ml", "size_ml": 50, "price_mxn": 190000, "stock_on_hand": 5, "is_default": False},
-            {"sku": "ARM-ADG-100ML", "name": "100ml", "size_ml": 100, "price_mxn": 280000, "stock_on_hand": 5, "is_default": True},
+            {
+                "sku": "ARM-ADG-50ML",
+                "name": "50ml",
+                "size_ml": 50,
+                "price_mxn": 190000,
+                "stock_on_hand": 5,
+                "is_default": False,
+            },
+            {
+                "sku": "ARM-ADG-100ML",
+                "name": "100ml",
+                "size_ml": 100,
+                "price_mxn": 280000,
+                "stock_on_hand": 5,
+                "is_default": True,
+            },
         ],
     },
     {
@@ -281,8 +438,22 @@ PRODUCTS = [
         "brand_slug": "versace",
         "category_slug": "mujer",
         "variants": [
-            {"sku": "VER-BC-50ML", "name": "50ml", "size_ml": 50, "price_mxn": 179000, "stock_on_hand": 5, "is_default": False},
-            {"sku": "VER-BC-90ML", "name": "90ml", "size_ml": 90, "price_mxn": 248000, "stock_on_hand": 5, "is_default": True},
+            {
+                "sku": "VER-BC-50ML",
+                "name": "50ml",
+                "size_ml": 50,
+                "price_mxn": 179000,
+                "stock_on_hand": 5,
+                "is_default": False,
+            },
+            {
+                "sku": "VER-BC-90ML",
+                "name": "90ml",
+                "size_ml": 90,
+                "price_mxn": 248000,
+                "stock_on_hand": 5,
+                "is_default": True,
+            },
         ],
     },
     {
@@ -304,8 +475,22 @@ PRODUCTS = [
         "brand_slug": "carolina-herrera",
         "category_slug": "mujer",
         "variants": [
-            {"sku": "CH-GG-50ML", "name": "50ml", "size_ml": 50, "price_mxn": 239000, "stock_on_hand": 5, "is_default": False},
-            {"sku": "CH-GG-80ML", "name": "80ml", "size_ml": 80, "price_mxn": 315000, "stock_on_hand": 5, "is_default": True},
+            {
+                "sku": "CH-GG-50ML",
+                "name": "50ml",
+                "size_ml": 50,
+                "price_mxn": 239000,
+                "stock_on_hand": 5,
+                "is_default": False,
+            },
+            {
+                "sku": "CH-GG-80ML",
+                "name": "80ml",
+                "size_ml": 80,
+                "price_mxn": 315000,
+                "stock_on_hand": 5,
+                "is_default": True,
+            },
         ],
     },
     # ─────────────────────────────────────────────
@@ -330,7 +515,14 @@ PRODUCTS = [
         "brand_slug": "chanel",
         "category_slug": "hombre",
         "variants": [
-            {"sku": "CHAN-BLEU-100ML", "name": "100ml", "size_ml": 100, "price_mxn": 315000, "stock_on_hand": 5, "is_default": True},
+            {
+                "sku": "CHAN-BLEU-100ML",
+                "name": "100ml",
+                "size_ml": 100,
+                "price_mxn": 315000,
+                "stock_on_hand": 5,
+                "is_default": True,
+            },
         ],
     },
     {
@@ -352,7 +544,14 @@ PRODUCTS = [
         "brand_slug": "ysl",
         "category_slug": "hombre",
         "variants": [
-            {"sku": "YSL-Y-100ML", "name": "100ml", "size_ml": 100, "price_mxn": 239000, "stock_on_hand": 5, "is_default": True},
+            {
+                "sku": "YSL-Y-100ML",
+                "name": "100ml",
+                "size_ml": 100,
+                "price_mxn": 239000,
+                "stock_on_hand": 5,
+                "is_default": True,
+            },
         ],
     },
     {
@@ -374,8 +573,22 @@ PRODUCTS = [
         "brand_slug": "tom-ford",
         "category_slug": "unisex",
         "variants": [
-            {"sku": "TF-OW-50ML", "name": "50ml", "size_ml": 50, "price_mxn": 420000, "stock_on_hand": 5, "is_default": False},
-            {"sku": "TF-OW-100ML", "name": "100ml", "size_ml": 100, "price_mxn": 420000, "stock_on_hand": 5, "is_default": True},
+            {
+                "sku": "TF-OW-50ML",
+                "name": "50ml",
+                "size_ml": 50,
+                "price_mxn": 420000,
+                "stock_on_hand": 5,
+                "is_default": False,
+            },
+            {
+                "sku": "TF-OW-100ML",
+                "name": "100ml",
+                "size_ml": 100,
+                "price_mxn": 420000,
+                "stock_on_hand": 5,
+                "is_default": True,
+            },
         ],
     },
     {
@@ -397,8 +610,22 @@ PRODUCTS = [
         "brand_slug": "creed",
         "category_slug": "hombre",
         "variants": [
-            {"sku": "CRE-AVE-50ML", "name": "50ml", "size_ml": 50, "price_mxn": 780000, "stock_on_hand": 5, "is_default": False},
-            {"sku": "CRE-AVE-100ML", "name": "100ml", "size_ml": 100, "price_mxn": 780000, "stock_on_hand": 5, "is_default": True},
+            {
+                "sku": "CRE-AVE-50ML",
+                "name": "50ml",
+                "size_ml": 50,
+                "price_mxn": 780000,
+                "stock_on_hand": 5,
+                "is_default": False,
+            },
+            {
+                "sku": "CRE-AVE-100ML",
+                "name": "100ml",
+                "size_ml": 100,
+                "price_mxn": 780000,
+                "stock_on_hand": 5,
+                "is_default": True,
+            },
         ],
     },
     {
@@ -420,7 +647,14 @@ PRODUCTS = [
         "brand_slug": "lattafa",
         "category_slug": "hombre",
         "variants": [
-            {"sku": "LAT-ASA-100ML", "name": "100ml", "size_ml": 100, "price_mxn": 68000, "stock_on_hand": 5, "is_default": True},
+            {
+                "sku": "LAT-ASA-100ML",
+                "name": "100ml",
+                "size_ml": 100,
+                "price_mxn": 68000,
+                "stock_on_hand": 5,
+                "is_default": True,
+            },
         ],
     },
 ]
@@ -430,22 +664,28 @@ PRODUCTS = [
 # Main
 # ─────────────────────────────────────────────
 
+
 def main():
     print("\n[START] Iniciando seed del catalogo de Perfumes EYE...\n")
 
     engine = get_engine()
     with Session(engine) as session:
-
         # 1. Marcas
         print("[BRANDS] Creando marcas...")
         brand_map = {}
         for b in BRANDS:
             brand, _ = get_or_create(
-                session, Brand,
+                session,
+                Brand,
                 filters={"slug": b["slug"]},
-                defaults={"name": b["name"], "description": b["description"],
-                          "origin_type": b["origin_type"],
-                          "is_active": True, "created_at": now(), "updated_at": now()}
+                defaults={
+                    "name": b["name"],
+                    "description": b["description"],
+                    "origin_type": b["origin_type"],
+                    "is_active": True,
+                    "created_at": now(),
+                    "updated_at": now(),
+                },
             )
             brand_map[b["slug"]] = brand
         session.flush()
@@ -454,11 +694,18 @@ def main():
         category_map = {}
         for c in CATEGORIES:
             cat, _ = get_or_create(
-                session, Category,
+                session,
+                Category,
                 filters={"slug": c["slug"]},
-                defaults={"name": c["name"], "gender": c["gender"],
-                          "description": c["description"], "is_active": True,
-                          "display_order": 0, "created_at": now(), "updated_at": now()}
+                defaults={
+                    "name": c["name"],
+                    "gender": c["gender"],
+                    "description": c["description"],
+                    "is_active": True,
+                    "display_order": 0,
+                    "created_at": now(),
+                    "updated_at": now(),
+                },
             )
             category_map[c["slug"]] = cat
         session.flush()
@@ -470,7 +717,8 @@ def main():
             category = category_map[item["category_slug"]]
 
             product, created = get_or_create(
-                session, Product,
+                session,
+                Product,
                 filters={"slug": pd["slug"]},
                 defaults={
                     **pd,
@@ -478,7 +726,7 @@ def main():
                     "category_id": category.id,
                     "created_at": now(),
                     "updated_at": now(),
-                }
+                },
             )
 
             if created:
@@ -499,7 +747,9 @@ def main():
                         updated_at=now(),
                     )
                     session.add(variant)
-                    print(f"     + Variante: {v['sku']} ({v['size_ml']}ml) — ${v['price_mxn']/100:.2f} MXN")
+                    print(
+                        f"     + Variante: {v['sku']} ({v['size_ml']}ml) — ${v['price_mxn'] / 100:.2f} MXN"
+                    )
 
         session.commit()
 

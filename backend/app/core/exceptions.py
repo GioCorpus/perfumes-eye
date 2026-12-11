@@ -37,7 +37,9 @@ def _error_response(
     return JSONResponse(status_code=status_code, content=content)
 
 
-async def validation_exception_handler(request: Request, exc: RequestValidationError) -> JSONResponse:
+async def validation_exception_handler(
+    request: Request, exc: RequestValidationError
+) -> JSONResponse:
     """Handle Pydantic validation errors (422)."""
     details = None
     if settings.APP_DEBUG:
@@ -51,7 +53,9 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
     )
 
 
-async def pydantic_validation_exception_handler(request: Request, exc: ValidationError) -> JSONResponse:
+async def pydantic_validation_exception_handler(
+    request: Request, exc: ValidationError
+) -> JSONResponse:
     """Handle Pydantic validation errors from model validation."""
     details = None
     if settings.APP_DEBUG:

@@ -70,7 +70,10 @@ def _validate_production_settings(values: dict) -> dict:
                             )
 
         if errors:
-            raise ValueError("Production configuration validation failed:\n" + "\n".join(f"  - {e}" for e in errors))
+            raise ValueError(
+                "Production configuration validation failed:\n"
+                + "\n".join(f"  - {e}" for e in errors)
+            )
 
     return values
 

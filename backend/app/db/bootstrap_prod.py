@@ -11,6 +11,7 @@ Environment variables required:
     INITIAL_ADMIN_PASSWORD
     INITIAL_ADMIN_FULL_NAME (optional)
 """
+
 from __future__ import annotations
 
 import os
@@ -119,9 +120,13 @@ def create_base_categories(db: Session) -> list[Category]:
         parent_slug = cat_data.pop("parent_slug", None)
         parent = None
         if parent_slug:
-            parent = db.execute(select(Category).where(Category.slug == parent_slug)).scalar_one_or_none()
+            parent = db.execute(
+                select(Category).where(Category.slug == parent_slug)
+            ).scalar_one_or_none()
 
-        existing = db.execute(select(Category).where(Category.slug == cat_data["slug"])).scalar_one_or_none()
+        existing = db.execute(
+            select(Category).where(Category.slug == cat_data["slug"])
+        ).scalar_one_or_none()
         if existing:
             print(f"[INFO] Category already exists: {cat_data['slug']}")
             created.append(existing)
@@ -146,7 +151,9 @@ def main() -> int:
     """Main bootstrap entrypoint. Returns exit code."""
     admin_email = os.environ.get("INITIAL_ADMIN_EMAIL") or os.environ.get("ADMIN_EMAIL")
     admin_password = os.environ.get("INITIAL_ADMIN_PASSWORD") or os.environ.get("ADMIN_PASSWORD")
-    admin_full_name = os.environ.get("INITIAL_ADMIN_FULL_NAME") or os.environ.get("ADMIN_FULL_NAME", "Admin User")
+    admin_full_name = os.environ.get("INITIAL_ADMIN_FULL_NAME") or os.environ.get(
+        "ADMIN_FULL_NAME", "Admin User"
+    )
 
     if not admin_email or not admin_password:
         print("[ERROR] INITIAL_ADMIN_EMAIL and INITIAL_ADMIN_PASSWORD must be set")
@@ -183,6 +190,7 @@ def main() -> int:
             db.rollback()
             print(f"[ERROR] Bootstrap failed: {e}")
             import traceback
+
             traceback.print_exc()
             return 1
 

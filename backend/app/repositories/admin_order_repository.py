@@ -41,7 +41,10 @@ class AdminOrderRepository:
         stmt = (
             select(Order)
             .options(
-                selectinload(Order.items).selectinload(OrderItem.variant).selectinload(ProductVariant.product).selectinload(Product.brand),
+                selectinload(Order.items)
+                .selectinload(OrderItem.variant)
+                .selectinload(ProductVariant.product)
+                .selectinload(Product.brand),
                 selectinload(Order.payment),
                 selectinload(Order.shipments),
             )
@@ -95,7 +98,10 @@ class AdminOrderRepository:
             select(Order)
             .where(Order.id == order_id)
             .options(
-                selectinload(Order.items).selectinload(OrderItem.variant).selectinload(ProductVariant.product).selectinload(Product.brand),
+                selectinload(Order.items)
+                .selectinload(OrderItem.variant)
+                .selectinload(ProductVariant.product)
+                .selectinload(Product.brand),
                 selectinload(Order.payment),
                 selectinload(Order.shipments),
                 selectinload(Order.status_history).selectinload(OrderStatusHistory.actor),

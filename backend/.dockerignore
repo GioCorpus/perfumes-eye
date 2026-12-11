@@ -1,69 +1,34 @@
-# Perfumes EYE Backend - Docker Ignore
-# Excludes files not needed in production image
+# Include any files or directories that you don't want to be copied to your
+# container here (e.g., local build artifacts, temporary files, etc.).
+#
+# For more help, visit the .dockerignore file reference guide at
+# https://docs.docker.com/go/build-context-dockerignore/
 
-# Git & version control
-.git
-.gitignore
-
-# Python environment
-.venv
-venv
-env
-__pycache__
-*.pyc
-*.pyo
-*.pyd
-.pytest_cache
-.coverage
-htmlcov
-
-# IDE & editor
-.vscode
-.idea
-*.swp
-*.swo
-
-# Environment & secrets
-.env
-.env.*
-!.env.example
-!.env.production.example
-
-# Tests
-tests/
-test_*.py
-conftest.py
-
-# Database & migrations (handled separately)
-migrations/versions/*.pyc
-alembic.ini
-
-# Logs
-*.log
-logs/
-
-# Build artifacts
-dist/
-build/
-*.egg-info
-
-# Documentation
-docs/
+**/.DS_Store
+**/__pycache__
+**/.venv
+**/.classpath
+**/.dockerignore
+**/.env
+**/.git
+**/.gitignore
+**/.project
+**/.settings
+**/.toolstarget
+**/.vs
+**/.vscode
+**/*.*proj.user
+**/*.dbmdl
+**/*.jfm
+**/bin
+**/charts
+**/docker-compose*
+**/compose.y*ml
+**/Dockerfile*
+**/node_modules
+**/npm-debug.log
+**/obj
+**/secrets.dev.yaml
+**/values.dev.yaml
+LICENSE
 README.md
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# Scripts (dev only)
-*.sh
-*.bat
-*.ps1
-
-# Database files
-*.db
-*.sqlite
-*.sqlite3
-
-# Coverage
-coverage.xml

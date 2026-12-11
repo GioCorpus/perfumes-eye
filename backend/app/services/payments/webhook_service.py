@@ -47,13 +47,17 @@ def process_payment_webhook(
         return WebhookProcessingResult(
             success=True,
             already_processed=True,
-            payment_webhook_event_id=webhook_event_id_from_existing(db, provider, webhook_event.external_event_id),
+            payment_webhook_event_id=webhook_event_id_from_existing(
+                db, provider, webhook_event.external_event_id
+            ),
         )
 
     try:
         payment = _get_payment_by_external_id(db, webhook_event.payment_id, provider)
         if not payment:
-            raise WebhookProcessingError(f"Payment not found for external ID: {webhook_event.payment_id}")
+            raise WebhookProcessingError(
+                f"Payment not found for external ID: {webhook_event.payment_id}"
+            )
 
         order = payment.order
         if not order:
@@ -101,7 +105,9 @@ def process_payment_webhook(
         raise
 
 
-def _insert_webhook_event(db: Session, provider: PaymentProvider, event: WebhookEvent) -> PaymentWebhookEvent | None:
+def _insert_webhook_event(
+    db: Session, provider: PaymentProvider, event: WebhookEvent
+) -> PaymentWebhookEvent | None:
     # Use a savepoint to isolate the webhook insert from the main transaction
     savepoint = db.begin_nested()
     try:
@@ -126,7 +132,9 @@ def _insert_webhook_event(db: Session, provider: PaymentProvider, event: Webhook
         raise
 
 
-def webhook_event_id_from_existing(db: Session, provider: PaymentProvider, external_event_id: str) -> int:
+def webhook_event_id_from_existing(
+    db: Session, provider: PaymentProvider, external_event_id: str
+) -> int:
     stmt = select(PaymentWebhookEvent.id).where(
         PaymentWebhookEvent.provider == provider,
         PaymentWebhookEvent.external_event_id == external_event_id,
@@ -135,7 +143,9 @@ def webhook_event_id_from_existing(db: Session, provider: PaymentProvider, exter
     return result or 0
 
 
-def _get_payment_by_external_id(db: Session, external_payment_id: str, provider: PaymentProvider) -> Payment | None:
+def _get_payment_by_external_id(
+    db: Session, external_payment_id: str, provider: PaymentProvider
+) -> Payment | None:
     stmt = select(Payment).where(
         Payment.external_payment_id == external_payment_id,
         Payment.provider == provider,
@@ -265,13 +275,13 @@ def _deduct_stock_and_create_movements(db: Session, order: Order) -> None:
 
         # Lock the inventory row to prevent race conditions
         inventory = db.execute(
-            select(Inventory)
-            .where(Inventory.variant_id == item.variant_id)
-            .with_for_update()
+            select(Inventory).where(Inventory.variant_id == item.variant_id).with_for_update()
         ).scalar_one_or_none()
 
         if not inventory:
-            raise WebhookProcessingError(f"Inventory record not found for variant {item.variant_id}")
+            raise WebhookProcessingError(
+                f"Inventory record not found for variant {item.variant_id}"
+            )
 
         stock_before = inventory.stock_on_hand
         quantity_to_deduct = item.quantity

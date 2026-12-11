@@ -18,6 +18,7 @@ if TYPE_CHECKING:
 @dataclass
 class RateLimitBucket:
     """Token bucket for rate limiting."""
+
     tokens: float
     last_refill: float = field(default_factory=time.monotonic)
     capacity: int = 10
@@ -84,7 +85,8 @@ class InMemoryRateLimiter:
     def _cleanup(self) -> None:
         now = time.monotonic()
         to_remove = [
-            k for k, v in self.buckets.items()
+            k
+            for k, v in self.buckets.items()
             if v.tokens >= v.capacity and (now - v.last_refill) > 3600
         ]
         for k in to_remove:

@@ -100,13 +100,13 @@ class WhatsAppService:
         for idx, item in enumerate(items_snapshot, 1):
             variant_name = item["name"]
             if item["size_ml"]:
-                variant_name += f" ({item["size_ml"]} ml)"
+                variant_name += f" ({item['size_ml']} ml)"
             if item["is_tester"]:
                 variant_name += " (Tester)"
-            lines.append(f"{idx}. {item["product_name"]} - {variant_name}")
-            lines.append(f"   Marca: {item["brand_name"]} | SKU: {item["sku"]}")
+            lines.append(f"{idx}. {item['product_name']} - {variant_name}")
+            lines.append(f"   Marca: {item['brand_name']} | SKU: {item['sku']}")
             lines.append(
-                f"   Cantidad: {item["quantity"]} x {self._format_price_mxn(item["unit_price_mxn"])} = {self._format_price_mxn(item["line_total_mxn"])}"
+                f"   Cantidad: {item['quantity']} x {self._format_price_mxn(item['unit_price_mxn'])} = {self._format_price_mxn(item['line_total_mxn'])}"
             )
             availability = self._get_availability_text(
                 item["inventory_source"], item.get("lead_time_days")

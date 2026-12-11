@@ -40,9 +40,7 @@ def get_provider(provider: PaymentProvider) -> PaymentProviderProtocol:
         )
     elif provider == PaymentProvider.CONEKTA:
         # Will be implemented in Phase 3
-        raise NotImplementedError(
-            "Conekta provider not yet implemented. Use SANDBOX for testing."
-        )
+        raise NotImplementedError("Conekta provider not yet implemented. Use SANDBOX for testing.")
     else:
         raise ValueError(f"Unknown payment provider: {provider}")
 

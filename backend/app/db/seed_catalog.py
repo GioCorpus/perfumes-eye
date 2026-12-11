@@ -983,7 +983,7 @@ def main():
     """Main seed function."""
     print("Starting catalog seed...")
 
-    SessionLocal = get_session_local("sqlite:///./alembic_dev.db")
+    SessionLocal = get_session_local()
     db = SessionLocal()
 
     try:

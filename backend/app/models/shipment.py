@@ -71,9 +71,7 @@ class OrderStatusHistory(Base):
     notes: Mapped[str] = mapped_column(Text, nullable=True)
     created_at: Mapped[str] = mapped_column(String(30), nullable=False, index=True)
 
-    __table_args__ = (
-        Index("ix_order_status_history_order_created", "order_id", "created_at"),
-    )
+    __table_args__ = (Index("ix_order_status_history_order_created", "order_id", "created_at"),)
 
     def __repr__(self) -> str:
         return f"<OrderStatusHistory(id={self.id}, order_id={self.order_id}, {self.from_status} -> {self.to_status})>"

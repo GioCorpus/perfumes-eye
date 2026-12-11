@@ -176,7 +176,6 @@ class TestSandboxProvider:
         assert status.status == "pending"
 
 
-
 def _create_test_order_with_payment(db_session):
     now = datetime.now(UTC).isoformat()
     variant = ProductVariant(
@@ -630,7 +629,11 @@ class TestWebhookProcessing:
             amount_mxn=265000,
             currency="MXN",
             status="failed",
-            raw_payload={"event_type": "payment.rejected", "payment_id": "sandbox_test123", "failure_reason": "card_declined"},
+            raw_payload={
+                "event_type": "payment.rejected",
+                "payment_id": "sandbox_test123",
+                "failure_reason": "card_declined",
+            },
         )
 
         result = process_payment_webhook(db_session, PaymentProvider.SANDBOX, event)
@@ -666,7 +669,6 @@ class TestWebhookProcessing:
 
         db_session.refresh(order)
         assert order.status == OrderStatus.CANCELLED
-
 
 
 class TestWebhookConcurrency:
@@ -840,7 +842,6 @@ class TestWebhookConcurrency:
         assert order.status == OrderStatus.PAID
 
 
-
 def _create_order_with_low_stock(db_session, stock_on_hand=0):
     now = datetime.now(UTC).isoformat()
     variant = ProductVariant(
@@ -979,10 +980,14 @@ class TestInsufficientStock:
         inventory = db_session.query(Inventory).filter(Inventory.variant_id == 200).one()
         assert inventory.stock_on_hand == 0
 
-        movement = db_session.query(InventoryMovement).filter(
-            InventoryMovement.variant_id == 200,
-            InventoryMovement.reference_number == "ORDER-ORD-TEST-002",
-        ).one()
+        movement = (
+            db_session.query(InventoryMovement)
+            .filter(
+                InventoryMovement.variant_id == 200,
+                InventoryMovement.reference_number == "ORDER-ORD-TEST-002",
+            )
+            .one()
+        )
         assert movement.quantity_delta == 0
         assert movement.is_reconciled is False
         assert "NO STOCK" in movement.notes
@@ -993,6 +998,7 @@ class TestInsufficientStock:
 
         # Update the order item to have quantity=2
         from app.models.order import OrderItem
+
         item = db_session.query(OrderItem).filter(OrderItem.order_id == 2).one()
         item.quantity = 2
         item.line_total_mxn = 500000
@@ -1020,10 +1026,14 @@ class TestInsufficientStock:
         inventory = db_session.query(Inventory).filter(Inventory.variant_id == 200).one()
         assert inventory.stock_on_hand == 0
 
-        movement = db_session.query(InventoryMovement).filter(
-            InventoryMovement.variant_id == 200,
-            InventoryMovement.reference_number == "ORDER-ORD-TEST-002",
-        ).one()
+        movement = (
+            db_session.query(InventoryMovement)
+            .filter(
+                InventoryMovement.variant_id == 200,
+                InventoryMovement.reference_number == "ORDER-ORD-TEST-002",
+            )
+            .one()
+        )
         assert movement.quantity_delta == -1
         assert movement.is_reconciled is False
         assert "PARTIAL - stock shortage" in movement.notes
