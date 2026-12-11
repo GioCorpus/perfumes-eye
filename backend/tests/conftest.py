@@ -37,7 +37,7 @@ test_engine = create_engine(
     pool_pre_ping=True,
 )
 
-TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=test_engine)
+TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=test_engine, expire_on_commit=False)
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -333,7 +333,7 @@ def setup_database():
 
 @pytest.fixture
 def db_session():
-    """Create a new database session for each test."""
+    """Create a new database session for each test with transaction isolation."""
     connection = test_engine.connect()
     transaction = connection.begin()
     session = TestingSessionLocal(bind=connection)

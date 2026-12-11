@@ -74,9 +74,11 @@ class Order(Base):
         foreign_keys=[payment_id],
         remote_side="Payment.id",
         uselist=False,
+        post_update=True,
     )
     notes: Mapped[str] = mapped_column(Text, nullable=True)
     customer_notes: Mapped[str] = mapped_column(Text, nullable=True)
+    needs_review: Mapped[bool] = mapped_column(default=False, nullable=False)
     created_at: Mapped[str] = mapped_column(String(30), nullable=False)
     updated_at: Mapped[str] = mapped_column(String(30), nullable=False)
     confirmed_at: Mapped[str] = mapped_column(String(30), nullable=True)

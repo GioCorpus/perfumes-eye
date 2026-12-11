@@ -1,5 +1,6 @@
 from functools import lru_cache
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -10,6 +11,7 @@ def _validate_production_settings(values: dict) -> dict:
     secret_key = values.get("SECRET_KEY", "")
     cors_allowed_origins = values.get("CORS_ALLOWED_ORIGINS", "")
     admin_password = values.get("ADMIN_PASSWORD", "")
+    payments_enabled_providers = values.get("PAYMENTS_ENABLED_PROVIDERS", [])
 
     if app_env == "production":
         errors = []
@@ -43,6 +45,29 @@ def _validate_production_settings(values: dict) -> dict:
         # Reject weak admin password
         if admin_password in ("CHANGE_ME_LOCAL", "changeme", "admin", "password", "123456"):
             errors.append("ADMIN_PASSWORD must be a strong password in production")
+
+        # Validate payment provider credentials if providers are enabled
+        if payments_enabled_providers:
+            provider_keys = {
+                "mercado_pago": [
+                    "MERCADO_PAGO_ACCESS_TOKEN",
+                    "MERCADO_PAGO_PUBLIC_KEY",
+                    "MERCADO_PAGO_WEBHOOK_SECRET",
+                ],
+                "conekta": [
+                    "CONEKTA_PRIVATE_KEY",
+                    "CONEKTA_WEBHOOK_SECRET",
+                ],
+            }
+            for provider in payments_enabled_providers:
+                if provider in provider_keys:
+                    for key in provider_keys[provider]:
+                        val = values.get(key, "")
+                        if not val or val.startswith("CHANGE_ME"):
+                            errors.append(
+                                f"{key} is required when '{provider}' is in PAYMENTS_ENABLED_PROVIDERS "
+                                f"and APP_ENV=production"
+                            )
 
         if errors:
             raise ValueError("Production configuration validation failed:\n" + "\n".join(f"  - {e}" for e in errors))
@@ -107,9 +132,34 @@ class Settings(BaseSettings):
     SECURITY_HSTS_ENABLED: bool = False  # Only enable behind HTTPS proxy
     SECURITY_HSTS_MAX_AGE: int = 31536000
 
+    # Payment Providers
+    MERCADO_PAGO_ACCESS_TOKEN: str = ""
+    MERCADO_PAGO_PUBLIC_KEY: str = ""
+    MERCADO_PAGO_WEBHOOK_SECRET: str = ""
+    CONEKTA_PRIVATE_KEY: str = ""
+    CONEKTA_WEBHOOK_SECRET: str = ""
+
+    # Payment configuration
+    PAYMENTS_ENABLED_PROVIDERS: list[str] = []
+    PAYMENTS_ENV: str = "sandbox"  # "sandbox" or "production"
+
     @property
     def CORS_ORIGINS(self) -> list[str]:
         return [origin.strip() for origin in self.CORS_ALLOWED_ORIGINS.split(",")]
+
+    @field_validator("PAYMENTS_ENV")
+    @classmethod
+    def _validate_payments_env(cls, v: str) -> str:
+        if v not in ("sandbox", "production"):
+            raise ValueError("PAYMENTS_ENV must be 'sandbox' or 'production'")
+        return v
+
+    @field_validator("PAYMENTS_ENABLED_PROVIDERS", mode="before")
+    @classmethod
+    def _parse_enabled_providers(cls, v):
+        if isinstance(v, str):
+            return [p.strip() for p in v.split(",") if p.strip()]
+        return v or []
 
 
 @lru_cache
