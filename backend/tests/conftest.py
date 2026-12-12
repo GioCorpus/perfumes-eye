@@ -1,6 +1,7 @@
 import os
 import sys
 import time
+from datetime import UTC, datetime
 
 import pytest
 from fastapi.testclient import TestClient
@@ -52,6 +53,7 @@ def setup_database():
     db = TestingSessionLocal()
     try:
         # Create brands
+        test_dt = datetime(2024, 1, 1, 0, 0, 0, tzinfo=UTC)
         brands_data = [
             Brand(
                 id=1,
@@ -60,8 +62,8 @@ def setup_database():
                 description="Test",
                 origin_type="ARABIAN",
                 is_active=True,
-                created_at="2024-01-01T00:00:00Z",
-                updated_at="2024-01-01T00:00:00Z",
+                created_at=test_dt,
+                updated_at=test_dt,
             ),
             Brand(
                 id=2,
@@ -70,8 +72,8 @@ def setup_database():
                 description="Test",
                 origin_type="DESIGNER",
                 is_active=True,
-                created_at="2024-01-01T00:00:00Z",
-                updated_at="2024-01-01T00:00:00Z",
+                created_at=test_dt,
+                updated_at=test_dt,
             ),
         ]
         for b in brands_data:
@@ -87,8 +89,8 @@ def setup_database():
                 gender="UNISEX",
                 display_order=1,
                 is_active=True,
-                created_at="2024-01-01T00:00:00Z",
-                updated_at="2024-01-01T00:00:00Z",
+                created_at=test_dt,
+                updated_at=test_dt,
             ),
             Category(
                 id=2,
@@ -99,8 +101,8 @@ def setup_database():
                 gender="UNISEX",
                 display_order=1,
                 is_active=True,
-                created_at="2024-01-01T00:00:00Z",
-                updated_at="2024-01-01T00:00:00Z",
+                created_at=test_dt,
+                updated_at=test_dt,
             ),
         ]
         for c in cats_data:
@@ -122,8 +124,8 @@ def setup_database():
                 is_active=True,
                 is_featured=True,
                 is_new_arrival=False,
-                created_at="2024-01-01T00:00:00Z",
-                updated_at="2024-01-01T00:00:00Z",
+                created_at=test_dt,
+                updated_at=test_dt,
             ),
             Product(
                 id=2,
@@ -139,8 +141,8 @@ def setup_database():
                 is_active=True,
                 is_featured=True,
                 is_new_arrival=False,
-                created_at="2024-01-01T00:00:00Z",
-                updated_at="2024-01-01T00:00:00Z",
+                created_at=test_dt,
+                updated_at=test_dt,
             ),
         ]
         for p in products_data:
@@ -159,8 +161,8 @@ def setup_database():
                 stock_on_hand=45,
                 is_active=True,
                 is_default=True,
-                created_at="2024-01-01T00:00:00Z",
-                updated_at="2024-01-01T00:00:00Z",
+                created_at=test_dt,
+                updated_at=test_dt,
             ),
             ProductVariant(
                 id=2,
@@ -173,8 +175,8 @@ def setup_database():
                 stock_on_hand=25,
                 is_active=True,
                 is_default=True,
-                created_at="2024-01-01T00:00:00Z",
-                updated_at="2024-01-01T00:00:00Z",
+                created_at=test_dt,
+                updated_at=test_dt,
             ),
         ]
         for v in variants_data:
@@ -193,8 +195,8 @@ def setup_database():
                 reorder_quantity=50,
                 is_tracked=True,
                 allow_backorder=False,
-                created_at="2024-01-01T00:00:00Z",
-                updated_at="2024-01-01T00:00:00Z",
+                created_at=test_dt,
+                updated_at=test_dt,
             ),
             Inventory(
                 variant_id=2,
@@ -205,8 +207,8 @@ def setup_database():
                 reorder_quantity=50,
                 is_tracked=True,
                 allow_backorder=False,
-                created_at="2024-01-01T00:00:00Z",
-                updated_at="2024-01-01T00:00:00Z",
+                created_at=test_dt,
+                updated_at=test_dt,
             ),
         ]
         for inv in inventory_data:
@@ -225,8 +227,8 @@ def setup_database():
             lead_time_days=7,
             is_active=True,
             is_default=False,
-            created_at="2024-01-01T00:00:00Z",
-            updated_at="2024-01-01T00:00:00Z",
+            created_at=test_dt,
+            updated_at=test_dt,
         )
         db.merge(supplier_variant)
 
@@ -242,8 +244,8 @@ def setup_database():
             lead_time_days=14,
             is_active=True,
             is_default=False,
-            created_at="2024-01-01T00:00:00Z",
-            updated_at="2024-01-01T00:00:00Z",
+            created_at=test_dt,
+            updated_at=test_dt,
         )
         db.merge(mto_variant)
 
@@ -258,8 +260,8 @@ def setup_database():
             role=UserRole.ADMIN,
             is_active=True,
             is_superuser=True,
-            created_at="2024-01-01T00:00:00Z",
-            updated_at="2024-01-01T00:00:00Z",
+            created_at=test_dt,
+            updated_at=test_dt,
         )
         db.merge(admin_user)
 
@@ -272,8 +274,8 @@ def setup_database():
             role=UserRole.STAFF,
             is_active=True,
             is_superuser=False,
-            created_at="2024-01-01T00:00:00Z",
-            updated_at="2024-01-01T00:00:00Z",
+            created_at=test_dt,
+            updated_at=test_dt,
         )
         db.merge(staff_user)
 
@@ -292,8 +294,8 @@ def setup_database():
             is_active=True,
             is_preferred=True,
             notes="Main supplier for Arabian fragrances",
-            created_at="2024-01-01T00:00:00Z",
-            updated_at="2024-01-01T00:00:00Z",
+            created_at=test_dt,
+            updated_at=test_dt,
         )
         db.merge(supplier)
 
@@ -312,7 +314,7 @@ def setup_database():
             reference_number="PO-2024-001",
             notes="Initial stock receipt",
             is_reconciled=True,
-            created_at="2024-01-01T00:00:00Z",
+            created_at=test_dt,
         )
         db.merge(movement)
 
