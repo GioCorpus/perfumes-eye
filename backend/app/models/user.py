@@ -30,6 +30,8 @@ class User(Base):
     created_at: Mapped[str] = mapped_column(String(30), nullable=False)
     updated_at: Mapped[str] = mapped_column(String(30), nullable=False)
     last_login_at: Mapped[str] = mapped_column(String(30), nullable=True)
+    refresh_token_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    refresh_token_expires_at: Mapped[str | None] = mapped_column(String(30), nullable=True)
 
     def __repr__(self) -> str:
         return f"<User(id={self.id}, email='{self.email}', role='{self.role}')>"

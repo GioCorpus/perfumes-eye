@@ -1,4 +1,4 @@
-from app.schemas.auth import AuthMe, LoginRequest, Token, UserRead
+from app.schemas.auth import AuthMe, LoginRequest, RefreshRequest, Token, UserRead
 from app.schemas.brand import BrandCreate, BrandList, BrandRead, BrandUpdate
 from app.schemas.cart import (
     CartCreate,
@@ -68,6 +68,7 @@ from app.schemas.whatsapp import (
 __all__ = [
     "AuthMe",
     "LoginRequest",
+    "RefreshRequest",
     "Token",
     "UserRead",
     "BrandRead",

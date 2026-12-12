@@ -6,10 +6,16 @@ class LoginRequest(BaseModel):
     password: str = Field(..., min_length=8, description="User password")
 
 
+class RefreshRequest(BaseModel):
+    refresh_token: str = Field(..., description="Refresh token")
+
+
 class Token(BaseModel):
     access_token: str
+    refresh_token: str
     token_type: str = "bearer"
     expires_in: int
+    refresh_expires_in: int
 
 
 class UserRead(BaseModel):

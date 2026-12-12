@@ -110,7 +110,8 @@ class Settings(BaseSettings):
     # Auth / Security
     SECRET_KEY: str = "dev-secret-change-in-production"
     JWT_ALGORITHM: str = "HS256"
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24  # 24 hours
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 15  # 15 minutes
+    REFRESH_TOKEN_EXPIRE_DAYS: int = 30  # 30 days
 
     # Admin bootstrap (optional, for initial admin creation)
     ADMIN_EMAIL: str = "admin@perfumeseye.mx"
@@ -130,6 +131,8 @@ class Settings(BaseSettings):
     RATE_LIMIT_CHECKOUT_PER_MINUTE: int = 10
     RATE_LIMIT_WHATSAPP_PER_MINUTE: int = 3
     RATE_LIMIT_WEBHOOK_PER_MINUTE: int = 60
+    RATE_LIMIT_REDIS_URL: str = ""
+    TRUSTED_PROXY_COUNT: int = 0
 
     # Security Headers
     SECURITY_HSTS_ENABLED: bool = False  # Only enable behind HTTPS proxy

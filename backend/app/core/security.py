@@ -1,3 +1,6 @@
+import hashlib
+import hmac
+import secrets
 from datetime import UTC, datetime, timedelta
 from typing import Annotated
 
@@ -16,6 +19,7 @@ from app.models import User, UserRole
 SECRET_KEY = settings.SECRET_KEY
 ALGORITHM = settings.JWT_ALGORITHM
 ACCESS_TOKEN_EXPIRE_MINUTES = settings.ACCESS_TOKEN_EXPIRE_MINUTES
+REFRESH_TOKEN_EXPIRE_DAYS = settings.REFRESH_TOKEN_EXPIRE_DAYS
 
 # OAuth2 scheme for token extraction (with auto_error=False for optional auth)
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/login", auto_error=False)
@@ -26,6 +30,7 @@ class TokenData(BaseModel):
     user_id: int | None = None
     email: str | None = None
     role: str | None = None
+    token_type: str | None = None
 
 
 class Token(BaseModel):
@@ -62,10 +67,42 @@ def create_access_token(data: dict, expires_delta: timedelta | None = None) -> s
         expire = datetime.now(UTC) + expires_delta
     else:
         expire = datetime.now(UTC) + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
-    to_encode.update({"exp": expire})
+    to_encode.update({"exp": expire, "type": "access"})
     encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
     # python-jose puede devolver bytes en algunas versiones; garantizar str
     return encoded_jwt.decode() if isinstance(encoded_jwt, bytes) else encoded_jwt
+
+
+def create_refresh_token(data: dict, expires_delta: timedelta | None = None) -> str:
+    """Create a JWT refresh token."""
+    to_encode = data.copy()
+    if "sub" in to_encode:
+        to_encode["sub"] = str(to_encode["sub"])
+    if expires_delta:
+        expire = datetime.now(UTC) + expires_delta
+    else:
+        expire = datetime.now(UTC) + timedelta(days=REFRESH_TOKEN_EXPIRE_DAYS)
+    # Add unique nonce to ensure token rotation
+    to_encode.update(
+        {
+            "exp": expire,
+            "type": "refresh",
+            "nonce": secrets.token_urlsafe(16),
+        }
+    )
+    encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+    return encoded_jwt.decode() if isinstance(encoded_jwt, bytes) else encoded_jwt
+
+
+def hash_refresh_token(token: str) -> str:
+    """Hash a refresh token using SHA256 for storage."""
+    return hashlib.sha256(token.encode()).hexdigest()
+
+
+def verify_refresh_token(token: str, stored_hash: str) -> bool:
+    """Verify a refresh token against its stored hash (constant-time)."""
+    computed_hash = hash_refresh_token(token)
+    return hmac.compare_digest(computed_hash, stored_hash)
 
 
 def decode_token(token: str) -> TokenData | None:
@@ -75,11 +112,12 @@ def decode_token(token: str) -> TokenData | None:
         user_id_str: str = payload.get("sub")
         email: str = payload.get("email")
         role: str = payload.get("role")
+        token_type: str = payload.get("type")
         if user_id_str is None or email is None:
             return None
         # Convert sub back to int for database lookup
         user_id = int(user_id_str)
-        return TokenData(user_id=user_id, email=email, role=role)
+        return TokenData(user_id=user_id, email=email, role=role, token_type=token_type)
     except (JWTError, ValueError):
         return None
 
