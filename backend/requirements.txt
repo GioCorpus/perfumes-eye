@@ -1,0 +1,9 @@
+# Runtime dependencies (production)
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+sqlalchemy>=2.0.0
+alembic>=1.13.0
+psycopg[binary]>=3.1.0
+pydantic-settings>=2.3.0
+pydantic>=2.7.0
+gunicorn>=22.0.0
